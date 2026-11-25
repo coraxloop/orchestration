@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Keep the working process's own names out of product repositories' tracked files, commit messages and forge posts; name a change by what it does, a commit id or a label, and keep measured results as evidence (`rule:environment:process-names-stay-in-process-records`). Compatibility: process correspondence and records whose subject is the process keep their identifiers, and a product's own names, such as a program's diagnostic code, are unaffected.
+
 ## [0.2.2] - 2026-11-21
 
 ### Added
