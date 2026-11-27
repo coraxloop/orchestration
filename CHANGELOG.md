@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Limit a worker session to its launch-supplied sign-in, instruction file and built-in tools, keeping account extensions out of its instruction and tool surface and recording what the session reports loading (`rule:lanes:worker-session-loads-only-its-launch`).
+
 - Bind what a loop publishes to a public package registry to the package content of its signed tag, with comparison before publication for packages assembled on a compute server (`inv:architecture:published-package-content-is-signed`).
 
 - An operations loop begins a matter with its users, the few properties that must hold and the simplest options, and builds tools last, after the problem domain and its minimal invariants, whose ratification is the most important matter to bring to an owner (`prin:oper:concept-before-constraints`), (`prin:oper:tools-come-last`). Compatibility: these principles belong to the operations profile, without waiving adopted rules or making invariant ratification the owner's only concern.
@@ -19,6 +21,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Keep the working process's own names out of product repositories' tracked files, commit messages and forge posts; name a change by what it does, a commit id or a label, and keep measured results as evidence (`rule:environment:process-names-stay-in-process-records`). Compatibility: process correspondence and records whose subject is the process keep their identifiers, and a product's own names, such as a program's diagnostic code, are unaffected.
 
 ### Changed
+
+- Treat a connected tool that a session offers and its worker does not use as an offered tool, which the worker reports before carrying on, rather than instruction-surface contamination; the exception reaches neither a used tool nor an extension that acts without use (`scenario:architecture:instruction-surface-contamination`). Compatibility: a session offered a connected tool that its worker does not use is no longer treated as contaminated.
 
 - Adopt signed, unencrypted lane correspondence, lane-key custody and enrollment, and signature-independent transport (`inv:signing:lane-letters-signed-not-encrypted`), (`inv:signing:lane-key-custody`), (`inv:signing:lane-key-enrollment`), (`inv:signing:transport-judges-no-signature`); keep worker signing identities internal and re-create outward material under the loop's identity (`inv:signing:worker-identity-stays-internal`). Compatibility: activation requires enrolled lane keys and ready verifiers; enrollment precedes read-back, retirement deletes private material before custody transfer, and an optional installation-period framing check is intended to be disabled after instructions settle. Worker signing with an own key is permitted internally; unsigned provisioning and reviewed loop import remain. The rule formerly labelled ``rule:signing:only-the-superloop-signs`` is (`rule:signing:superloop-signs-at-import`); importing repositories move their citations at their next snapshot refresh.
 
