@@ -264,6 +264,9 @@ pattern = "docs/meson.build"
 pattern = "docs/proposals/door-self-heal.md"
 
 [[include.rows]]
+pattern = "docs/proposals/every-worker-has-a-mailbox.md"
+
+[[include.rows]]
 pattern = "docs/proposals/gateway-outage-recovery.md"
 
 [[include.rows]]

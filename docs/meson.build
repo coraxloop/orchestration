@@ -23,6 +23,7 @@ endforeach
 proposal_names = [
   'proposals/README.md',
   'proposals/door-self-heal.md',
+  'proposals/every-worker-has-a-mailbox.md',
   'proposals/gateway-outage-recovery.md',
   'proposals/per-user-wireguard-routing.md',
   'proposals/permission-triage.md',
