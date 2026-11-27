@@ -52,7 +52,7 @@ Before launch, the orchestrator must create a declaration containing every field
 |Task|One objective, task class, expected deliverable or Sonnet watcher outcome, and completion condition.|
 |Scope|Exact allowed files or systems, allowed mutations and commands, excluded surfaces, authoritative starting state, and working root.|
 |Selection|Operating mode, worker tier, exact resolved model value, exact reasoning depth, roster edition or observation time, and the evidence used to judge availability.|
-|Read-back|Required restatement fields and either `gated` or `audit-first`; for `gated`, the channel by which explicit proceed authorization will arrive.|
+|Read-back|Required restatement fields; `gated` for every lane worker, with read-back and authorization exchanged by mail with its own loop; for any other dispatch, `gated` or `audit-first` and, under `gated`, the channel by which explicit proceed authorization will arrive (`rule:dispatch:explicit-read-back`).|
 |Constraints|Applicable hard rules, permissions, forbidden actions, ambiguity resolutions, checkpoint policy, and terminal conditions.|
 |Supervision|Completion callback, transcript or event source, heartbeat policy, progress basis, budget, tolerance, and stall or runaway response.|
 |Verification|Checkable verification bar, execution authority, required commands or recomputations, and treatment of failures or unavailable tooling.|
@@ -87,9 +87,9 @@ A later promotion, correction, or provider change restates the depth and its rat
 
 **Rule (Explicit read-back policy)** · `rule:dispatch:explicit-read-back`
 
-Every dispatch must require a first-output restatement and must state whether work is `gated` after that restatement. Under `gated`, the worker stops until the orchestrator sends explicit proceed authorization. Under `audit-first`, an approved ungated normal role may continue after the restatement while the orchestrator audits it at the first Sonnet watcher hand-back. Silence is not `audit-first`, and roster or harness convention cannot choose the policy by implication.
+Every lane worker is `gated`: its first act is a read-back letter to its own loop, and no task work begins until it receives that loop's reply letter explicitly authorizing work. The worker arranges its own waking on its own inbox, by a wait it holds open or a watcher of its own that wakes it, and its round keeps running until the reply arrives, so the loop need not launch it again to deliver authorization (`proto:dispatch:read-back-gate`). The exchange lets the loop check understanding before work is spent and lets the worker know that check passed.
 
-All producing work dispatched under a recorded impairment and every role declared gated by its roster use `gated`. A Sonnet watcher still receives an explicit read-back policy even though it owns no deliverable.
+Every dispatch declares its read-back policy. A dispatch that is not a lane worker, such as a Sonnet watcher under (`rule:dispatch:follower-exception`) or an in-harness subagent under (`rule:dispatch:producing-workers-run-in-boxes`), declares `gated` or `audit-first`. Under `gated` it stops until explicit authorization arrives through its declared reporting channel; under `audit-first`, a Sonnet watcher or an approved ungated normal role may continue after its restatement while the orchestrator audits that restatement at the first Sonnet watcher hand-back. Producing work dispatched under a recorded impairment and every role declared gated by its roster use `gated`. Silence is not `audit-first`, and silence, roster convention and harness choice grant no exception for a lane worker.
 
 **Rule (Task-weight selection)** · `rule:dispatch:task-weight-selection`
 
@@ -123,13 +123,13 @@ When a bite extends a public structure, its brief names the constructors of that
 
 **Protocol (Read-back gate)** · `proto:dispatch:read-back-gate`
 
-The read-back sequence is:
+The lane worker's read-back sequence is:
 
-1. The orchestrator launches the worker with the complete declaration (`sig:dispatch:dispatch-declaration`) and records whether the dispatch is `gated` or `audit-first`.
-2. Before any task action, the worker emits one first output containing only its restatement of scope, hard rules, verification bar, report contract, and ambiguities. A gated worker then stops.
+1. The orchestrator launches the worker with the complete declaration (`sig:dispatch:dispatch-declaration`), recording `gated` and its own loop as the mail correspondent.
+2. Before any task work, the worker sends its own loop a read-back letter containing only its restatement of scope, hard rules, verification bar, report contract, and ambiguities. It sets up a watcher on its own inbox and waits for the reply within the running round (`proto:mail:watch`), (`proto:mail:round-transport`).
 3. The orchestrator compares the restatement field by field with the brief, charter boundary, and manufactured bite (`req:dispatch:manufactured-bite`).
-4. If the restatement is faithful, the orchestrator records the audit. For a gated dispatch it then sends an explicit `PROCEED` through the same harness identity; only receipt of that event authorizes work. An audit-first worker needs no proceed event but its audit must occur at the first Sonnet watcher hand-back.
-5. If the first restatement misses the contract, the orchestrator stops or suspends work, sends one correction, and requires a corrected restatement. No correction may broaden the original authority silently.
+4. If the restatement is faithful, the orchestrator records the audit and sends a reply letter explicitly authorizing work (`PROCEED`). The worker begins only after receiving and reading that authorization from its own loop, whose identity is established by service delivery evidence (`inv:mail:data-not-authority`); an arrival notice or another sender's letter is not authorization.
+5. If the first restatement misses the contract, the orchestrator sends one correction by letter. The worker answers with a corrected read-back by mail and continues waiting; a correction is not authorization to work. No correction may broaden the original authority silently.
 6. The orchestrator audits the corrected restatement and either authorizes it or applies the correction-failure scenario (`scenario:dispatch:read-back-correction`). Every restatement, correction, audit, and proceed event is retained with ordering and time evidence.
 
 Any gated task action before the recorded proceed event is unauthorized even if the later result matches the brief.
@@ -192,10 +192,10 @@ An in-scope correction may remain in the current dispatch, but a distinct delive
 
 **Listing (Brief opener)** · `listing:dispatch:brief-opener`
 
-Every brief opens with this line, so that the read-back gate (`proto:dispatch:read-back-gate`) is the first instruction the worker meets:
+Every lane worker's brief opens with this line, so that the read-back gate (`proto:dispatch:read-back-gate`) is the first instruction the worker meets:
 
 ```text
-FIRST TURN: read-back ONLY — restate scope, hard rules, verification bar, report contract, ambiguities, then STOP. Work begins only after PROCEED.
+FIRST ACT: send your own loop a read-back letter ONLY — restate scope, hard rules, verification bar, report contract and ambiguities. Set up your own inbox watcher and wait; begin no task work until your loop replies by mail explicitly authorizing it. Answer a correction with a corrected read-back by mail and keep waiting.
 ```
 
 **Convention (Two commit tracks)** · `conv:dispatch:two-commit-tracks`
@@ -229,7 +229,7 @@ A worker's workspace holds bare clones of the repositories its task needs and no
 **Protocol (Slice dispatch)** · `proto:dispatch:slice-dispatch`
 
 1. The loop prepares the workspace (`rule:dispatch:workers-clone-from-bare-repositories`) with the base branches at their current tips and launches the worker with a general brief: the workspace, the instruction to read each repository's contributing guide (`req:dispatch:contributing-guide`), and the request to report back with a significant slice of twenty to thirty rows of the worker's own choosing, or the whole backlog where a repository holds fewer, with a budget for that step. The brief names no row, excludes no group and carries no order of its own: the selection is the worker's, under the register's order.
-2. The worker reads the backlog with its register and the documents the register names, selects among the unheld items (`def:dispatch:priorities-register`), then reports its selection and stops: for each row its label and repository, the order it would take them in and why, the commits it intends, the files each touches, the tests each adds or changes, its wall estimate per commit, and every contradiction it found between an item and the code or the documents the item points at. This report is the slice worker's read-back under the read-back gate (`proto:dispatch:read-back-gate`); the working letter that answers it is the proceed event.
+2. After the general brief passes the read-back gate (`proto:dispatch:read-back-gate`), the worker reads the backlog with its register and the documents the register names, selects among the unheld items (`def:dispatch:priorities-register`), then sends its selection by mail and ends its step: for each row its label and repository, the order it would take them in and why, the commits it intends, the files each touches, the tests each adds or changes, its wall estimate per commit, and every contradiction it found between an item and the code or the documents the item points at. The selection is task work, not the initial read-back; the working letter that answers it authorizes the working step.
 3. The loop answers by letter on the same thread: it accepts, reorders or drops rows of the proposal with reasons, states the rules of the repositories the worker touches, the compute node and the bar at each commit's tip, and the budget of the first working step. Steering happens here and in the letters that follow, on the worker's own proposal, never before it.
 4. Working steps run on the same thread, each with its budget and its report: one section per named commit with the hash, subject, files and line counts, the check table with walls, the wait form of every server round, the items closed and their status lines, deviations or none, and the ready or blocked word. Each named commit is pushed into the workspace bare as it completes, so its review can begin while the worker continues.
 

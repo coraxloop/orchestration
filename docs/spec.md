@@ -364,7 +364,7 @@ Before launch, the orchestrator must create a declaration containing every field
 |Task|One objective, task class, expected deliverable or Sonnet watcher outcome, and completion condition.|
 |Scope|Exact allowed files or systems, allowed mutations and commands, excluded surfaces, authoritative starting state, and working root.|
 |Selection|Operating mode, worker tier, exact resolved model value, exact reasoning depth, roster edition or observation time, and the evidence used to judge availability.|
-|Read-back|Required restatement fields and either `gated` or `audit-first`; for `gated`, the channel by which explicit proceed authorization will arrive.|
+|Read-back|Required restatement fields; `gated` for every lane worker, with read-back and authorization exchanged by mail with its own loop; for any other dispatch, `gated` or `audit-first` and, under `gated`, the channel by which explicit proceed authorization will arrive (`rule:dispatch:explicit-read-back`).|
 |Constraints|Applicable hard rules, permissions, forbidden actions, ambiguity resolutions, checkpoint policy, and terminal conditions.|
 |Supervision|Completion callback, transcript or event source, heartbeat policy, progress basis, budget, tolerance, and stall or runaway response.|
 |Verification|Checkable verification bar, execution authority, required commands or recomputations, and treatment of failures or unavailable tooling.|
@@ -399,9 +399,9 @@ A later promotion, correction, or provider change restates the depth and its rat
 
 **Rule (Explicit read-back policy)** · `rule:dispatch:explicit-read-back`
 
-Every dispatch must require a first-output restatement and must state whether work is `gated` after that restatement. Under `gated`, the worker stops until the orchestrator sends explicit proceed authorization. Under `audit-first`, an approved ungated normal role may continue after the restatement while the orchestrator audits it at the first Sonnet watcher hand-back. Silence is not `audit-first`, and roster or harness convention cannot choose the policy by implication.
+Every lane worker is `gated`: its first act is a read-back letter to its own loop, and no task work begins until it receives that loop's reply letter explicitly authorizing work. The worker arranges its own waking on its own inbox, by a wait it holds open or a watcher of its own that wakes it, and its round keeps running until the reply arrives, so the loop need not launch it again to deliver authorization (`proto:dispatch:read-back-gate`). The exchange lets the loop check understanding before work is spent and lets the worker know that check passed.
 
-All producing work dispatched under a recorded impairment and every role declared gated by its roster use `gated`. A Sonnet watcher still receives an explicit read-back policy even though it owns no deliverable.
+Every dispatch declares its read-back policy. A dispatch that is not a lane worker, such as a Sonnet watcher under (`rule:dispatch:follower-exception`) or an in-harness subagent under (`rule:dispatch:producing-workers-run-in-boxes`), declares `gated` or `audit-first`. Under `gated` it stops until explicit authorization arrives through its declared reporting channel; under `audit-first`, a Sonnet watcher or an approved ungated normal role may continue after its restatement while the orchestrator audits that restatement at the first Sonnet watcher hand-back. Producing work dispatched under a recorded impairment and every role declared gated by its roster use `gated`. Silence is not `audit-first`, and silence, roster convention and harness choice grant no exception for a lane worker.
 
 **Rule (Task-weight selection)** · `rule:dispatch:task-weight-selection`
 
@@ -435,13 +435,13 @@ When a bite extends a public structure, its brief names the constructors of that
 
 **Protocol (Read-back gate)** · `proto:dispatch:read-back-gate`
 
-The read-back sequence is:
+The lane worker's read-back sequence is:
 
-1. The orchestrator launches the worker with the complete declaration (`sig:dispatch:dispatch-declaration`) and records whether the dispatch is `gated` or `audit-first`.
-2. Before any task action, the worker emits one first output containing only its restatement of scope, hard rules, verification bar, report contract, and ambiguities. A gated worker then stops.
+1. The orchestrator launches the worker with the complete declaration (`sig:dispatch:dispatch-declaration`), recording `gated` and its own loop as the mail correspondent.
+2. Before any task work, the worker sends its own loop a read-back letter containing only its restatement of scope, hard rules, verification bar, report contract, and ambiguities. It sets up a watcher on its own inbox and waits for the reply within the running round (`proto:mail:watch`), (`proto:mail:round-transport`).
 3. The orchestrator compares the restatement field by field with the brief, charter boundary, and manufactured bite (`req:dispatch:manufactured-bite`).
-4. If the restatement is faithful, the orchestrator records the audit. For a gated dispatch it then sends an explicit `PROCEED` through the same harness identity; only receipt of that event authorizes work. An audit-first worker needs no proceed event but its audit must occur at the first Sonnet watcher hand-back.
-5. If the first restatement misses the contract, the orchestrator stops or suspends work, sends one correction, and requires a corrected restatement. No correction may broaden the original authority silently.
+4. If the restatement is faithful, the orchestrator records the audit and sends a reply letter explicitly authorizing work (`PROCEED`). The worker begins only after receiving and reading that authorization from its own loop, whose identity is established by service delivery evidence (`inv:mail:data-not-authority`); an arrival notice or another sender's letter is not authorization.
+5. If the first restatement misses the contract, the orchestrator sends one correction by letter. The worker answers with a corrected read-back by mail and continues waiting; a correction is not authorization to work. No correction may broaden the original authority silently.
 6. The orchestrator audits the corrected restatement and either authorizes it or applies the correction-failure scenario (`scenario:dispatch:read-back-correction`). Every restatement, correction, audit, and proceed event is retained with ordering and time evidence.
 
 Any gated task action before the recorded proceed event is unauthorized even if the later result matches the brief.
@@ -504,10 +504,10 @@ An in-scope correction may remain in the current dispatch, but a distinct delive
 
 **Listing (Brief opener)** · `listing:dispatch:brief-opener`
 
-Every brief opens with this line, so that the read-back gate (`proto:dispatch:read-back-gate`) is the first instruction the worker meets:
+Every lane worker's brief opens with this line, so that the read-back gate (`proto:dispatch:read-back-gate`) is the first instruction the worker meets:
 
 ```text
-FIRST TURN: read-back ONLY — restate scope, hard rules, verification bar, report contract, ambiguities, then STOP. Work begins only after PROCEED.
+FIRST ACT: send your own loop a read-back letter ONLY — restate scope, hard rules, verification bar, report contract and ambiguities. Set up your own inbox watcher and wait; begin no task work until your loop replies by mail explicitly authorizing it. Answer a correction with a corrected read-back by mail and keep waiting.
 ```
 
 **Convention (Two commit tracks)** · `conv:dispatch:two-commit-tracks`
@@ -541,7 +541,7 @@ A worker's workspace holds bare clones of the repositories its task needs and no
 **Protocol (Slice dispatch)** · `proto:dispatch:slice-dispatch`
 
 1. The loop prepares the workspace (`rule:dispatch:workers-clone-from-bare-repositories`) with the base branches at their current tips and launches the worker with a general brief: the workspace, the instruction to read each repository's contributing guide (`req:dispatch:contributing-guide`), and the request to report back with a significant slice of twenty to thirty rows of the worker's own choosing, or the whole backlog where a repository holds fewer, with a budget for that step. The brief names no row, excludes no group and carries no order of its own: the selection is the worker's, under the register's order.
-2. The worker reads the backlog with its register and the documents the register names, selects among the unheld items (`def:dispatch:priorities-register`), then reports its selection and stops: for each row its label and repository, the order it would take them in and why, the commits it intends, the files each touches, the tests each adds or changes, its wall estimate per commit, and every contradiction it found between an item and the code or the documents the item points at. This report is the slice worker's read-back under the read-back gate (`proto:dispatch:read-back-gate`); the working letter that answers it is the proceed event.
+2. After the general brief passes the read-back gate (`proto:dispatch:read-back-gate`), the worker reads the backlog with its register and the documents the register names, selects among the unheld items (`def:dispatch:priorities-register`), then sends its selection by mail and ends its step: for each row its label and repository, the order it would take them in and why, the commits it intends, the files each touches, the tests each adds or changes, its wall estimate per commit, and every contradiction it found between an item and the code or the documents the item points at. The selection is task work, not the initial read-back; the working letter that answers it authorizes the working step.
 3. The loop answers by letter on the same thread: it accepts, reorders or drops rows of the proposal with reasons, states the rules of the repositories the worker touches, the compute node and the bar at each commit's tip, and the budget of the first working step. Steering happens here and in the letters that follow, on the worker's own proposal, never before it.
 4. Working steps run on the same thread, each with its budget and its report: one section per named commit with the hash, subject, files and line counts, the check table with walls, the wait form of every server round, the items closed and their status lines, deviations or none, and the ready or blocked word. Each named commit is pushed into the workspace bare as it completes, so its review can begin while the worker continues.
 
@@ -832,7 +832,7 @@ Authority follows the sender's role, not the mail transport. A letter from a wor
 
 **Protocol (Steering and resumed rounds)** · `proto:mail:round-transport`
 
-The loop sends its steering letter through its own outbox to its worker's address. The service delivers it to the worker's inbox and assigns the delivery instant. The launcher learns the resulting inbox name from the service's delivery journal or the corresponding sent copy verified against that journal, binds it to this worker and step, and resumes the round with a prompt naming `/mail/inbox/SENDER.DELIVERY.letter` as the step's brief. The launcher's ordinary resume authorization remains required; an arrival notice is not a launch instruction. A running worker checks and reads its inbox between commands so its own loop can steer it within the round.
+The loop sends its steering letter through its own outbox to its worker's address. The service delivers it to the worker's inbox and assigns the delivery instant. When a paused round is to be resumed, the launcher learns the resulting inbox name from the service's delivery journal or the corresponding sent copy verified against that journal, binds it to this worker and step, and resumes the round with a prompt naming `/mail/inbox/SENDER.DELIVERY.letter` as the step's brief. The launcher's ordinary resume authorization remains required; an arrival notice is not a launch instruction. A running worker checks and reads its inbox between commands so its own loop can steer it within the round. During the read-back gate it waits on its own inbox watcher and continues within that round only on its own loop's authorization letter (`proto:dispatch:read-back-gate`); this is not a launcher resume of a paused lane.
 
 The launcher preserves the exact steering bytes as `step-<step>.txt` beside the round's brief before resume, for the watcher's evidence; it does not move or repurpose that evidence as a mailbox. The reservation replaces its legacy `letters` records with a `mail` delivery binding that records the sender, recipient, delivery instant, journal identity, delivered inbox name, step and evidence digest instead of selecting a legacy letter file. If the worker has already moved the named inbox file, the launcher does not guess another file or resume with a dangling brief: it reconciles the same delivery with the worker before resume or obtains a new steering delivery. A missing, mismatched or unverified delivery blocks that resume.
 
@@ -1489,13 +1489,13 @@ This division governs creation of an isolated run, the read-back result, and an 
 
 **Terminology (Fresh launch)** · `term:lanes:fresh-launch`
 
-A fresh launch creates a previously absent run directory and a new harness thread from the complete audited brief. It has no resume thread or existing run argument. Its first worker output is the declared read-back, not task work, whenever the dispatch is gated. Reusing a directory, copying a prior thread identity, or omitting the brief is not fresh launch.
+A fresh launch creates a previously absent run directory and a new harness thread from the complete audited brief. It has no resume thread or existing run argument. Its first act is the declared read-back by mail; it waits for authorization within the running round (`proto:dispatch:read-back-gate`). Reusing a directory, copying a prior thread identity, or omitting the brief is not fresh launch.
 
 The deployed directory name combines a UTC creation stamp and a declared lane name beneath absolute `LANE_RUNS_ROOT` when set, or beneath `runs` below the parent of the binary's directory when unset; a binary in `~/.local/bin` therefore defaults to `~/.local/runs`, and an empty or relative override is a usage error. That convention does not weaken the identity rule: the allocator must prevent a same-name, same-stamp collision and must refuse rather than merge with a directory already owned by another lane.
 
 **Terminology (Gated resume)** · `term:lanes:gated-resume`
 
-A gated resume continues the same harness thread in the same run directory after an explicit authorization event. The first work resume carries the recorded `PROCEED`; later resumes carry verification evidence or another instruction already permitted by the original brief. The resume message may clarify or narrow work but cannot amend the declaration, add files, relax a hard rule, or substitute silence for authorization.
+A gated resume continues the same harness thread in the same run directory after an explicit authorization event. The initial read-back exchange continues within the running round and needs no harness resume (`proto:dispatch:read-back-gate`); a resume after interruption preserves that exchange and requires its recorded authorization before task work, while later resumes carry verification evidence or another instruction already permitted by the original brief. The resume message may clarify or narrow work but cannot amend the declaration, add files, relax a hard rule, or substitute silence for authorization.
 
 Resume requires both the thread identity from the run's thread-start event and the existing run directory. A missing or mismatched member is a continuity failure, not permission to guess, use the most recent thread, or create a fresh run under the old identity.
 
@@ -1507,26 +1507,26 @@ Fresh launch proceeds in this order:
 2. Create the isolated run directory and durably write the exact prompt to the original-brief record before starting the child.
 3. Construct a fresh JSON-event execution with the declared working root and sandbox, the declared model and effort controls when applicable, and the run's last-message path. Do not supply a resume identity.
 4. Start the child with the saved brief as its input. Append its event output to the event stream and its diagnostics to the separate standard-error record while the wrapper's monitor measures the live step.
-5. Record the thread identity from the thread-start event and capture the first nonempty worker message. For a gated dispatch, require the process to stop after that read-back rather than proceeding into task actions.
+5. Record the thread identity from the thread-start event and retain the read-back exchange as mail evidence. The worker waits on its own inbox within the running round and begins task work only on its own loop's authorization (`proto:dispatch:read-back-gate`); the read-back does not require the child to exit.
 6. Wait for the child, settle its files, classify its status and wall time, and publish the step-owned wrapper report last. Return the same process status required by the report contract.
 
 Argument or allocation failure stops before child creation and cannot create a lane claimed as launched. The wrapper's terminal line and stored copy use the existing output contract (`[TOOLS-spec:output:codex-lane-report]`).
 
-**Protocol (Read-back resume)** · `proto:lanes:read-back-resume`
+**Protocol (Read-back continuation)** · `proto:lanes:read-back-resume`
 
-Read-back resume proceeds in this order:
+The read-back resumes task work within the running round, not by ending and relaunching the worker:
 
-1. Retain the exact first output, its event boundary, the launch-step report, and the orchestrator's field-by-field audit. Resolve the same thread identity and run directory from that evidence.
-2. Require an explicit, recorded `PROCEED` authorized under (`proto:dispatch:read-back-gate`). If the audit failed, is absent, or names another dispatch, do not resume.
-3. Give the resume a unique step name, preserve the preceding step's report, and durably write the exact proceed message to that step's input record. Remove the shared live-step report only after its preceding bytes have been retained.
-4. Start a resume execution with the same working root, sandbox, declared harness values, thread identity, and run directory. Append new events and diagnostics; do not replace the original brief or prior event bytes.
-5. Monitor the step from its own starting event offset, collect its result, and publish its report according to the ordinary step completion order.
+1. Retain the exact read-back letter, its delivery evidence, the same thread identity and run directory, and the orchestrator's field-by-field audit.
+2. When a letter reaches the worker's inbox, the worker's own wait ends, whether it held that wait open or a watcher of its own woke it, and the worker reads the letter. Require the explicit authorization letter from its own loop under (`proto:dispatch:read-back-gate`); if the audit failed, is absent, or names another dispatch, task work remains gated.
+3. Continue work in that round after authorization, retaining its delivery evidence and the worker's receipt before the first task action. A correction instead repeats the read-back exchange without starting work.
 
-The next lifecycle step belongs to the same lane and run directory. Once its driver has established the new step, message the lane's existing Sonnet watcher with the step identity, evidence location and absolute UTC deadline; a boxed round's active directory is a capture target, not a new watcher identity.
+If the round is interrupted, recovery uses the same thread and run directory and the ordinary authorized mail resume (`proto:mail:round-transport`), preserving the exchange rather than treating interruption as permission. A notice alone never resumes a paused lane. Once the driver establishes a recovered step, message the lane's existing Sonnet watcher with its step identity, evidence location and absolute UTC deadline; a boxed round's active directory is a capture target, not a new watcher identity.
+
+For that recovery, retain the preceding step's report before removing the shared live-step report, give the resumed step a unique name and durably record its exact input. Preserve the working root, sandbox and declared harness values; append events and diagnostics without replacing the original brief or prior evidence. Monitor from the recovered step's own starting event offset and publish its report in the ordinary completion order.
 
 **Requirement (Read-back evidence)** · `req:lanes:read-back-evidence`
 
-The run evidence must preserve the original brief, complete first restatement, thread identity, launch event range, launch report, audit result, authorization identity, exact proceed message, and their ordering and times. When the harness's last-message file is empty because a trailing empty message replaced it, the recorder must retain the last nonempty worker message from the event stream rather than treating the read-back as absent or inventing text.
+The run evidence must preserve the original brief, complete read-back and any correction letters, thread identity, launch event range, launch report, audit result, authorization identity, exact proceed letter, delivery evidence, worker receipt, and their ordering and times. A harness transcript or last-message file does not substitute for the mail exchange.
 
 Because resume reuses the live report pathname, the preceding report must be archived under its step identity before removal. A copy held only in transient chat or process output is insufficient for run-directory replay. Read-back evidence shows uptake and authorization; it does not prove that later work is correct.
 
@@ -1635,7 +1635,7 @@ Every conforming lane monitor must apply that no-growth window and runaway multi
 
 **Rule (Budget overrun)** · `rule:lanes:budget-overrun`
 
-Crossing the effective budget creates a wall-time finding immediately. If event bytes continue to grow, the wrapper must let the step run toward its natural terminal condition, subject only to a separately proven stall or the absolute runaway bound. An approved gateway run of the step's registered lane, with its verdict present, no audited result, and time remaining inside its proposal timeout, or an audited roster `request` of that registered lane with neither a `result` nor a `refusal` for its sequence and time remaining inside the command's registered wall budget, is progress under the same stall window. It must not signal the child merely because wall time exceeds the budget.
+Crossing the effective budget creates a wall-time finding immediately. If event bytes continue to grow, the wrapper must let the step run toward its natural terminal condition, subject only to a separately proven stall or the absolute runaway bound. An approved gateway run of the step's registered lane, with its verdict present, no audited result, and time remaining inside its proposal timeout, or an audited roster `request` of that registered lane with neither a `result` nor a `refusal` for its sequence and time remaining inside the command's registered wall budget, is progress under the same stall window. A lane worker at the read-back gate whose read-back or corrected read-back has been delivered to its own loop, with no reply to it yet delivered to the worker, is progress under the same stall window (`proto:dispatch:read-back-gate`). It must not signal the child merely because wall time exceeds the budget.
 
 At natural success the wrapper classifies the step `OVER-BUDGET` while returning successful status as required by (`[TOOLS-spec:output:codex-lane-report]`). At natural failure or a later kill, the more specific terminal classification governs the verdict, but the report and lane findings still disclose the overrun. Increasing a budget after start or omitting the finding is prohibited.
 
@@ -1647,7 +1647,7 @@ Runaway termination preserves the run directory and all bytes already written. I
 
 **Scenario (Stalled step)** · `scenario:lanes:stalled-step`
 
-Detection requires both conditions at one monitor probe: elapsed wall time is strictly greater than the effective budget, and neither the append-only event size nor a credited approved gateway run nor a credited roster `request` of the step's registered lane has supplied progress for strictly more than the declared 120-second stall window. The starting event size and each growth sample belong to the current step, so historical bytes from an earlier resume cannot reset its clock. Wall time alone, quiet standard error, an old last message, or capture consumer silence does not prove a stall.
+Detection requires both conditions at one monitor probe: elapsed wall time is strictly greater than the effective budget, and neither the append-only event size nor a credited approved gateway run nor a credited roster `request` of the step's registered lane nor a credited read-back wait (`rule:lanes:budget-overrun`) has supplied progress for strictly more than the declared 120-second stall window. The starting event size and each growth sample belong to the current step, so historical bytes from an earlier resume cannot reset its clock. Wall time alone, quiet standard error, an old last message, or capture consumer silence does not prove a stall.
 
 Detection proves silence, which is not by itself an ending. Before the classification is chosen the owner reads the step's own event region: a region already ending in the backend's terminal result event belongs to a child that published its finish and then idled — a step measured 125 seconds past its own result on a 2,400-second budget was stopped and filed as a stall, which sent its reader to a resume the step did not need — and that child is stopped exactly as this scenario stops one, while the verdict, the status, and the evidence record the finish it reached (`term:lanes:wall-time-classification`). `STALLED-KILLED` is reserved for a child whose events stopped growing while it was still meant to be working, and recovery below applies only to that case, because a step that reached its own result had nothing interrupted.
 

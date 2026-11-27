@@ -20,6 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Gate every lane worker on a read-back letter and its own loop's authorization by mail, with the worker waiting on its own inbox within the running round (`rule:dispatch:explicit-read-back`), (`proto:dispatch:read-back-gate`). Compatibility: lane workers no longer use audit-first or exit for a separate proceed launch, and instances must provide mail and the worker's wait; a dispatch that is not a lane worker, such as a Sonnet watcher or an in-harness subagent, keeps its explicit gated or audit-first policy.
+
 - Record priorities-register holdings by their item extents without holder names, keeping the lane-to-items association in process records and the same column form in public and instance repositories (`def:dispatch:priorities-register`). Compatibility: the backlog manager rewrites earlier holding cells at the next intake; nothing reads the column by program.
 
 ## [0.2.2] - 2026-11-21

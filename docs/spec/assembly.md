@@ -96,12 +96,12 @@ sig | sig:dispatch:dispatch-declaration | Signature (Dispatch declaration) | Fix
 tab | tab:dispatch:role-roster | Table (Role roster) | Map task classes to normal-tier and Sonnet watcher roles without embedding current model names.
 rule | rule:dispatch:explicit-model | Rule (Explicit model) | Require every dispatch to state its selected model rather than inherit one.
 rule | rule:dispatch:explicit-reasoning | Rule (Explicit reasoning depth) | Require every dispatch to state its intended reasoning depth.
-rule | rule:dispatch:explicit-read-back | Rule (Explicit read-back policy) | Require every dispatch to state whether work is gated after the first restatement.
+rule | rule:dispatch:explicit-read-back | Rule (Explicit read-back policy) | Gate every lane worker by a read-back and authorization exchanged with its own loop by mail.
 rule | rule:dispatch:task-weight-selection | Rule (Task-weight selection) | Select worker capability from the bounded bite's judgment and verification burden.
 rule | rule:dispatch:follower-exception | Rule (Sonnet watcher exception) | Permit the Sonnet watcher role in normal operation only for non-deliverable tracking work.
 req | req:dispatch:manufactured-bite | Requirement (Manufactured bite) | Require exact scope, files, constraints, verification, and report shape before launch.
 req | req:dispatch:design-names-focused-tests | Requirement (Design names its focused tests) | Name focused tests, their commands and claims, deferred testing and continuing obligations before implementation.
-proto | proto:dispatch:read-back-gate | Protocol (Read-back gate) | Sequence first-output restatement, audit, correction if needed, and explicit proceed.
+proto | proto:dispatch:read-back-gate | Protocol (Read-back gate) | Sequence read-back mail, the worker's inbox wait, audit, correction if needed, and authorization by mail.
 scenario | scenario:dispatch:read-back-correction | Scenario (Read-back correction) | Split or promote a bite after the permitted correction still misses its contract.
 rule | rule:dispatch:gated-tier-audit | Rule (Gated-tier audit) | Require diff review and independent claim recomputation for gated workers.
 rule | rule:dispatch:no-background-task-chips | Rule (No background-task chips) | Route follow-up work into the project backlog instead of spawning untracked task chips.
@@ -246,7 +246,7 @@ def | def:lanes:budget | Definition (Budget) | Define expected wall time plus to
 term | term:lanes:fresh-launch | Terminology (Fresh launch) | Name creation of a new run directory and thread from an audited brief.
 term | term:lanes:gated-resume | Terminology (Gated resume) | Name continuation of the same thread after explicit proceed or verify feedback.
 proto | proto:lanes:fresh-launch | Protocol (Fresh launch) | Create the run, record declarations, start the worker, and capture its first output.
-proto | proto:lanes:read-back-resume | Protocol (Read-back resume) | Deliver proceed to the recorded thread only after the restatement passes audit.
+proto | proto:lanes:read-back-resume | Protocol (Read-back continuation) | Continue the running worker after authorization by mail, preserving the gate across interruption.
 req | req:lanes:read-back-evidence | Requirement (Read-back evidence) | Preserve the restatement and proceed event in the run evidence.
 rule | rule:lanes:run-isolation | Rule (Run isolation) | Keep each lane's mutable evidence and execution state in its own run directory.
 rule | rule:lanes:append-only-events | Rule (Append-only events) | Grow event evidence monotonically and never rewrite bytes already offered to capture consumers.
