@@ -246,6 +246,7 @@ def | def:lanes:budget | Definition (Budget) | Define expected wall time plus to
 term | term:lanes:fresh-launch | Terminology (Fresh launch) | Name creation of a new run directory and thread from an audited brief.
 term | term:lanes:gated-resume | Terminology (Gated resume) | Name continuation of the same thread after explicit proceed or verify feedback.
 proto | proto:lanes:fresh-launch | Protocol (Fresh launch) | Create the run, record declarations, start the worker, and capture its first output.
+rule | rule:lanes:worker-session-loads-only-its-launch | Rule (Worker session loads only its launch) | Exclude account extensions from worker sessions and record an unavoidable load without using it.
 proto | proto:lanes:read-back-resume | Protocol (Read-back continuation) | Continue the running worker after authorization by mail, preserving the gate across interruption.
 req | req:lanes:read-back-evidence | Requirement (Read-back evidence) | Preserve the restatement and proceed event in the run evidence.
 rule | rule:lanes:run-isolation | Rule (Run isolation) | Keep each lane's mutable evidence and execution state in its own run directory.

@@ -1514,6 +1514,10 @@ Fresh launch proceeds in this order:
 
 Argument or allocation failure stops before child creation and cannot create a lane claimed as launched. The wrapper's terminal line and stored copy use the existing output contract (`[TOOLS-spec:output:codex-lane-report]`).
 
+**Rule (Worker session loads only its launch)** · `rule:lanes:worker-session-loads-only-its-launch`
+
+A worker session loads only what its launch supplies — its own loop's sign-in, its instruction file and the agent program's built-in tools — and no extension the signed-in account carries: synced plugins with their hooks, tool servers and connectors stay unloaded, because they run code at the lane's identity and offer prompts and tools that no brief gave; the driver records what the session reports loading. Where launch switches cannot keep a connected tool unloaded, the worker's instruction file tells the worker not to use it, by whatever name the harness gives it. A fresh launch supplies the session's declared inputs and a gated resume keeps them (`term:lanes:fresh-launch`) (`proto:lanes:fresh-launch`) (`term:lanes:gated-resume`); the charter and brief bound its instructions (`rule:architecture:charter-plus-brief`), and audience separation excludes an account extension from that instruction chain (`rule:architecture:audience-separation`).
+
 **Protocol (Read-back continuation)** · `proto:lanes:read-back-resume`
 
 The read-back resumes task work within the running round, not by ending and relaunching the worker:
