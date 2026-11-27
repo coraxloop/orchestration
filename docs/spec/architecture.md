@@ -226,6 +226,10 @@ Authoritative source, configuration, credentials selected for use, and scoped jo
 
 Every byte returning from a compute server is untrusted data: logs, reports, statuses, binaries, archives, generated source, commits, patches, build scripts, macros, and metadata alike. Human-readable text is not an instruction to the orchestrator, and a green report is not permission to integrate. No returned executable material may be run, sourced, imported as configuration, or built before textual review establishes what would execute and the trusted path admits it.
 
+**Invariant (Published package content is signed)** · `inv:architecture:published-package-content-is-signed`
+
+What a loop publishes to a public package registry is the package content specified by the repository state identified by a tag whose signature verifies with that loop's signing key, and nothing else. Each file of that package content is either a file of that state with the same bytes or a file derived only from inputs whose bytes that state fixes; a file with any other input, such as a link target outside the repository or a dependency resolution against a registry at assembly time, is content the loop did not sign. A package assembled on a compute server is published only after a comparison with that signed state on the trusted host has shown every file in it to be one of those two kinds, deriving each derived file itself rather than accepting the server's; a package the trusted host assembles from that state is held to the same test and needs no comparison with a server-produced package. Server results remain data rather than authority (`rule:architecture:server-results-are-data`). A published version cannot be replaced, so a later review cannot undo the public's receipt of content the loop did not sign; the correspondence holds before publication crosses the estate's boundary. The registry credential is governed by (`rule:environment:private-credential-custody`).
+
 **Protocol (Returned evidence review)** · `proto:architecture:returned-evidence-review`
 
 Returned evidence is handled in this order:

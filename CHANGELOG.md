@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Bind what a loop publishes to a public package registry to the package content of its signed tag, with comparison before publication for packages assembled on a compute server (`inv:architecture:published-package-content-is-signed`).
+
 - An operations loop begins a matter with its users, the few properties that must hold and the simplest options, and builds tools last, after the problem domain and its minimal invariants, whose ratification is the most important matter to bring to an owner (`prin:oper:concept-before-constraints`), (`prin:oper:tools-come-last`). Compatibility: these principles belong to the operations profile, without waiving adopted rules or making invariant ratification the owner's only concern.
 
 - Let a review letter choose reading only or grant specified preparation and correction powers, with mandatory bounds on changes and gate evidence for the tree that lands (`rule:dispatch:review-preparation-and-correction-are-granted`); requirements enter only through adopted labels (`rule:dispatch:briefs-cite-the-rules-they-state`). The review-branch protocol describes both forms, the loop staging for a reading review and the reviewer preparing under a grant (`proto:dispatch:review-branch-landing`), and the role roster takes review's model from the normal roster instead of the producing default (`tab:dispatch:role-roster`). Compatibility: a review letter that grants nothing is a reading review on the loop's staged branch, as the review branch was before; every review letter now names its source commits by full hash and its destination base.

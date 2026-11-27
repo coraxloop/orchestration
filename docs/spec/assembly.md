@@ -61,6 +61,7 @@ req | req:architecture:harness-equivalent-outcomes | Requirement (Harness-equiva
 rule | rule:architecture:mutable-state-ownership | Rule (Mutable-state ownership) | Assign every mutable state file or registry to exactly one maintaining authority.
 rule | rule:architecture:host-to-server-direction | Rule (Host-to-server direction) | Permit authoritative source to flow from the trusted host into the compute domain only.
 rule | rule:architecture:server-results-are-data | Rule (Server results are data) | Treat every artifact returning from the server as untrusted data pending review.
+inv | inv:architecture:published-package-content-is-signed | Invariant (Published package content is signed) | Bind public registry package content to the loop's signed tag, comparing server-assembled packages before publication.
 proto | proto:architecture:returned-evidence-review | Protocol (Returned evidence review) | Sequence quarantine, textual inspection, local integration, and trusted verification.
 req | req:architecture:quarantined-import | Requirement (Quarantined import) | Require returned source history to land in isolated references before integration.
 inv | inv:architecture:trusted-final-gate | Invariant (Trusted final gate) | Keep the verdict of record on reviewed host state regardless of server-green evidence.
