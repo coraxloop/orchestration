@@ -101,11 +101,11 @@ rule | rule:dispatch:task-weight-selection | Rule (Task-weight selection) | Sele
 rule | rule:dispatch:follower-exception | Rule (Sonnet watcher exception) | Permit the Sonnet watcher role in normal operation only for non-deliverable tracking work.
 req | req:dispatch:manufactured-bite | Requirement (Manufactured bite) | Require exact scope, files, constraints, verification, and report shape before launch.
 req | req:dispatch:design-names-focused-tests | Requirement (Design names its focused tests) | Name focused tests, their commands and claims, deferred testing and continuing obligations before implementation.
-proto | proto:dispatch:read-back-gate | Protocol (Read-back gate) | Sequence read-back mail, the worker's inbox wait, audit, correction if needed, and authorization by mail.
+proto | proto:dispatch:read-back-gate | Protocol (Read-back gate) | Sequence enrollment where signed letters are active, read-back mail, the worker's inbox wait, audit, correction if needed, and authorization by mail.
 scenario | scenario:dispatch:read-back-correction | Scenario (Read-back correction) | Split or promote a bite after the permitted correction still misses its contract.
 rule | rule:dispatch:gated-tier-audit | Rule (Gated-tier audit) | Require diff review and independent claim recomputation for gated workers.
 rule | rule:dispatch:no-background-task-chips | Rule (No background-task chips) | Route follow-up work into the project backlog instead of spawning untracked task chips.
-listing | listing:dispatch:brief-opener | Listing (Brief opener) | Fix the first line of every brief that invokes the read-back gate.
+listing | listing:dispatch:brief-opener | Listing (Brief opener) | Fix the brief opener, including enrollment before read-back where signed letters are active.
 conv | conv:dispatch:two-commit-tracks | Convention (Two commit tracks) | Separate ungated squash commits from a budget of gated named commits.
 inv | inv:dispatch:callbacks-before-watchdog | Invariant (Callbacks before watchdog) | Bind lane results to their Sonnet watcher and loop letters to the independent inbox watcher; heartbeat wakeups check watchers only.
 proto | proto:dispatch:inbox-watcher | Protocol (Loop inbox watcher) | Keep an inbox watcher active independently of heartbeat, with bounded blocking calls, held metadata and once-only hand-backs.

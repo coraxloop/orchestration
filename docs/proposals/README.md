@@ -7,6 +7,7 @@ Reading order and parent: (`guide:docnav:documentation`).
 |[Concept proposal for the orchestration specification](spec-concept.md)|(`proposal:specconcept:orchestration-specification-concept`)|
 |[Root-server account model](root-server-account-model.md)|(`proposal:serveraccounts:root-server-account-model`)|
 |[Worker launcher](run-worker.md)|(`proposal:runworker:per-worker-uid-launcher`)|
+|[Signed letters between a lane and its loop](signed-lane-letters.md)|(`proposal:laneletters:signed-lane-letters`)|
 |[Resident server steward](resident-steward.md)|(`proposal:residentsteward:resident-server-steward`)|
 |[Permission triage](permission-triage.md)|(`proposal:permissiontriage:rubric-driven-model-gate`)|
 |[Per-account WireGuard routing on root-full servers](per-user-wireguard-routing.md)|(`proposal:wireguard:per-account-wireguard-routing`)|

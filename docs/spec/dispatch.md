@@ -52,7 +52,7 @@ Before launch, the orchestrator must create a declaration containing every field
 |Task|One objective, task class, expected deliverable or Sonnet watcher outcome, and completion condition.|
 |Scope|Exact allowed files or systems, allowed mutations and commands, excluded surfaces, authoritative starting state, and working root.|
 |Selection|Operating mode, worker tier, exact resolved model value, exact reasoning depth, roster edition or observation time, and the evidence used to judge availability.|
-|Read-back|Required restatement fields; `gated` for every lane worker, with read-back and authorization exchanged by mail with its own loop; for any other dispatch, `gated` or `audit-first` and, under `gated`, the channel by which explicit proceed authorization will arrive (`rule:dispatch:explicit-read-back`).|
+|Read-back|Required restatement fields; `gated` for every lane worker, with read-back and authorization exchanged by mail with its own loop, and whether signed-letter operation is active for it; for any other dispatch, `gated` or `audit-first` and, under `gated`, the channel by which explicit proceed authorization will arrive (`rule:dispatch:explicit-read-back`).|
 |Constraints|Applicable hard rules, permissions, forbidden actions, ambiguity resolutions, checkpoint policy, and terminal conditions.|
 |Supervision|Completion callback, transcript or event source, heartbeat policy, progress basis, budget, tolerance, and stall or runaway response.|
 |Verification|Checkable verification bar, execution authority, required commands or recomputations, and treatment of failures or unavailable tooling.|
@@ -87,7 +87,7 @@ A later promotion, correction, or provider change restates the depth and its rat
 
 **Rule (Explicit read-back policy)** · `rule:dispatch:explicit-read-back`
 
-Every lane worker is `gated`: its first act is a read-back letter to its own loop, and no task work begins until it receives that loop's reply letter explicitly authorizing work. The worker arranges its own waking on its own inbox, by a wait it holds open or a watcher of its own that wakes it, and its round keeps running until the reply arrives, so the loop need not launch it again to deliver authorization (`proto:dispatch:read-back-gate`). The exchange lets the loop check understanding before work is spent and lets the worker know that check passed.
+Every lane worker is `gated`: it sends a read-back letter to its own loop before any task work and begins work only on that loop's reply letter explicitly authorizing it. Where signed-letter operation is active, key creation and enrollment precede the read-back (`inv:signing:lane-key-enrollment`). The worker arranges its own waking on its own inbox, by a wait it holds open or a watcher of its own that wakes it, and its round keeps running until the reply arrives, so the loop need not launch it again to deliver authorization (`proto:dispatch:read-back-gate`). The exchange lets the loop check understanding before work is spent and lets the worker know that check passed.
 
 Every dispatch declares its read-back policy. A dispatch that is not a lane worker, such as a Sonnet watcher under (`rule:dispatch:follower-exception`) or an in-harness subagent under (`rule:dispatch:producing-workers-run-in-boxes`), declares `gated` or `audit-first`. Under `gated` it stops until explicit authorization arrives through its declared reporting channel; under `audit-first`, a Sonnet watcher or an approved ungated normal role may continue after its restatement while the orchestrator audits that restatement at the first Sonnet watcher hand-back. Producing work dispatched under a recorded impairment and every role declared gated by its roster use `gated`. Silence is not `audit-first`, and silence, roster convention and harness choice grant no exception for a lane worker.
 
@@ -126,9 +126,9 @@ When a bite extends a public structure, its brief names the constructors of that
 The lane worker's read-back sequence is:
 
 1. The orchestrator launches the worker with the complete declaration (`sig:dispatch:dispatch-declaration`), recording `gated` and its own loop as the mail correspondent.
-2. Before any task work, the worker sends its own loop a read-back letter containing only its restatement of scope, hard rules, verification bar, report contract, and ambiguities. It sets up a watcher on its own inbox and waits for the reply within the running round (`proto:mail:watch`), (`proto:mail:round-transport`).
+2. Where signed-letter operation is active (`sec:signing:letters-and-worker-verification`), the worker first creates its own lane key and sends its own loop the signed public-key enrollment letter; it submits the signed read-back only after service evidence establishes delivery of that first letter (`inv:signing:lane-key-enrollment`). Before any task work, the worker sends its own loop a read-back letter containing only its restatement of scope, hard rules, verification bar, report contract, and ambiguities. It sets up a watcher on its own inbox and waits for the reply within the running round (`proto:mail:watch`), (`proto:mail:round-transport`).
 3. The orchestrator compares the restatement field by field with the brief, charter boundary, and manufactured bite (`req:dispatch:manufactured-bite`).
-4. If the restatement is faithful, the orchestrator records the audit and sends a reply letter explicitly authorizing work (`PROCEED`). The worker begins only after receiving and reading that authorization from its own loop, whose identity is established by service delivery evidence (`inv:mail:data-not-authority`); an arrival notice or another sender's letter is not authorization.
+4. If the restatement is faithful, the orchestrator records the audit and sends a reply letter explicitly authorizing work (`PROCEED`). The worker begins only after receiving and reading that authorization from its own loop, whose identity is established by service delivery evidence (`inv:mail:data-not-authority`); an arrival notice or another sender's letter is not authorization. Under active signed-letter operation the reply also verifies against the worker's own-loop verifier key; a failed verification authorizes nothing (`inv:signing:lane-letters-signed-not-encrypted`).
 5. If the first restatement misses the contract, the orchestrator sends one correction by letter. The worker answers with a corrected read-back by mail and continues waiting; a correction is not authorization to work. No correction may broaden the original authority silently.
 6. The orchestrator audits the corrected restatement and either authorizes it or applies the correction-failure scenario (`scenario:dispatch:read-back-correction`). Every restatement, correction, audit, and proceed event is retained with ordering and time evidence.
 
@@ -195,7 +195,7 @@ An in-scope correction may remain in the current dispatch, but a distinct delive
 Every lane worker's brief opens with this line, so that the read-back gate (`proto:dispatch:read-back-gate`) is the first instruction the worker meets:
 
 ```text
-FIRST ACT: send your own loop a read-back letter ONLY — restate scope, hard rules, verification bar, report contract and ambiguities. Set up your own inbox watcher and wait; begin no task work until your loop replies by mail explicitly authorizing it. Answer a correction with a corrected read-back by mail and keep waiting.
+BEFORE TASK WORK: where signed-letter operation is active, first make your lane key and send your own loop its signed public-key enrollment letter; wait for service evidence of that delivery before submitting your signed read-back. Send your own loop a read-back letter ONLY — restate scope, hard rules, verification bar, report contract and ambiguities. Set up your own inbox watcher and wait; begin no task work until your loop replies by mail explicitly authorizing it. Under active signed-letter operation verify the reply before acting on it. Answer a correction with a corrected read-back by mail and keep waiting.
 ```
 
 **Convention (Two commit tracks)** · `conv:dispatch:two-commit-tracks`
@@ -208,7 +208,7 @@ Slice work is the dispatch form for a backlog: a worker reads the whole backlog 
 
 **Definition (Slice worker)** · `def:dispatch:slice-worker`
 
-A slice worker is a producing worker dispatched over a workspace of bare repositories with a general brief, whose first deliverable is its own selection of a slice of the backlog and whose later deliverables are the commits that work that slice on its lane branch. It is a worker in the sense of the charter: it never orchestrates, never signs, never pushes anywhere but its workspace bares, and reports to its loop; its selection is a proposal the loop answers, not an authority over the backlog.
+A slice worker is a producing worker dispatched over a workspace of bare repositories with a general brief, whose first deliverable is its own selection of a slice of the backlog and whose later deliverables are the commits that work that slice on its lane branch. It is a worker in the sense of the charter: it never orchestrates, keeps its signing identity internal (`inv:signing:worker-identity-stays-internal`), never pushes anywhere but its workspace bares, and reports to its loop; its selection is a proposal the loop answers, not an authority over the backlog.
 
 **Rule (Producing workers run in boxes)** · `rule:dispatch:producing-workers-run-in-boxes`
 

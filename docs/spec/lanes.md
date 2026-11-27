@@ -56,7 +56,7 @@ This division governs creation of an isolated run, the read-back result, and an 
 
 **Terminology (Fresh launch)** · `term:lanes:fresh-launch`
 
-A fresh launch creates a previously absent run directory and a new harness thread from the complete audited brief. It has no resume thread or existing run argument. Its first act is the declared read-back by mail; it waits for authorization within the running round (`proto:dispatch:read-back-gate`). Reusing a directory, copying a prior thread identity, or omitting the brief is not fresh launch.
+A fresh launch creates a previously absent run directory and a new harness thread from the complete audited brief. It has no resume thread or existing run argument. Its read-back by mail follows enrollment where signed-letter operation is active (`inv:signing:lane-key-enrollment`); it waits for authorization within the running round (`proto:dispatch:read-back-gate`). Reusing a directory, copying a prior thread identity, or omitting the brief is not fresh launch.
 
 The deployed directory name combines a UTC creation stamp and a declared lane name beneath absolute `LANE_RUNS_ROOT` when set, or beneath `runs` below the parent of the binary's directory when unset; a binary in `~/.local/bin` therefore defaults to `~/.local/runs`, and an empty or relative override is a usage error. That convention does not weaken the identity rule: the allocator must prevent a same-name, same-stamp collision and must refuse rather than merge with a directory already owned by another lane.
 

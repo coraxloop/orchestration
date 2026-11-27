@@ -4,7 +4,7 @@ This is the first reading for contributors, workers and reviewers in the generic
 
 ## Select and work a slice · `sec:contributing:slice-work`
 
-Clone the supplied workspace bare into a checkout of your own, start your lane branch from the base named by the brief, and push only the lane branch to the workspace bare and the compute mirror explicitly named by the working letter (`rule:dispatch:workers-clone-from-bare-repositories`). A producing worker follows the boxed execution rule and its reported in-harness exception (`rule:dispatch:producing-workers-run-in-boxes`). Never sign a worker commit or touch a signing key: the loop makes the reviewed commits of record.
+Clone the supplied workspace bare into a checkout of your own, start your lane branch from the base named by the brief, and push only the lane branch to the workspace bare and the compute mirror explicitly named by the working letter (`rule:dispatch:workers-clone-from-bare-repositories`). A producing worker follows the boxed execution rule and its reported in-harness exception (`rule:dispatch:producing-workers-run-in-boxes`). Lane repositories are provisioned with signing disabled; the loop makes the reviewed commits of record (`rule:signing:superloop-signs-at-import`). A worker's own signing identity remains internal (`inv:signing:worker-identity-stays-internal`), and the loop's private key is never accessible to it.
 
 Read each item's first status paragraph together with the priorities register, including dependencies, reading, verification bar and holdings. Select unheld work. Propose twenty to thirty rows, or the whole backlog when it holds fewer, and stop for the working letter (`proto:dispatch:slice-dispatch`). For each row report its label and repository, order and reason, intended commit or coherent pair, files, tests, wall estimate and contradictions with the tree. Name dependencies on another lane rather than taking its held work.
 
@@ -32,7 +32,7 @@ The adopted specification and contract sources below carry the repository's Inva
 |[adr/011-environment-kinds.md](adr/011-environment-kinds.md)|(`sec:kinds:invariants`), (`sec:kinds:attestation`)|
 |[adr/014-label-calculus.md](adr/014-label-calculus.md)|(`sec:labels:warrants-and-citations`)|
 |[adr/015-test-label-profile.md](adr/015-test-label-profile.md)|(`sec:profiles:test-census`)|
-|[docs/commit-signing.md](docs/commit-signing.md)|(`sec:signing:generation-and-purge`), (`sec:signing:letters-and-worker-verification`)|
+|[docs/commit-signing.md](docs/commit-signing.md)|(`sec:signing:one-keyring-per-superloop`), (`sec:signing:generation-and-purge`), (`sec:signing:letters-and-worker-verification`)|
 |[docs/spec/architecture.md](docs/spec/architecture.md)|(`sec:architecture:authority-layers`), (`sec:architecture:harness-boundaries`), (`sec:architecture:trust-and-state`)|
 |[docs/spec/conformance.md](docs/spec/conformance.md)|(`sec:conformance:scope`)|
 |[docs/spec/dispatch.md](docs/spec/dispatch.md)|(`sec:dispatch:supervision`)|

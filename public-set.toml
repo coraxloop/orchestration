@@ -285,6 +285,9 @@ pattern = "docs/proposals/root-server-account-model.md"
 pattern = "docs/proposals/run-worker.md"
 
 [[include.rows]]
+pattern = "docs/proposals/signed-lane-letters.md"
+
+[[include.rows]]
 pattern = "docs/proposals/spec-concept.md"
 
 [[include.rows]]

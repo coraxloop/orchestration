@@ -30,6 +30,7 @@ proposal_names = [
   'proposals/resident-steward.md',
   'proposals/root-server-account-model.md',
   'proposals/run-worker.md',
+  'proposals/signed-lane-letters.md',
   'proposals/spec-concept.md',
 ]
 proposal_names_paths = []
