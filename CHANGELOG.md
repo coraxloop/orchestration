@@ -22,6 +22,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Preserve atomic delivery and recoverable bytes across permitted worker-workspace removal, contain unavailable endpoints and resolve accepted transactions before deregistration releases their pins (`inv:mail:delivery-recovery`), (`req:mail:inbox-publication`), (`req:mail:service-and-unit`), (`rule:mail:retention`). Compatibility: activated removable workspaces cannot use disappearance of a removable temporary as proof of publication; unavailable sender restoration stays pending rather than discarding bytes to free capacity.
+
 - Define the host-worker form and coordinated worker-arrival activation, extending prepared birth and registration while retaining the in-harness exception (`def:lanes:host-worker`), (`rule:lanes:worker-arrival-activation`), (`req:mail:worker-birth`), (`rule:mail:ownership`), (`rule:dispatch:host-removal-authority`). Compatibility: activated host workers share a loop-specific subordinate identity and lack box isolation and door effect records; their loop may remove their workspace with loss of unshipped work. Existing mailbox and read-back obligations are not excused, and the new form requires activation.
 
 - Treat a connected tool that a session offers and its worker does not use as an offered tool, which the worker reports before carrying on, rather than instruction-surface contamination; the exception reaches neither a used tool nor an extension that acts without use (`scenario:architecture:instruction-surface-contamination`). Compatibility: a session offered a connected tool that its worker does not use is no longer treated as contaminated.
