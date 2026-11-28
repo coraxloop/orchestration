@@ -238,6 +238,8 @@ sec | sec:lanes:launch-and-gate | Launch and gate | Organize fresh creation, fir
 sec | sec:lanes:work-and-verification | Work and verification | Organize work steps, verify rounds, corrections, and evidence.
 sec | sec:lanes:observation-and-recovery | Observation and recovery | Organize event growth, capture offsets, diagnostic verdicts, stalls, and runaways.
 sec | sec:lanes:completion | Completion | Organize step markers, reports, budgets, and terminal acceptance.
+def | def:lanes:host-worker | Definition (Host worker) | Define the shared subordinate identity, workspace and provenance and outward-effect limitations.
+rule | rule:lanes:worker-arrival-activation | Rule (Worker arrival activation) | Bind the prepared arrival form only after coordinated prerequisites, without excusing existing gaps.
 def | def:lanes:lane | Definition (Lane) | Define one durable dispatched Codex execution with a run directory and resumable thread.
 def | def:lanes:run-directory | Definition (Run directory) | Define the durable evidence root for events, reports, messages, offsets, and step state.
 sig | sig:lanes:event-stream | Signature (Event stream) | Define the append-only event record consumed by capture tools and Sonnet watchers.
