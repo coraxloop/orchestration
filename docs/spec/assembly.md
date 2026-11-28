@@ -143,7 +143,7 @@ reg | reg:mail:identity-names | Register (Identity name grammar) | Give registry
 lang | lang:mail:names | Language (Mail names) | Fix the ABNF of addresses, slugs and UTC millisecond delivery names.
 def | def:mail:folder | Definition (Mail folder) | Place the five directories and define their names and moves.
 inv | inv:mail:data-not-authority | Invariant (Authority follows sender role) | Preserve principal steering and treat every other sender as data.
-proto | proto:mail:round-transport | Protocol (Steering and resumed rounds) | Bind resumed briefs and watcher evidence to verified mail deliveries.
+proto | proto:mail:round-transport | Protocol (Briefing and steering over mail) | Bind resumed briefs and watcher evidence to verified mail deliveries.
 sec | sec:mail:identity-and-directories | Identity and directories | Bind birth identity, configuration, routing and filesystem access.
 rule | rule:mail:worker-birth-name | Rule (Worker birth name) | Keep worker birth names stable and never reuse them.
 def | def:mail:loop-configuration | Definition (Loop configuration) | Define the loop-owned worker directory and directed whitelist in one TOML file.
@@ -245,6 +245,7 @@ def | def:lanes:run-directory | Definition (Run directory) | Define the durable 
 sig | sig:lanes:event-stream | Signature (Event stream) | Define the append-only event record consumed by capture tools and Sonnet watchers.
 def | def:lanes:lifecycle-step | Definition (Lifecycle step) | Define a launch, work, or verification step with one owning process and terminal record.
 def | def:lanes:budget | Definition (Budget) | Define expected wall time plus tolerance for a lane or recurring step.
+req | req:lanes:worker-arrival-instructions | Requirement (Common worker arrival instructions) | Supply supported pinned standing instructions before the worker reads its delivered brief.
 term | term:lanes:fresh-launch | Terminology (Fresh launch) | Name creation of a new run directory and thread from an audited brief.
 term | term:lanes:gated-resume | Terminology (Gated resume) | Name continuation of the same thread after explicit proceed or verify feedback.
 proto | proto:lanes:fresh-launch | Protocol (Fresh launch) | Create the run, record declarations, start the worker, and capture its first output.
