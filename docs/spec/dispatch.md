@@ -123,6 +123,8 @@ When a bite extends a public structure, its brief names the constructors of that
 
 **Protocol (Read-back gate)** · `proto:dispatch:read-back-gate`
 
+Under (`rule:lanes:worker-arrival-activation`), enrollment and key correction follow (`inv:signing:lane-key-enrollment`) instead of literal first-and-second delivery counts: rejected attempts remain ordered data, and a replacement enrollment is followed by the read-back sent again under its key. Established delivery remains the prerequisite for submission; no separate acceptance letter is required.
+
 The lane worker's read-back sequence is:
 
 1. The orchestrator launches the worker with the complete declaration (`sig:dispatch:dispatch-declaration`), recording `gated` and its own loop as the mail correspondent.

@@ -435,6 +435,8 @@ When a bite extends a public structure, its brief names the constructors of that
 
 **Protocol (Read-back gate)** · `proto:dispatch:read-back-gate`
 
+Under (`rule:lanes:worker-arrival-activation`), enrollment and key correction follow (`inv:signing:lane-key-enrollment`) instead of literal first-and-second delivery counts: rejected attempts remain ordered data, and a replacement enrollment is followed by the read-back sent again under its key. Established delivery remains the prerequisite for submission; no separate acceptance letter is required.
+
 The lane worker's read-back sequence is:
 
 1. The orchestrator launches the worker with the complete declaration (`sig:dispatch:dispatch-declaration`), recording `gated` and its own loop as the mail correspondent.
@@ -849,6 +851,8 @@ The creating loop assigns a worker name under (`lang:mail:names`) when it create
 **Rule (Worker uid lifetime)** · `rule:mail:worker-uid-lifetime`
 
 A boxed worker's uid is reserved exclusively for its lifetime; before worker-arrival activation this exclusive reservation applies to every separate worker. Under (`rule:lanes:worker-arrival-activation`), host workers share their loop's reserved workers uid (`def:lanes:host-worker`), and ending one birth does not release that identity while another birth or surviving process still uses it. Resume preserves the lifetime binding. Retirement reconciles worker processes, private-key deletion before any home files pass into retained custody (`inv:signing:lane-key-custody`), custody of surviving retained files, actor access, configuration and protected lifetime evidence. Plain workspace removal needs no prior retirement procedure: removed mail and files are recorded as lost rather than claimed transferred, and surviving processes, private material and accepted deliveries must still be reconciled. An interrupted retirement keeps the relevant reservation until reconciliation is durable; process exit or pathname absence alone releases nothing. For an exclusive boxed uid, release additionally requires drained processes, transferred retained custody and revoked reusable access; a shared host uid is released only after all its uses meet the corresponding conditions.
+
+Under activated worker arrival and signing, normal worker end also requires the loop to apply the supplied key-no-longer-used certificate to the public key in its own key home and retain that public key retired (`inv:signing:lane-key-enrollment`). The certificate arrives with enrollment rather than becoming a last-minute prerequisite to workspace removal.
 
 A later worker may reuse the numeric uid after that completed retirement, but receives a fresh birth name and reservation identity. It inherits neither the old address nor authority over retained files or journal history. Birth names and retired entries remain permanent under (`rule:mail:worker-birth-name`); numeric uid equality is never evidence that two worker lifetimes are the same. Allocation and recovery reconcile protected lifetime receipts with configuration before making a uid available again (`req:mail:worker-birth`).
 
