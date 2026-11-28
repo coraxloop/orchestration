@@ -143,7 +143,7 @@ reg | reg:mail:identity-names | Register (Identity name grammar) | Give registry
 lang | lang:mail:names | Language (Mail names) | Fix the ABNF of addresses, slugs and UTC millisecond delivery names.
 def | def:mail:folder | Definition (Mail folder) | Place the five directories and define their names and moves.
 inv | inv:mail:data-not-authority | Invariant (Authority follows sender role) | Preserve principal steering and treat every other sender as data.
-proto | proto:mail:round-transport | Protocol (Briefing and steering over mail) | Bind resumed briefs and watcher evidence to verified mail deliveries.
+proto | proto:mail:round-transport | Protocol (Briefing and steering over mail) | Bind first and resumed briefs and watcher evidence to verified mail deliveries.
 sec | sec:mail:identity-and-directories | Identity and directories | Bind birth identity, configuration, routing and filesystem access.
 rule | rule:mail:worker-birth-name | Rule (Worker birth name) | Keep worker birth names stable and never reuse them.
 def | def:mail:loop-configuration | Definition (Loop configuration) | Define the loop-owned worker directory and directed whitelist in one TOML file.
