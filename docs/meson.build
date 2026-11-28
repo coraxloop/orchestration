@@ -23,6 +23,7 @@ endforeach
 proposal_names = [
   'proposals/README.md',
   'proposals/door-self-heal.md',
+  'proposals/every-worker-has-a-mailbox.md',
   'proposals/gateway-outage-recovery.md',
   'proposals/per-user-wireguard-routing.md',
   'proposals/permission-triage.md',
@@ -30,6 +31,7 @@ proposal_names = [
   'proposals/resident-steward.md',
   'proposals/root-server-account-model.md',
   'proposals/run-worker.md',
+  'proposals/signed-lane-letters.md',
   'proposals/spec-concept.md',
 ]
 proposal_names_paths = []

@@ -61,6 +61,7 @@ req | req:architecture:harness-equivalent-outcomes | Requirement (Harness-equiva
 rule | rule:architecture:mutable-state-ownership | Rule (Mutable-state ownership) | Assign every mutable state file or registry to exactly one maintaining authority.
 rule | rule:architecture:host-to-server-direction | Rule (Host-to-server direction) | Permit authoritative source to flow from the trusted host into the compute domain only.
 rule | rule:architecture:server-results-are-data | Rule (Server results are data) | Treat every artifact returning from the server as untrusted data pending review.
+inv | inv:architecture:published-package-content-is-signed | Invariant (Published package content is signed) | Bind public registry package content to the loop's signed tag, comparing server-assembled packages before publication.
 proto | proto:architecture:returned-evidence-review | Protocol (Returned evidence review) | Sequence quarantine, textual inspection, local integration, and trusted verification.
 req | req:architecture:quarantined-import | Requirement (Quarantined import) | Require returned source history to land in isolated references before integration.
 inv | inv:architecture:trusted-final-gate | Invariant (Trusted final gate) | Keep the verdict of record on reviewed host state regardless of server-green evidence.
@@ -95,16 +96,16 @@ sig | sig:dispatch:dispatch-declaration | Signature (Dispatch declaration) | Fix
 tab | tab:dispatch:role-roster | Table (Role roster) | Map task classes to normal-tier and Sonnet watcher roles without embedding current model names.
 rule | rule:dispatch:explicit-model | Rule (Explicit model) | Require every dispatch to state its selected model rather than inherit one.
 rule | rule:dispatch:explicit-reasoning | Rule (Explicit reasoning depth) | Require every dispatch to state its intended reasoning depth.
-rule | rule:dispatch:explicit-read-back | Rule (Explicit read-back policy) | Require every dispatch to state whether work is gated after the first restatement.
+rule | rule:dispatch:explicit-read-back | Rule (Explicit read-back policy) | Gate every lane worker by a read-back and authorization exchanged with its own loop by mail.
 rule | rule:dispatch:task-weight-selection | Rule (Task-weight selection) | Select worker capability from the bounded bite's judgment and verification burden.
 rule | rule:dispatch:follower-exception | Rule (Sonnet watcher exception) | Permit the Sonnet watcher role in normal operation only for non-deliverable tracking work.
 req | req:dispatch:manufactured-bite | Requirement (Manufactured bite) | Require exact scope, files, constraints, verification, and report shape before launch.
 req | req:dispatch:design-names-focused-tests | Requirement (Design names its focused tests) | Name focused tests, their commands and claims, deferred testing and continuing obligations before implementation.
-proto | proto:dispatch:read-back-gate | Protocol (Read-back gate) | Sequence first-output restatement, audit, correction if needed, and explicit proceed.
+proto | proto:dispatch:read-back-gate | Protocol (Read-back gate) | Sequence enrollment where signed letters are active, read-back mail, the worker's inbox wait, audit, correction if needed, and authorization by mail.
 scenario | scenario:dispatch:read-back-correction | Scenario (Read-back correction) | Split or promote a bite after the permitted correction still misses its contract.
 rule | rule:dispatch:gated-tier-audit | Rule (Gated-tier audit) | Require diff review and independent claim recomputation for gated workers.
 rule | rule:dispatch:no-background-task-chips | Rule (No background-task chips) | Route follow-up work into the project backlog instead of spawning untracked task chips.
-listing | listing:dispatch:brief-opener | Listing (Brief opener) | Fix the first line of every brief that invokes the read-back gate.
+listing | listing:dispatch:brief-opener | Listing (Brief opener) | Fix the brief opener, including enrollment before read-back where signed letters are active.
 conv | conv:dispatch:two-commit-tracks | Convention (Two commit tracks) | Separate ungated squash commits from a budget of gated named commits.
 inv | inv:dispatch:callbacks-before-watchdog | Invariant (Callbacks before watchdog) | Bind lane results to their Sonnet watcher and loop letters to the independent inbox watcher; heartbeat wakeups check watchers only.
 proto | proto:dispatch:inbox-watcher | Protocol (Loop inbox watcher) | Keep an inbox watcher active independently of heartbeat, with bounded blocking calls, held metadata and once-only hand-backs.
@@ -142,7 +143,7 @@ reg | reg:mail:identity-names | Register (Identity name grammar) | Give registry
 lang | lang:mail:names | Language (Mail names) | Fix the ABNF of addresses, slugs and UTC millisecond delivery names.
 def | def:mail:folder | Definition (Mail folder) | Place the five directories and define their names and moves.
 inv | inv:mail:data-not-authority | Invariant (Authority follows sender role) | Preserve principal steering and treat every other sender as data.
-proto | proto:mail:round-transport | Protocol (Steering and resumed rounds) | Bind resumed briefs and watcher evidence to verified mail deliveries.
+proto | proto:mail:round-transport | Protocol (Briefing and steering over mail) | Bind first and resumed briefs and watcher evidence to verified mail deliveries.
 sec | sec:mail:identity-and-directories | Identity and directories | Bind birth identity, configuration, routing and filesystem access.
 rule | rule:mail:worker-birth-name | Rule (Worker birth name) | Keep worker birth names stable and never reuse them.
 def | def:mail:loop-configuration | Definition (Loop configuration) | Define the loop-owned worker directory and directed whitelist in one TOML file.
@@ -237,15 +238,19 @@ sec | sec:lanes:launch-and-gate | Launch and gate | Organize fresh creation, fir
 sec | sec:lanes:work-and-verification | Work and verification | Organize work steps, verify rounds, corrections, and evidence.
 sec | sec:lanes:observation-and-recovery | Observation and recovery | Organize event growth, capture offsets, diagnostic verdicts, stalls, and runaways.
 sec | sec:lanes:completion | Completion | Organize step markers, reports, budgets, and terminal acceptance.
+def | def:lanes:host-worker | Definition (Host worker) | Define the shared subordinate identity, workspace and provenance and outward-effect limitations.
+rule | rule:lanes:worker-arrival-activation | Rule (Worker arrival activation) | Bind the prepared arrival form only after coordinated prerequisites, without excusing existing gaps.
 def | def:lanes:lane | Definition (Lane) | Define one durable dispatched Codex execution with a run directory and resumable thread.
 def | def:lanes:run-directory | Definition (Run directory) | Define the durable evidence root for events, reports, messages, offsets, and step state.
 sig | sig:lanes:event-stream | Signature (Event stream) | Define the append-only event record consumed by capture tools and Sonnet watchers.
 def | def:lanes:lifecycle-step | Definition (Lifecycle step) | Define a launch, work, or verification step with one owning process and terminal record.
 def | def:lanes:budget | Definition (Budget) | Define expected wall time plus tolerance for a lane or recurring step.
+req | req:lanes:worker-arrival-instructions | Requirement (Common worker arrival instructions) | Supply supported pinned standing instructions before the worker reads its delivered brief.
 term | term:lanes:fresh-launch | Terminology (Fresh launch) | Name creation of a new run directory and thread from an audited brief.
 term | term:lanes:gated-resume | Terminology (Gated resume) | Name continuation of the same thread after explicit proceed or verify feedback.
 proto | proto:lanes:fresh-launch | Protocol (Fresh launch) | Create the run, record declarations, start the worker, and capture its first output.
-proto | proto:lanes:read-back-resume | Protocol (Read-back resume) | Deliver proceed to the recorded thread only after the restatement passes audit.
+rule | rule:lanes:worker-session-loads-only-its-launch | Rule (Worker session loads only its launch) | Exclude account extensions from worker sessions and record an unavoidable load without using it.
+proto | proto:lanes:read-back-resume | Protocol (Read-back continuation) | Continue the running worker after authorization by mail, preserving the gate across interruption.
 req | req:lanes:read-back-evidence | Requirement (Read-back evidence) | Preserve the restatement and proceed event in the run evidence.
 rule | rule:lanes:run-isolation | Rule (Run isolation) | Keep each lane's mutable evidence and execution state in its own run directory.
 rule | rule:lanes:append-only-events | Rule (Append-only events) | Grow event evidence monotonically and never rewrite bytes already offered to capture consumers.

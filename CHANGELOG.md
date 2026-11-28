@@ -8,6 +8,40 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-28
+
+### Added
+
+- Limit a worker session to its launch-supplied sign-in, instruction file and built-in tools, keeping account extensions out of its instruction and tool surface and recording what the session reports loading (`rule:lanes:worker-session-loads-only-its-launch`).
+
+- Bind what a loop publishes to a public package registry to the package content of its signed tag, with comparison before publication for packages assembled on a compute server (`inv:architecture:published-package-content-is-signed`).
+
+- An operations loop begins a matter with its users, the few properties that must hold and the simplest options, and builds tools last, after the problem domain and its minimal invariants, whose ratification is the most important matter to bring to an owner (`prin:oper:concept-before-constraints`), (`prin:oper:tools-come-last`). Compatibility: these principles belong to the operations profile, without waiving adopted rules or making invariant ratification the owner's only concern.
+
+- Let a review letter choose reading only or grant specified preparation and correction powers, with mandatory bounds on changes and gate evidence for the tree that lands (`rule:dispatch:review-preparation-and-correction-are-granted`); requirements enter only through adopted labels (`rule:dispatch:briefs-cite-the-rules-they-state`). The review-branch protocol describes both forms, the loop staging for a reading review and the reviewer preparing under a grant (`proto:dispatch:review-branch-landing`), and the role roster takes review's model from the normal roster instead of the producing default (`tab:dispatch:role-roster`). Compatibility: a review letter that grants nothing is a reading review on the loop's staged branch, as the review branch was before; every review letter now names its source commits by full hash and its destination base.
+
+- Keep the working process's own names out of product repositories' tracked files, commit messages and forge posts; name a change by what it does, a commit id or a label, and keep measured results as evidence (`rule:environment:process-names-stay-in-process-records`). Compatibility: process correspondence and records whose subject is the process keep their identifiers, and a product's own names, such as a program's diagnostic code, are unaffected.
+
+### Changed
+
+- Admit unsigned binary OpenPGP worker failure reports as data only and clarify that retained-letter reading inside the estate is not export (`inv:signing:lane-letters-signed-not-encrypted`), (`rule:signing:loop-letters-signed-at-entry`), (`inv:signing:worker-identity-stays-internal`). Supply explicit active or inactive signing status to the worker and record the host-worker identity through the existing registry's own writer rules (`listing:dispatch:brief-opener`), (`proto:dispatch:read-back-gate`), (`proto:lanes:fresh-launch`), (`def:lanes:host-worker`). Compatibility: the preactivation brief states signing status without waiting for arrival activation, and activated arrival supplies it in bootstrap facts; missing status starts no enrollment wait and grants no task authority. The failure report grants no authority, retained-record reading grants no access, and identity recording selects neither a registry representation nor a new writer.
+
+- Deliver the activated worker's first brief through its mailbox, with common arrival instructions available beforehand and retained delivery evidence through the read-back exchange (`req:lanes:worker-arrival-instructions`), (`proto:lanes:fresh-launch`), (`proto:mail:round-transport`), (`proto:dispatch:read-back-gate`), (`listing:dispatch:brief-opener`). Compatibility: activated arrival supplies bootstrap bindings rather than a second task prompt; unsupported pinned instructions block launch, and the brief opener's standing procedure moves to the charter. The mailbox properties are adopted with engineering work and activation still outstanding.
+
+- Adopt the one-home worker-key lifecycle, brief-bound identity, particular-loop-key verification, corrected and later enrollment, normal-end retirement and old-key-signed loop rotation (`inv:signing:lane-key-custody`), (`inv:signing:lane-key-enrollment`), (`inv:signing:worker-verifier-holds-only-its-loops-public-key`), (`rule:signing:worker-key-home-explicit`), (`rule:signing:one-year-then-a-new-key`). Compatibility: activated arrival replaces the separate public-only verifier with an instruction selecting the bound loop key; host wrappers refuse unset or empty home selection, and rejected deliveries do not consume enrollment by position. The rotation route neither authenticates an exclusive holder of a compromised key nor supplies a route without the old signing key.
+
+- Preserve atomic delivery and recoverable bytes across permitted worker-workspace removal, contain unavailable endpoints and resolve accepted transactions before deregistration releases their pins (`inv:mail:delivery-recovery`), (`req:mail:inbox-publication`), (`req:mail:service-and-unit`), (`rule:mail:retention`). Compatibility: activated removable workspaces cannot use disappearance of a removable temporary as proof of publication; unavailable sender restoration stays pending rather than discarding bytes to free capacity.
+
+- Define the host-worker form and coordinated worker-arrival activation, extending prepared birth and registration while retaining the in-harness exception (`def:lanes:host-worker`), (`rule:lanes:worker-arrival-activation`), (`req:mail:worker-birth`), (`rule:mail:ownership`), (`rule:dispatch:host-removal-authority`). Compatibility: activated host workers share a loop-specific subordinate identity and lack box isolation and door effect records; their loop may remove their workspace with loss of unshipped work. Existing mailbox and read-back obligations are not excused, and the new form requires activation.
+
+- Treat a connected tool that a session offers and its worker does not use as an offered tool, which the worker reports before carrying on, rather than instruction-surface contamination; the exception reaches neither a used tool nor an extension that acts without use (`scenario:architecture:instruction-surface-contamination`). Compatibility: a session offered a connected tool that its worker does not use is no longer treated as contaminated.
+
+- Adopt signed, unencrypted lane correspondence, lane-key custody and enrollment, and signature-independent transport (`inv:signing:lane-letters-signed-not-encrypted`), (`inv:signing:lane-key-custody`), (`inv:signing:lane-key-enrollment`), (`inv:signing:transport-judges-no-signature`); keep worker signing identities internal and re-create outward material under the loop's identity (`inv:signing:worker-identity-stays-internal`). Compatibility: activation requires enrolled lane keys and ready verifiers; enrollment precedes read-back, retirement deletes private material before custody transfer, and an optional installation-period framing check is intended to be disabled after instructions settle. Worker signing with an own key is permitted internally; unsigned provisioning and reviewed loop import remain. The rule formerly labelled ``rule:signing:only-the-superloop-signs`` is (`rule:signing:superloop-signs-at-import`); importing repositories move their citations at their next snapshot refresh.
+
+- Gate every lane worker on a read-back letter and its own loop's authorization by mail, with the worker waiting on its own inbox within the running round (`rule:dispatch:explicit-read-back`), (`proto:dispatch:read-back-gate`). Compatibility: lane workers no longer use audit-first or exit for a separate proceed launch, and instances must provide mail and the worker's wait; a dispatch that is not a lane worker, such as a Sonnet watcher or an in-harness subagent, keeps its explicit gated or audit-first policy.
+
+- Record priorities-register holdings by their item extents without holder names, keeping the lane-to-items association in process records and the same column form in public and instance repositories (`def:dispatch:priorities-register`). Compatibility: the backlog manager rewrites earlier holding cells at the next intake; nothing reads the column by program.
+
 ## [0.2.2] - 2026-11-21
 
 ### Added
@@ -142,7 +176,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/coraxloop/orchestration/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/coraxloop/orchestration/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/coraxloop/orchestration/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/coraxloop/orchestration/compare/v0.1.6...v0.2.0
