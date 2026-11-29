@@ -270,6 +270,9 @@ pattern = "docs/proposals/every-worker-has-a-mailbox.md"
 pattern = "docs/proposals/gateway-outage-recovery.md"
 
 [[include.rows]]
+pattern = "docs/proposals/node-mail.md"
+
+[[include.rows]]
 pattern = "docs/proposals/per-user-wireguard-routing.md"
 
 [[include.rows]]
@@ -339,6 +342,9 @@ pattern = "docs/spec/mail.md"
 pattern = "docs/spec/meson.build"
 
 [[include.rows]]
+pattern = "docs/spec/node-mail.md"
+
+[[include.rows]]
 pattern = "docs/spec/server.md"
 
 [[include.rows]]
@@ -397,4 +403,4 @@ licence_code = "LICENSE-CODE"
 licence_docs = "LICENSE-DOCS"
 name = "orchestration"
 readme = "README.md"
-version = "0.3.0"
+version = "0.4.0"

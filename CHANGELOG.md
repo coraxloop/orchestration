@@ -8,6 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-29
+
+### Added
+
+- Require explicit owner selection of node-mail recipient policy, comparing all-to-all registered correspondence with directed grants and keeping each node's value in instance records (`rule:nodemail:recipient-policy`). Compatibility: no silent recipient-policy default is introduced; the recommendation carries no deployment or deletion permission. The retained proposal routes its remaining design questions to their owners (`sec:nodemail:open-decisions`).
+
+- Define the conditional node-mail service contract and account-name addresses (`spec:nodemail:node-mail-system`), (`def:nodemail:address`), adopting local delivery, account-bound provenance, receipt without authority, private correspondence, opaque bounded letters with visible refusal, and bounded account consumption with fair admission (`inv:nodemail:node-local`), (`inv:nodemail:account-provenance`), (`inv:nodemail:data-only`), (`inv:nodemail:private-correspondence`), (`inv:nodemail:opaque-delivery`), (`inv:nodemail:resource-fairness`). Compatibility: these properties govern a node providing the service; they require no installation, approve no deployment and do not extend host-mail steering or framing to nodes.
+
+### Changed
+
+- Clarify that the owner performs or explicitly authorizes each signing-subkey carry into a separate keyring, without granting a loop standing authority over another loop's private material (`rule:signing:repository-local-configuration`). Compatibility: a loop's own permission gate still refuses private-key export by default; an explicit word authorizes only the carry it names.
+
 ## [0.3.0] - 2026-11-28
 
 ### Added
@@ -176,7 +188,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/coraxloop/orchestration/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/coraxloop/orchestration/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/coraxloop/orchestration/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/coraxloop/orchestration/compare/v0.2.0...v0.2.1

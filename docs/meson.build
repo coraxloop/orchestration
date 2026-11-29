@@ -25,6 +25,7 @@ proposal_names = [
   'proposals/door-self-heal.md',
   'proposals/every-worker-has-a-mailbox.md',
   'proposals/gateway-outage-recovery.md',
+  'proposals/node-mail.md',
   'proposals/per-user-wireguard-routing.md',
   'proposals/permission-triage.md',
   'proposals/public-pack.md',

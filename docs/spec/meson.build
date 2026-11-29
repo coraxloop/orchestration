@@ -7,6 +7,7 @@ spec_names = [
   'hooks.md',
   'lanes.md',
   'mail.md',
+  'node-mail.md',
   'server.md',
 ]
 spec_names_paths = []
