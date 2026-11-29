@@ -270,6 +270,9 @@ pattern = "docs/proposals/every-worker-has-a-mailbox.md"
 pattern = "docs/proposals/gateway-outage-recovery.md"
 
 [[include.rows]]
+pattern = "docs/proposals/node-mail.md"
+
+[[include.rows]]
 pattern = "docs/proposals/per-user-wireguard-routing.md"
 
 [[include.rows]]
