@@ -8,13 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Narrow node-mail provenance, refusal, locality and account-name addressing to (`inv:nodemail:account-provenance`), (`inv:nodemail:opaque-delivery`), (`inv:nodemail:node-local`) and (`def:nodemail:address`), and simplify the recipient setting and sending-error rule (`rule:nodemail:recipient-policy`). Withdraw ``inv:nodemail:resource-fairness`` and mint (`inv:nodemail:sent-follows-delivery`): sent publication is at or after delivery; other delivery, capacity and fairness are best effort. Compatibility: recipient-checkable delivery evidence, altered-entry verification, uid-reuse provenance, a prescribed lifetime binding, node-owned records, service-attributable refusal reasons, an endpoint-failure reporting route, per-account consumption bounds, unread-mail protection, fair admission and the additional explicit-policy clauses no longer bind through this part. The proposal's pointers distinguish retained candidates from adopted text (`sec:nodemail:candidates`). The trusted final gate and permanent-deletion authority remain governed by their existing rules (`inv:architecture:trusted-final-gate`), (`rule:dispatch:host-removal-authority`), (`rule:dispatch:owner-desk-boundary`).
+
 ## [0.4.0] - 2026-11-29
 
 ### Added
 
 - Require explicit owner selection of node-mail recipient policy, comparing all-to-all registered correspondence with directed grants and keeping each node's value in instance records (`rule:nodemail:recipient-policy`). Compatibility: no silent recipient-policy default is introduced; the recommendation carries no deployment or deletion permission. The retained proposal routes its remaining design questions to their owners (`sec:nodemail:open-decisions`).
 
-- Define the conditional node-mail service contract and account-name addresses (`spec:nodemail:node-mail-system`), (`def:nodemail:address`), adopting local delivery, account-bound provenance, receipt without authority, private correspondence, opaque bounded letters with visible refusal, and bounded account consumption with fair admission (`inv:nodemail:node-local`), (`inv:nodemail:account-provenance`), (`inv:nodemail:data-only`), (`inv:nodemail:private-correspondence`), (`inv:nodemail:opaque-delivery`), (`inv:nodemail:resource-fairness`). Compatibility: these properties govern a node providing the service; they require no installation, approve no deployment and do not extend host-mail steering or framing to nodes.
+- Define the conditional node-mail service contract and account-name addresses (`spec:nodemail:node-mail-system`), (`def:nodemail:address`), adopting local delivery, account-bound provenance, receipt without authority, private correspondence, opaque bounded letters with visible refusal, and bounded account consumption with fair admission (`inv:nodemail:node-local`), (`inv:nodemail:account-provenance`), (`inv:nodemail:data-only`), (`inv:nodemail:private-correspondence`), (`inv:nodemail:opaque-delivery`), ``inv:nodemail:resource-fairness``. Compatibility: these properties govern a node providing the service; they require no installation, approve no deployment and do not extend host-mail steering or framing to nodes.
 
 ### Changed
 

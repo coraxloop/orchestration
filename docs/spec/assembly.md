@@ -187,15 +187,15 @@ Part: `docs/spec/node-mail.md`. It owns the conditional service contract for cor
 ```text
 sec | sec:nodemail:service-scope | Scope and account names | Bind nodes providing the service without requiring an estate to install it.
 sec | sec:nodemail:service-properties | Service properties | State the local correspondence guarantees and their limits.
-sec | sec:nodemail:service-recipient-policy | Recipient policy | Separate explicit node policy from instance selections and compare the available reach.
+sec | sec:nodemail:service-recipient-policy | Recipient policy | State the recipient setting and sending-error treatment.
 def | def:nodemail:address | Definition (Node address) | Use the registered system account name as its node-local mailbox address.
 inv | inv:nodemail:node-local | Invariant (Node-local correspondence) | Keep endpoints, resolution and delivery within one node.
-inv | inv:nodemail:account-provenance | Invariant (Account-bound provenance) | Attribute accepted bytes to the registered source account and distinguish service delivery from local insertion.
+inv | inv:nodemail:account-provenance | Invariant (Account-bound provenance) | Attribute accepted bytes to the registered source account and keep a locally inserted entry from counting as service delivery.
 inv | inv:nodemail:data-only | Invariant (Receipt supplies no authority) | Keep receipt and signatures from granting task authority to any recipient.
 inv | inv:nodemail:private-correspondence | Invariant (Private correspondence between accounts) | Protect correspondence from unrelated accounts while naming the trusted service and administrator.
 inv | inv:nodemail:opaque-delivery | Invariant (Opaque bounded letters and visible refusal) | Preserve bounded uninterpreted bytes and distinguish visible refusal from delivery.
-inv | inv:nodemail:resource-fairness | Invariant (Bounded account consumption and fair admission) | Bound per-account use and provide fair admission without discarding accepted correspondence.
-rule | rule:nodemail:recipient-policy | Rule (Explicit recipient policy) | Require explicit selection of all-to-all or directed correspondence without a silent default.
+inv | inv:nodemail:sent-follows-delivery | Invariant (Sent follows delivery) | Keep sent publication at or after delivery; other delivery, capacity and fairness are best effort.
+rule | rule:nodemail:recipient-policy | Rule (Recipient policy) | Use open correspondence or listed pairs as one setting, return sending errors unsent, check syntax strictly and give ergonomic errors.
 ```
 
 ## Hook state-machines outline · `sec:assembly:hooks-outline`
