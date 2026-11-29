@@ -6,7 +6,7 @@ Reading order and parent: (`guide:docnav:documentation`).
 |-------------|-----|
 |[Concept proposal for the orchestration specification](spec-concept.md)|(`proposal:specconcept:orchestration-specification-concept`)|
 |[Root-server account model](root-server-account-model.md)|(`proposal:serveraccounts:root-server-account-model`)|
-|[Mail among accounts of one compute node](node-mail.md)|(`proposal:nodemail:account-mail`)|
+|[Node-mail proposal and adopted-property routes](node-mail.md)|(`proposal:nodemail:account-mail`)|
 |[Worker launcher](run-worker.md)|(`proposal:runworker:per-worker-uid-launcher`)|
 |[Signed letters between a lane and its loop](signed-lane-letters.md)|(`proposal:laneletters:signed-lane-letters`)|
 |[A mailbox and working space for every worker](every-worker-has-a-mailbox.md)|(`proposal:workermail:every-worker-has-a-mailbox`)|

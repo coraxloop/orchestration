@@ -342,6 +342,9 @@ pattern = "docs/spec/mail.md"
 pattern = "docs/spec/meson.build"
 
 [[include.rows]]
+pattern = "docs/spec/node-mail.md"
+
+[[include.rows]]
 pattern = "docs/spec/server.md"
 
 [[include.rows]]
