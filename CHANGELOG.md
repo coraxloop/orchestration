@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Clarify that the owner performs or explicitly authorizes each signing-subkey carry into a separate keyring, without granting a loop standing authority over another loop's private material (`rule:signing:repository-local-configuration`). Compatibility: a loop's own permission gate still refuses private-key export by default; an explicit word authorizes only the carry it names.
+
 ## [0.3.0] - 2026-11-28
 
 ### Added
