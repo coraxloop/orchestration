@@ -149,7 +149,7 @@ Any gated task action before the recorded proceed event is unauthorized even if 
 
 A read-back miss is detected when the worker omits, alters, or contradicts any scope boundary, hard rule, verification obligation, report field, or material ambiguity, or when it acts before authorization. On the first miss, the orchestrator preserves the transcript, halts further task work, states one precise correction, and requires another restatement. Premature edits are isolated and reviewed as unauthorized evidence; they do not earn proceed.
 
-Exactly one correction is permitted. If the corrected restatement still misses the contract, the original dispatch terminates without work authority. The orchestrator then splits the bite into simpler declarations or promotes it to a role capable of holding the complete contract. Repeated clarification, silent acceptance of the miss, or continuation in the same misunderstood context is not recovery.
+Exactly one correction is permitted. A transport duplicate neither spends nor replenishes that allowance. If the corrected restatement still misses the contract, the original dispatch terminates without work authority. The orchestrator then splits the bite into simpler declarations or promotes it to a role capable of holding the complete contract. Repeated clarification, silent acceptance of the miss, or continuation in the same misunderstood context is not recovery.
 
 **Rule (Gated-tier audit)** · `rule:dispatch:gated-tier-audit`
 

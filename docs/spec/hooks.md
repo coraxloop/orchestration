@@ -244,7 +244,7 @@ This division specifies the stop-hook graph. It separates a pending scheduler fa
 
 **Rule (Mail notice)** · `rule:hooks:letters-context`
 
-At SessionStart, UserPromptSubmit and Stop, the mail hook resolves the loop from the working-directory project and checks its mail inbox. A nonempty inbox contributes only the line `You've got mail.`; an empty inbox contributes nothing (`rule:mail:notice`). The five-second entry deadline, fail-open behavior, composition ceiling and heartbeat counters remain in force. The hook parses no letter or legacy metadata and emits no count, sender, subject, timestamp or content; read history does not trigger it. The label remains the hook entry point for existing citations, while the mail part owns the notice and ordinary inbox watcher (`proto:mail:watch`).
+At SessionStart, UserPromptSubmit and Stop, the mail hook resolves the loop from the working-directory project and checks its mail inbox. Only an inbox entry counted by (`rule:mail:notice`) contributes the line `You've got mail.`; otherwise the hook contributes nothing. After mail conversion, reserved working names do not count as completed mail. The five-second entry deadline, fail-open behavior, composition ceiling and heartbeat counters remain in force. The hook parses no letter or legacy metadata and emits no count, sender, subject, timestamp or content; read history does not trigger it. The label remains the hook entry point for existing citations, while the mail part owns the notice and ordinary inbox watcher (`proto:mail:watch`).
 
 **Signature (Stop input)** · `sig:hooks:stop-input`
 
