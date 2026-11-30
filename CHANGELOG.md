@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Keep a refused node letter available to its sender and refusal distinct from delivery while making the reason beside it best effort (`inv:nodemail:opaque-delivery`). A full disk or broken reason location cannot prevent the letter's return. Compatibility: a sender may no longer rely on a reason being present beside a refused letter.
+
 ## [0.5.0] - 2026-11-29
 
 ### Changed
