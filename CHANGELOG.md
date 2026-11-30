@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-30
+
 ### Changed
 
 - Require an authorization to name the latest read-back occurrence within its dispatch (`rule:dispatch:authorization-names-latest-read-back`); apply that relation in (`proto:dispatch:read-back-gate`) and (`listing:dispatch:brief-opener`) without a message layout or receipt field. Compatibility: this gate rule binds immediately under the installed and replacement mail transports, independently of conversion, and also for a reply delivered as the worker's next step or through its declared channel; audit, sender authority and active signature checks still apply.
@@ -212,7 +214,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/coraxloop/orchestration/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/coraxloop/orchestration/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/coraxloop/orchestration/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/coraxloop/orchestration/compare/v0.2.2...v0.3.0
