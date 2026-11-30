@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Require an authorization to name the latest read-back occurrence within its dispatch (`rule:dispatch:authorization-names-latest-read-back`); apply that relation in (`proto:dispatch:read-back-gate`) and (`listing:dispatch:brief-opener`) without a message layout or receipt field. Compatibility: this gate rule binds immediately under the installed and replacement mail transports, independently of conversion, and also for a reply delivered as the worker's next step or through its declared channel; audit, sender authority and active signature checks still apply.
+
 - Keep a refused node letter available to its sender and refusal distinct from delivery while making the reason beside it best effort (`inv:nodemail:opaque-delivery`). A full disk or broken reason location cannot prevent the letter's return. Compatibility: a sender may no longer rely on a reason being present beside a refused letter.
 
 ## [0.5.0] - 2026-11-29
