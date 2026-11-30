@@ -80,6 +80,8 @@ Earlier status: OPEN — (2026-11-28, engineering choice) A pending restoration 
 
 **OPEN.** (2026-11-30, host mail contract adopted) The host contract is adopted in (`spec:mail:superloop-mail-system`), with the accepted losses labelled there; no replacement host service or conversion is implemented by that adoption. The build follows the node sender and shares its ten sending steps rather than duplicating them. Implement the bounded host entry, protected own-loop receipts and local checks, provisioning and launch support, then the one coordinated conversion (`req:mail:service-and-unit`), (`req:mail:records-recovery-retention`), (`req:mail:box-mount`), (`req:mail:round-transport`), (`req:mail:migration-command`). Verify the final executable’s complete view and filter and the required storage orders before enabling it. Unresolved old transactions block conversion; no compatibility reader or mixed producer is introduced.
 
+(2026-11-30, design and evidence still owed) The host contract’s transition clause identifies its earlier transport-dependent provisions by file rather than by their labels, leaving a dependent reader to decide which old provision governs until conversion. The design’s view, filter and restart specifics and their evidence belong in the tools design record for the host build (``open:mail:host-mail-sequence-and-service-view`` in the tools backlog), not in the adopted contract.
+
 ### The division of documents · `sec:genericbacklog:open-estate`
 
 ### The Meson layer · `sec:genericbacklog:open-build`
@@ -107,6 +109,8 @@ This form meets the native install (`prob:build:generic-documents-install-native
 (2026-11-19) The generic share's built label export is still the copy of 23 October, since the publish copies only the map's copy targets and the export is none of them.
 
 (2026-11-19) The generic share is published from the development tip between releases.
+
+(2026-11-30, host mail contract published) The host mail contract adopted in v0.6.0 has no file of its own at the specification root the roadmap names, which adds weight to this item.
 
 **Problem (The render test's checks survive optimised Python)** · `prob:build:render-test-checks-survive-optimised-python`
 
@@ -235,6 +239,8 @@ Earlier status: OPEN — (2026-11-29, migration reading) The adopted rule keeps 
 **OPEN.** (2026-11-30, authorization rule adopted) The authorization reference is settled by (`rule:dispatch:authorization-names-latest-read-back`): authorization is prose naming the latest read-back occurrence, not a required token. The work-step paragraph still says read-back evidence is additionally required in a first work step although work may begin in the launch step; the watcher’s read-back and report relay and the timing row still speak of a separate correction step. “Worker receipt” names no evidence; a move into the worker’s read folder is a candidate, not adopted here. A worker’s wall includes its loop’s answer time, so the delivery evidence must distinguish that wait from worker delay. The opener listing could lead with read-back while signed-letter operation is inactive; that ordering remains a proposal. These remaining texts need alignment without relaxing the gate.
 
 Earlier status: OPEN — (2026-11-27, adopted gate with text left to align) The amended read-back rule and protocol require every lane worker to exchange a read-back and an authorizing reply with its loop, while non-lane dispatch retains its declared policy. The work-step paragraph still says read-back evidence is additionally required in a first work step although work may begin in the launch step; the watcher’s read-back and report relay and the timing row still speak of a separate correction step. “Worker receipt” names no evidence; a move into the worker’s read folder is a candidate. “PROCEED” can read as a token although authorization is prose. A worker’s wall now includes its loop’s answer time, so the delivery instants must distinguish that wait from worker delay. The opener listing could lead with read-back while signed-letter operation is inactive; that ordering is a proposal, not an adopted condition. The protocol text is aligned without relaxing the gate.
+
+(2026-11-30, rule-wording mismatch) (`rule:dispatch:explicit-read-back`) still says every lane worker sends a “read-back letter” and begins only on its loop’s “reply letter”. A lane without a mailbox instead sends its read-back as a step’s output and receives the answer as the next step of the same session, which (`rule:dispatch:authorization-names-latest-read-back`) already accepts as an authorization. The older rule’s letter words need alignment without weakening the gate; no replacement wording is proposed here.
 
 **Problem (The lifecycle specification treats monitor states as observations)** · `prob:dispatch:lifecycle-monitor-states-match-installed-observations`
 
