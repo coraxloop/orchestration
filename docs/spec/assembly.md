@@ -98,6 +98,7 @@ tab | tab:dispatch:role-roster | Table (Role roster) | Map task classes to norma
 rule | rule:dispatch:explicit-model | Rule (Explicit model) | Require every dispatch to state its selected model rather than inherit one.
 rule | rule:dispatch:explicit-reasoning | Rule (Explicit reasoning depth) | Require every dispatch to state its intended reasoning depth.
 rule | rule:dispatch:explicit-read-back | Rule (Explicit read-back policy) | Gate every lane worker by a read-back and authorization exchanged with its own loop by mail.
+rule | rule:dispatch:authorization-names-latest-read-back | Rule (Authorization names the latest read-back) | Require authorization to identify the latest read-back occurrence under either transport.
 rule | rule:dispatch:task-weight-selection | Rule (Task-weight selection) | Select worker capability from the bounded bite's judgment and verification burden.
 rule | rule:dispatch:follower-exception | Rule (Sonnet watcher exception) | Permit the Sonnet watcher role in normal operation only for non-deliverable tracking work.
 req | req:dispatch:manufactured-bite | Requirement (Manufactured bite) | Require exact scope, files, constraints, verification, and report shape before launch.
@@ -143,39 +144,50 @@ def | def:mail:address | Definition (Address) | Qualify worker names within thei
 reg | reg:mail:identity-names | Register (Identity name grammar) | Give registry and mail consumers one name language.
 lang | lang:mail:names | Language (Mail names) | Fix the ABNF of addresses, slugs and UTC millisecond delivery names.
 def | def:mail:folder | Definition (Mail folder) | Place the five directories and define their names and moves.
+dec | dec:mail:unfinished-delivery-names-visible | Decision (Unfinished delivery names are visible) | Hidden sending work and final naming at delivery are not promised.
 inv | inv:mail:data-not-authority | Invariant (Authority follows sender role) | Preserve principal steering and treat every other sender as data.
 proto | proto:mail:round-transport | Protocol (Briefing and steering over mail) | Bind first and resumed briefs and watcher evidence to verified mail deliveries.
 sec | sec:mail:identity-and-directories | Identity and directories | Bind birth identity, configuration, routing and filesystem access.
 rule | rule:mail:worker-birth-name | Rule (Worker birth name) | Keep worker birth names stable and never reuse them.
+rule | rule:mail:worker-uid-lifetime | Rule (Worker uid lifetime) | Reconcile retirement, shared identities and retained receipts before uid reuse.
 def | def:mail:loop-configuration | Definition (Loop configuration) | Define the loop-owned worker directory and directed whitelist in one TOML file.
 proto | proto:mail:resolve | Protocol (Recipient resolution) | Resolve through the two directories and enforce the worker estate boundary.
-rule | rule:mail:ownership | Rule (Ownership and confinement) | Isolate subordinate actors and establish delivery provenance through the journal.
-rule | rule:mail:box-mount | Rule (Worker box mount) | Expose only the worker mailbox at the confined read-write mount.
-ansatz | ansatz:mail:discretionary-modes | Ansatz (Filesystem-only provenance) | Reject filesystem-only provenance and implicit privileged host machinery.
-sec | sec:mail:delivery-service | Delivery service | Specify service responsibility, order, transactions and recovery.
+rule | rule:mail:ownership | Rule (Ownership and confinement) | Bound the two service powers by the complete view and preserve actor isolation.
+dec | dec:mail:completed-files-are-actor-owned | Decision (Completed files are actor-owned) | Protection of completed files against their holder’s edits is not promised.
+dec | dec:mail:bounded-service-powers-accepted | Decision (Bounded service powers are accepted) | A capability-free service is not promised.
+rule | rule:mail:box-mount | Rule (Worker box mount) | Expose the worker mailbox and its separate read-only lifetime receipts.
+ansatz | ansatz:mail:discretionary-modes | Ansatz (Filesystem-only provenance) | Separate actor-owned completed files from protected authority receipts.
+sec | sec:mail:delivery-service | Delivery service | Specify the sending sequence, authority receipts and accepted losses.
 def | def:mail:service | Definition (Service responsibility) | Assign delivery to one host service and unit.
-rule | rule:mail:delivery-order | Rule (Delivery order and clock) | Order each sender by slug and serialize unique real UTC milliseconds.
-proto | proto:mail:deliver | Protocol (Delivery transaction) | Publish journaled temporaries through durable atomic renames.
-inv | inv:mail:delivery-recovery | Invariant (Recovery preserves one delivery) | Decide publication from the temporary witness without consulting inbox survival.
-def | def:mail:records | Definition (Service records) | Retain service-owned delivery metadata, watermark and recovery staging.
-def | def:mail:retention-constants | Definition (Retention constants) | Declare journal, staging, checkpoint and pruning bounds.
-rule | rule:mail:retention | Rule (Bounded records and staging retention) | Compact eligible evidence and apply backpressure before capacity is exhausted.
-rule | rule:mail:refusal | Rule (Visible refusal) | Retain undeliverable letters with attributable reasons and a retry route.
+rule | rule:mail:delivery-order | Rule (Delivery order and clock) | Preserve sender-local slug order and worker-lifetime receipt time without a global watermark.
+dec | dec:mail:sender-fairness-not-promised | Decision (Sender fairness is not promised) | Round-robin service and fairness between senders are not promised.
+dec | dec:mail:delivery-names-without-global-order | Decision (Delivery names have no global order) | A never-reused global instant and a timestamp shared by both copies are not promised.
+proto | proto:mail:deliver | Protocol (Delivery and sender completion) | Give before sender completion, with named syncs and duplicate-tolerant restart.
+dec | dec:mail:duplicate-delivery-accepted | Decision (Duplicate delivery is accepted) | Delivery exactly once is not promised.
+dec | dec:mail:workspace-loss-accepted | Decision (Workspace loss is accepted) | Recovery of bytes removed with a workspace is not promised.
+def | def:mail:records | Definition (Service records) | Keep protected own-loop receipts, time order and retained execution evidence.
+dec | dec:mail:ordinary-delivery-history-not-kept | Decision (Ordinary delivery history is not kept) | A general delivery journal and thirty-day terminal history are not promised.
+dec | dec:mail:receipts-bind-words-not-carriers | Decision (Receipts bind words, not carriers) | Proof that a particular file was the delivered inode is not promised.
+dec | dec:mail:receipt-metadata-visible-to-shared-identity | Decision (Shared identity exposes receipt metadata) | Caller-private verification answers are not promised.
+dec | dec:mail:delivery-capacity-best-effort | Decision (Delivery capacity is best effort) | Aggregate journal and staging reservations and capacity caps are not promised.
+dec | dec:mail:history-compaction-not-required | Decision (History compaction is not required) | An aggregate history commitment, transaction compaction and its cleanup schedule are not promised.
+rule | rule:mail:refusal | Rule (Visible refusal) | Return pre-delivery failures with best-effort plain reasons and bounded retries.
+dec | dec:mail:refusal-reasons-best-effort | Decision (Refusal reasons are best effort) | A reason beside every refusal and a stable code-and-digest sidecar are not promised.
 sec | sec:mail:notice-and-cutover | Notice, waiting and cutover | Specify observation and the one-time replacement of old correspondence.
 rule | rule:mail:notice | Rule (Loop notice) | Emit only the fixed one-line arrival notice.
 proto | proto:mail:watch | Protocol (Inbox watcher) | Wait on ordinary filesystem events and reconcile by listing.
-proto | proto:mail:migration | Protocol (One-time migration) | Move every legacy letter into read history without retaining an old reader.
+proto | proto:mail:migration | Protocol (One-time migration) | Convert the whole host once without unresolved old work or a compatibility reader.
 sec | sec:mail:implementation-contract | Implementation contract | Collect tools obligations and their evidence.
-req | req:mail:service-and-unit | Requirement (Delivery core and user unit) | Require the delivery core and subordinate user-unit boundary.
+req | req:mail:service-and-unit | Requirement (Delivery core and user unit) | Require the complete bounded service and shared sending implementation.
 req | req:mail:loop-birth | Requirement (Loop mail at birth) | Require mail folders and initial configuration at loop birth.
 req | req:mail:worker-birth | Requirement (Worker birth in the lane launcher) | Require names and folders before worker launch, preserving lifecycle identity.
-req | req:mail:box-mount | Requirement (Confined box mount) | Expose only the worker mailbox at the confined read-write mount.
+req | req:mail:box-mount | Requirement (Confined box mount) | Verify mailbox isolation and the separate read-only receipt view.
 req | req:mail:notice-and-wait | Requirement (Notice and ordinary waiting) | Require notice-only hooks and ordinary inbox observation.
 req | req:mail:migration-command | Requirement (Migration command) | Require verifiable conversion, rollback and transport retirement.
 req | req:mail:round-transport | Requirement (Round transport over mail) | Require resumed and in-round steering with retained driver evidence.
 req | req:mail:name-alignment | Requirement (Registry and mail name alignment) | Require one shared validator contract without narrower mail names.
-req | req:mail:records-recovery-retention | Requirement (Records recovery and retention) | Assign journal provenance, restart and bounded retention to one persistence lane.
-req | req:mail:inbox-publication | Requirement (Journaled inbox publication) | Assign durable same-filesystem publication to one adapter lane.
+req | req:mail:records-recovery-retention | Requirement (Receipts and retained evidence) | Verify protected receipts, retirement, restore and retained authority evidence.
+req | req:mail:inbox-publication | Requirement (Delivery before sender completion) | Verify delivery-before-sent syncs, rollback and restart without a journal.
 req | req:mail:legacy-entry-retirement | Requirement (Legacy loop entry retirement) | Remove obsolete loop entry handlers and reserved words.
 reg | reg:mail:tools-conformance | Register (Tools conformance) | Index the labelled requirements for implementation consumers.
 ```

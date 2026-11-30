@@ -38,7 +38,7 @@ The adopted specification and contract sources below carry the repository's Inva
 |[docs/spec/dispatch.md](docs/spec/dispatch.md)|(`sec:dispatch:supervision`)|
 |[docs/spec/hooks.md](docs/spec/hooks.md)|(`sec:hooks:shared-machine-contract`), (`sec:hooks:orchestration-injection`)|
 |[docs/spec/lanes.md](docs/spec/lanes.md)|(`sec:lanes:work-and-verification`)|
-|[docs/spec/mail.md](docs/spec/mail.md)|(`sec:mail:domain-and-names`), (`sec:mail:delivery-service`)|
+|[docs/spec/mail.md](docs/spec/mail.md)|(`sec:mail:domain-and-names`)|
 |[docs/spec/node-mail.md](docs/spec/node-mail.md)|(`sec:nodemail:service-properties`)|
 |[docs/spec/server.md](docs/spec/server.md)|(`sec:server:identity-and-isolation`)|
 
