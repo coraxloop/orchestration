@@ -71,6 +71,8 @@ A provider-mandated repository-local worker file is part of the audited charter 
 
 The authoritative-output column is deliberately narrower than the evidence an actor can produce.
 
+The corpus owner's row states authority, not a route: it does not by itself say which changes are submitted to the owner. What reaches the person from an operations loop is governed by (`rule:oper:owner-and-operations`) and (`reg:oper:owner-desk-list`); that operations boundary does not bound what a loop without the operations profile brings to its owner.
+
 |Actor|Required duties|Prohibited duties|Authoritative output|
 |-----|---------------|-----------------|--------------------|
 |Corpus owner|Ratify the system boundary, normative policy, exceptions, and publication gates.|Let an implementation or successful run silently amend policy.|Owner decisions and accepted normative records.|
