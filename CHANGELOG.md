@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Bound what an operations loop brings from product and design work to the ratification of new or changed Invariant-kind statements, presented once as their labelled sentences (`rule:oper:owner-and-operations`). Keep engineering questions and other text changes with workers and reviewers, and distinguish findings and scoped reply interpretations from gates. Require the session to read this boundary before approaching the person. Compatibility: the owner's desk list, policy set by word included, and acts explicitly reserved to a person remain unchanged; other text changes no longer acquire an approval gate merely from their name or a reviewer's remark.
+
 ## [0.6.0] - 2026-11-30
 
 ### Changed

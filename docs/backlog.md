@@ -192,17 +192,13 @@ A reported first publication used a signed tag and compared its packaged files a
 
 **OPEN.** (2026-11-25, from the independent reading of a loop's first rubric; nothing begun) The example door rubric (``guide:doorrubric:example-door-rubric``, in ``docs/examples/permissions/door.md``) asks the agent to refer what the record does not establish, beside worked shapes that allow a build, which says two things where the door does not isolate, since the agent's record never shows what a program, build script or test does; and its mode sentence is true of Git transport only, while for a workspace command audit always waits, enforce ends a refused or referred request without running, and allow runs a miss while it is judged. The example takes the same corrections as the loop's rubric that the reading read.
 
-**Open Question (The adopted operations principles meet five existing statements)** · `open:docs:principles-and-existing-statements`
+**Open Question (The adopted operations principles meet three existing statements)** · `open:docs:principles-and-existing-statements`
 
-**OPEN.** The principles (`prin:oper:concept-before-constraints`) and (`prin:oper:tools-come-last`) raise questions, not findings against the statements. First, “engineering questions are settled with workers and reviewers” in (`rule:oper:owner-and-operations`) leaves open whether the normative invariants a tool rests on count as engineering questions, given the corpus owner’s policy role.
+**OPEN.** The principles (`prin:oper:concept-before-constraints`) and (`prin:oper:tools-come-last`) raise questions, not findings against the statements. What the host-computation prohibition in (`rule:oper:compute-on-the-server`) protects, and whether it is broader than (`rule:server:server-first-computation`), is open.
 
-Second, (`rule:dispatch:owner-desk-boundary`) asks only what blocks everything else; how it admits ratification of an invariant that seldom blocks everything else is open.
+What property the every-action duration form in (`req:environment:wall-time-reported`) protects is open.
 
-Third, what the host-computation prohibition in (`rule:oper:compute-on-the-server`) protects, and whether it is broader than (`rule:server:server-first-computation`), is open.
-
-Fourth, what property the every-action duration form in (`req:environment:wall-time-reported`) protects is open.
-
-Fifth, what the mandatory first-output restatement and gate in (`rule:dispatch:explicit-read-back`) protect is open. None of these questions silently weakens its statement.
+What the mandatory first-output restatement and gate in (`rule:dispatch:explicit-read-back`) protect is open. None of these questions silently weakens its statement.
 
 **Problem (Adopted worker-session and arrival text gives its reader the needed links)** · `prob:docs:worker-session-and-arrival-text-followups`
 
