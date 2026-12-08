@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Require a loop's own session to establish its face repository and bare, exclude harness state, configure local identity and signing, and sign the prepared face as its first commit before changing any prepared file (`rule:oper:face-history`), (`rule:signing:repository-local-configuration`). Compatibility: a face whose history already began under another identity keeps that history; this rule governs a loop's birth, since re-rooting an existing face would rewrite the history it protects.
+
 - Require every written time to be in UTC with the time itself ending in `Z`: the full form where an instant stands as data, and in a sentence a time of day ending in `Z` with its date beside it or in its heading; documented machine epoch fields and unit-bearing durations retain their separate forms (`rule:environment:utc-civil-time`), (`rule:dispatch:timing-led-decisions`). Compatibility: a time without its `Z`, including one followed only by the word UTC, no longer satisfies the time-writing rule and is corrected where found; a time of day such as 09:53:17Z with its date beside it remains valid, and epoch fields retain their documented unit and origin.
 
 - Distinguish the corpus owner's ratification authority from the route by which an operations loop brings matters for approval (`tab:architecture:actor-responsibilities`), (`rule:oper:owner-and-operations`). Compatibility: this clarification changes no authority, approval boundary or gate, and does not extend the operations profile's boundary to other loops.
