@@ -1,4 +1,4 @@
-project('orchestration', version: '0.6.0', meson_version: '>=1.12.0')
+project('orchestration', version: '0.7.0', meson_version: '>=1.12.0')
 
 source_root = meson.project_source_root()
 build_root = meson.project_build_root()
@@ -46,7 +46,7 @@ endif
 
 # Generated output uses build-sync's non-Cargo version authority.
 script_version_roster = {
-  'share/orchestration/labels.toml': ['', '0.6.0', 'orchestration'],
+  'share/orchestration/labels.toml': ['', '0.7.0', 'orchestration'],
 }
 assert(script_version_roster['share/orchestration/labels.toml'][1] == meson.project_version(), 'labels export version must equal the project version')
 labels_program = '{"kind":"program","identity":"share/orchestration/labels.toml","output":"labels.toml","package":"orchestration","form":"shell","version_authority":"meson.build:script_version_roster","version":"@0@","release_group":"orchestration"}'.format(meson.project_version())
