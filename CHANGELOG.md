@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Scope the memory recipe to compute workloads within the login-account hierarchy, retaining account-level group kill, aggregate capacity limits and the distinction between reclaim protection and OOM-victim protection (`sec:rootserver:mechanical-services`).
+
 - Define the allocation record as the management-maintained representation of host-held registry selections and distinguish host-side registry reads from node-local admission (`def:server:allocation-record`), (`def:server:server-registry`). Propose publication readback and comparison at audit, retaining the stale-record interval as a limit rather than introducing an agreement invariant (`alg:persistentstorage:allocation-record-publication`).
 
 - Define compute accounts by their provisioning and use, distinguish the platform’s trusted service identities and explain the privacy boundary for non-loop admitted work (`def:server:compute-account`). Clarify conformance evidence and profile selection without changing the adopted privacy statement (`sec:rootserver:process-visibility`), (`sec:serveraccounts:external-admission`).
