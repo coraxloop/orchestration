@@ -21,6 +21,12 @@ The six failure mechanisms below are carried into the fictional example under (`
 
 The table retains the FCOS `connectto` allow rule and explicit unconfined invocation as historical alternatives, not current instructions. The baseline runs rpm-ostree through a system-context transient unit (`sec:confinedadmin:rpm-ostree-the-daemon-refuses-confined-dbus`). A historical workaround here does not broaden that estate administration path.
 
+**Procedure (Label user-unit surfaces before enabling them)** · `alg:coreos:user-unit-labels`
+
+Inspect the expected policy type with ``matchpathcon`` and the actual type with ``ls -Z`` for persistent user-unit directories, generated units and transient runtime units. Where the selected policy expects ``systemd_user_unit_t``, persist the narrow file-context rule and restore it before enabling lingering or admitting work; an inherited home-configuration type or generic temporary type can permit creation yet deny later manager operations. Recheck start, status and stop after daemon reload and fresh manager startup. The table's broad temporary-type workaround is historical evidence, not a reason to grant service control over all temporary files when correct labeling solves the case.
+
+Global ``Enforcing`` does not show whether an exercised domain is permissive. Inspect domains and the permissive-type list alongside AVCs. Preserve the denied class, permission and source/target contexts; correct mislabeled paths before considering a narrowly justified policy addition. A system service executing a helper needs its own execution-label test: successful interactive invocation does not prove its timer or rollback service can run it.
+
 ## Other illustrated traps · `sec:coreos:other-gotchas`
 
 **Hint (Missing policy utilities)** · `hint:coreos:policy-utilities`
@@ -29,7 +35,7 @@ FCOS had neither `semanage` nor `setools`. Edit the local login and file-context
 
 **Observation (Python layering)** · `obs:coreos:python-layering`
 
-The fictional base image lacks Python. Declare the required runtime layer, including python3, tmux and policycoreutils-python-utils when the bootstrap needs them, in a system-context first-boot unit ordered before Zincati. The recorded FCOS deployment made the initial packages live with `rpm-ostree install --apply-live`; a later reboot booted the staged layer. Probe both states rather than requiring a reboot merely to obtain the live programs (`reg:rootserver:recorded-fcos-probe-basis`). For later confined administration, use the system-context transient-unit route (`sec:confinedadmin:rpm-ostree-the-daemon-refuses-confined-dbus`). A compute role also declares its actual C/Rust and gate-program dependencies; the initial three packages are not a complete tool inventory.
+The fictional base image lacks Python. Declare the required runtime layer, including python3, tmux and policycoreutils-python-utils when the bootstrap needs them, in a system-context first-boot unit ordered before Zincati. A system-context first-boot unit can make the initial packages live with `rpm-ostree install --apply-live` while the layered deployment stays staged until the next reboot. Probe the live result, staged deployment and booted identity separately rather than requiring a reboot merely to obtain the live programs; a live result does not establish the booted state (`reg:rootserver:recorded-fcos-probe-basis`). For later confined administration, use the system-context transient-unit route (`sec:confinedadmin:rpm-ostree-the-daemon-refuses-confined-dbus`). A compute role also declares its actual C/Rust and gate-program dependencies; the initial three packages are not a complete tool inventory.
 
 **Warning (Temporary inputs disappear)** · `warn:coreos:temporary-inputs`
 
@@ -55,6 +61,16 @@ Port 23 was `telnetd_port_t`; host-shell SSH to the backup box on that port was 
 
 Command-line `-J` did not propagate `-i` to the jump host. Give the jump alias its own `IdentityFile` in SSH configuration and use `ProxyJump`, consistent with (`rule:server:alias-only-addressing`). Wait for the login prompt before pasting a command: a line sent before the prompt was lost to the login banner.
 
+**Procedure (Capture administrative evidence in its actual context)** · `alg:coreos:administrative-evidence`
+
+Capture privileged command output through a permitted pipe rather than assuming a domain transition can write an already opened user file descriptor. An exit-zero command with unexpectedly empty output is an incomplete read, not evidence that the object is absent; confirm through an independent permitted route before concluding that a firewall, mount or unit has no configuration. For a user service, forwarding an output descriptor across the manager bus can fail even when the command is permitted: use a verified capture route or let the command open its own account-owned output. Keep system-service logs in the journal or an appropriately labeled system location.
+
+Identify the actual numeric uid, groups, domain and manager context of a probe. Symbolic account names can resolve differently across tools, and an existing manager can retain old group membership. Use fresh intended entry paths for login tests. An administrative cross-account observation must not start that account's user manager or create its home merely to read its state (`rule:server:cross-loop-probes-only-read`). Close audit-query stdin and retain boot identity when comparing observations across an update.
+
 **Warning (Replica reboot path)** · `warn:coreos:replica-reboot`
 
 Reboot replicas through their user unit, never by an in-guest reboot, because of the e1000 NIC hang in (`warn:coreos:replica-limits`). Prefer virtio disk and network and a QMP shutdown (`scenario:coreos:qmp-shutdown`).
+
+**Verification (Selective container device access)** · `verif:coreos:container-device-access`
+
+For the selected alternate device node, prove that the granted account's intended container payload can perform the operation while an account without the ACL, a payload using the ordinary node and an ungranted confined shell cannot. Inspect discretionary permissions, effective ACL mask, node identity and SELinux label separately. Repeat node creation and the tests, then reboot and repeat again: a replayed restrictive mode can leave named ACL entries present but ineffective. Report the exact coverage; a corrected replay that has not survived reboot is not a completed reboot test. Multiple grantees or a payload using subordinate ids need their own tests (`sec:rootserver:container-device-access`).

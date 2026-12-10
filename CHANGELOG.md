@@ -8,6 +8,34 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-10
+
+### Changed
+
+- Document the generic release order, including coordinated version identities, the Compatibility account, stamp, checked pins, signature verification and atomic forge transport (`alg:contributing:release`). Require generic installation from the signed public tag by the recorded publishing key and refresh the share and documentation root only at releases (`rule:deployment:generic-install-from-verified-tag`). Correct the Meson label export identity (`sec:publicorchestration:build-identity`). Compatibility: generic installation now owes a verified signed tag reachable from the forge's `main`, and the share and documentation root no longer refresh from a development tip between releases; the label export's record, which declared 0.1.3 through v0.6.0, now declares the release version, while the version change alone alters neither the export's bytes nor its format.
+
+- Adopt recorded storage admission across its declared entry paths, with mounted-identity matching, denial on absent or mismatched records, explicit recovery exemption and no claim of live revocation (`inv:server:recorded-storage-admission`). Keep enforcement, physical layout and migration proposed until implemented and rehearsed; route the invariant from the contributing guide (`sec:persistentstorage:adoption`).
+
+- Adopt the compute-account process-privacy boundary, making the existing per-loop process boundary explicit while retaining its stated visibility exclusions (`inv:server:compute-account-process-privacy`). Describe conformance checks separately from implementation evidence; adoption does not demonstrate that an installation keeps the invariant (`sec:rootserver:process-visibility`), (`sec:serveraccounts:process-privacy`).
+
+- Add a bounded storage-layout and admission proposal with mount-identity, entry-path, quota, recovery-boot and migration acceptance cases, explicitly separate from demonstrated practice and from invariant ratification (`proposal:persistentstorage:persistent-node-storage`). Declare it in the document inventory, public set and proposal reading route.
+
+- Explain shared floating toolchains, account-owned pins, complete gate environments, staged package limits and update/recovery evidence (`rem:deployment:shared-default-and-account-pin`), (`alg:coreos:prepare-update`), (`alg:coreos:staged-package-view`). Clarify registered execution/report boundaries without changing tools-owned report bytes (`spec:server:run-wrapper`). Replace unavailable service-kit links and deployment anecdotes with implementation responsibilities and timeless acceptance limits (`reg:rootserver:recorded-fcos-probe-basis`).
+
+- Separate host ingress, peer-account reachability, egress and container networking; explain why loopback and allocated listener ranges do not establish account isolation (`sec:rootserver:account-networking`). Document external SSH admission with unchanged compute profiles and selective container device grants with effective-ACL replay checks (`sec:rootserver:external-ssh-admission`), (`verif:coreos:container-device-access`).
+
+- Replace the fixed earlyoom floor prescription with account and aggregate kernel memory ceilings and an explicit recovery-capacity boundary; explain unannounced group termination, inherited limits and the no-throttle no-swap selection without claiming a kill experiment (`sec:rootserver:mechanical-services`), (`rem:coreos:compute-memory-scope`). Add account temporary-storage and confinement checks and distinguish proposed process privacy from implemented isolation (`sec:rootserver:account-temporary-storage`), (`sec:rootserver:process-visibility`), (`sec:serveraccounts:process-privacy`).
+
+- State durable-directory retention across reinstall and relayout, the synchronized mirror's limited reach and the off-node copy required by loss tolerance (`rule:server:persistent-node-storage-classes`). Explain storage classes, mounted-identity evidence and independent data recovery in the setup and operations guides (`sec:rootserver:storage-layout`), (`verif:coreos:durable-restore`); carrying declared durable data does not make it a bootstrap authority.
+
+- Require a loop's own session to establish its face repository and bare, exclude harness state, configure local identity and signing, and sign the prepared face as its first commit before changing any prepared file (`rule:oper:face-history`), (`rule:signing:repository-local-configuration`). Compatibility: a face whose history already began under another identity keeps that history; this rule governs a loop's birth, since re-rooting an existing face would rewrite the history it protects.
+
+- Require every written time to be in UTC with the time itself ending in `Z`: the full form where an instant stands as data, and in a sentence a time of day ending in `Z` with its date beside it or in its heading; documented machine epoch fields and unit-bearing durations retain their separate forms (`rule:environment:utc-civil-time`), (`rule:dispatch:timing-led-decisions`). Compatibility: a time without its `Z`, including one followed only by the word UTC, no longer satisfies the time-writing rule and is corrected where found; a time of day such as 09:53:17Z with its date beside it remains valid, and epoch fields retain their documented unit and origin.
+
+- Distinguish the corpus owner's ratification authority from the route by which an operations loop brings matters for approval (`tab:architecture:actor-responsibilities`), (`rule:oper:owner-and-operations`). Compatibility: this clarification changes no authority, approval boundary or gate, and does not extend the operations profile's boundary to other loops.
+
+- Bound what an operations loop brings from product and design work to the ratification of new or changed Invariant-kind statements, presented once as their labelled sentences (`rule:oper:owner-and-operations`). Keep engineering questions and other text changes with workers and reviewers, and distinguish findings and scoped reply interpretations from gates. Require the session to read this boundary before approaching the person. Compatibility: the owner's desk list, policy set by word included, and acts explicitly reserved to a person remain unchanged; other text changes no longer acquire an approval gate merely from their name or a reviewer's remark.
+
 ## [0.6.0] - 2026-11-30
 
 ### Changed
@@ -214,7 +242,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/coraxloop/orchestration/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/coraxloop/orchestration/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/coraxloop/orchestration/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/coraxloop/orchestration/compare/v0.3.0...v0.4.0

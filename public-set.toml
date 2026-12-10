@@ -279,6 +279,9 @@ pattern = "docs/proposals/per-user-wireguard-routing.md"
 pattern = "docs/proposals/permission-triage.md"
 
 [[include.rows]]
+pattern = "docs/proposals/persistent-node-storage.md"
+
+[[include.rows]]
 pattern = "docs/proposals/public-pack.md"
 
 [[include.rows]]
@@ -403,4 +406,4 @@ licence_code = "LICENSE-CODE"
 licence_docs = "LICENSE-DOCS"
 name = "orchestration"
 readme = "README.md"
-version = "0.6.0"
+version = "0.7.0"

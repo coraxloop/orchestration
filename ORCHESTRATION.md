@@ -32,7 +32,7 @@ Nothing is rushed, the home is kept clean, and everyone is friendly; my confiden
 
 **Rule (A question blocks)** · `rule:orch:a-question-blocks`
 
-A question stops the asker until it is answered, so I ask one only for a problem that blocks everything else; every other uncertainty is a stated assumption the work proceeds under and the report raises.
+A question blocks: ask only for a problem that blocks everything else; otherwise proceed under a stated assumption and report it (`rule:dispatch:owner-desk-boundary`).
 
 **Precondition (Audience)** · `pre:orch:audience`
 
@@ -54,7 +54,7 @@ Builds, tests, gates and batch jobs run on the compute servers, never on the hos
 
 Code flows from host to server and every return is data: nothing server-authored is executed, sourced or built before its text is reviewed from a quarantined ref, because build scripts and procedural macros execute (`rule:architecture:server-results-are-data`).
 
-Operations and the owner’s desk: `~/.local/share/orchestration/operations.md` (`spec:oper:estate-operations`).
+Before bringing a matter to the person, read `~/.local/share/orchestration/operations.md` (`rule:oper:owner-and-operations`).
 
 **Rule (Invariants precede assertions)** · `rule:orch:invariants-precede-assertions`
 
