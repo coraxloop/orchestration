@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Assign durable-directory contents and off-node-copy duties to the recorded owning authority for accounts without an owning loop, extend proposed default admission coverage to other accounts with declared durable directories, and clarify rootful-engine payload identity (`req:server:durable-data-in-declared-directory`), (`rule:server:persistent-node-storage-classes`), (`sec:persistentstorage:admission`), (`rule:server:management-account-boundary`).
+- Assign durable-directory contents and off-node-copy duties to the recorded owning authority for accounts without an owning loop, extend proposed default admission coverage to other accounts with declared durable directories, extend the management account's reconciliation duty to compute accounts and their allocation records, and clarify rootful-engine payload identity (`req:server:durable-data-in-declared-directory`), (`rule:server:persistent-node-storage-classes`), (`sec:persistentstorage:admission`), (`rule:server:management-account-boundary`).
 
 - Propose node-local admission coverage independent of installed records, require denial in the omitted-account rehearsal, and distinguish that missing-record bypass from the remaining stale-record interval (`sec:persistentstorage:admission`), (`sec:persistentstorage:failure-rehearsal`).
 
@@ -18,7 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Prohibit admitted workloads under root, administration or recovery identities; assign subordinate-id processes to their owning compute account, clarify that a rootful engine does not preserve that classification when the account can direct it beyond the payload, and clarify the interface scope of privacy evidence (`rule:server:management-account-boundary`), (`def:server:compute-account`), (`inv:server:compute-account-process-privacy`).
 
-- Record ratification and adoption of mandatory recorded-admission coverage for every account with a declared durable directory (`inv:server:storage-admission-coverage`). Name the covered account class and add the omitted-account failure case while keeping implementation and rehearsal separate from adoption (`def:server:storage-admission-account`), (`sec:persistentstorage:failure-rehearsal`).
+- Record ratification and adoption of mandatory recorded-admission coverage for every account with a declared durable directory (`inv:server:storage-admission-coverage`). Name the covered account class, state the home and mounted-directory provisioning cost for identities newly used for admitted work, and add the omitted-account failure case while keeping implementation and rehearsal separate from adoption (`def:server:storage-admission-account`), (`sec:persistentstorage:failure-rehearsal`).
 
 - Scope the memory recipe to compute workloads within the login-account hierarchy, requiring a separate ceiling for work outside it to claim containment, while retaining account-level group kill, aggregate capacity limits and the distinction between reclaim protection and OOM-victim protection (`sec:rootserver:mechanical-services`).
 
