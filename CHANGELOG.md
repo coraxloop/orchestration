@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Require durable-directory declarations for compute accounts on persistent nodes and retain owning-loop deletion authority while identifying the recorded authority for accounts without an owning loop (`rule:server:persistent-node-storage-classes`). Clarify that administrative identity alone does not exempt a declared durable directory from admission.
+
 - Prohibit admitted workloads under root, administration or recovery identities; assign subordinate-id processes to their owning compute account and clarify the interface scope of privacy evidence (`rule:server:management-account-boundary`), (`def:server:compute-account`), (`inv:server:compute-account-process-privacy`).
 
 - Record ratification and adoption of mandatory recorded-admission coverage for every account with a declared durable directory (`inv:server:storage-admission-coverage`). Name the covered account class and add the omitted-account failure case while keeping implementation and rehearsal separate from adoption (`def:server:storage-admission-account`), (`sec:persistentstorage:failure-rehearsal`).

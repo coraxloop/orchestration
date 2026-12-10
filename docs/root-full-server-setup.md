@@ -60,14 +60,14 @@ Use nftables as the host firewall with an explicit input policy, established tra
 
 ```text
 mirrored recovery core -> installed system and recovery administration
-mirrored durable pool -> each account's declared durable directory
+mirrored durable pool -> each compute account's declared durable directory
 single-copy working pool -> remaining home, caches, targets and temporary data
 off-node copy -> data whose loss with the whole node is unacceptable
 ```
 
 **Why.** Mirroring all build output consumes capacity and write throughput without making it irreplaceable. Conversely, rebuilding an account cannot recreate node-only evidence, references or application state. Place all and only irreplaceable account data in its declared durable directory (`req:server:durable-data-in-declared-directory`). A container store may mix reproducible layers with irreplaceable volumes and metadata: classify it before moving anything, and preserve the store's filesystem and ownership requirements rather than moving a few apparent data files and assuming recovery is complete.
 
-**Recipe.** Size the boot filesystems for the selected retained deployments and update staging as well as the first installation. Size durable and working pools from measured contents, growth, metadata and migration overhead; quota limits are not reservations of free capacity. Declare each account's durable path, its backup selection and who can request deletion. Operations carries durable contents across replacement or relayout and does not reset them as an incidental account repair. Keep any off-node copy and its recovery credentials independently reachable. A synchronized mirror handles a member failure; it is not a backup against deletion, administrative compromise or loss of the entire node.
+**Recipe.** Size the boot filesystems for the selected retained deployments and update staging as well as the first installation. Size durable and working pools from measured contents, growth, metadata and migration overhead; quota limits are not reservations of free capacity. Declare each compute account's durable path, its backup selection and who can request deletion. Operations carries durable contents across replacement or relayout and does not reset them as an incidental account repair. Keep any off-node copy and its recovery credentials independently reachable. A synchronized mirror handles a member failure; it is not a backup against deletion, administrative compromise or loss of the entire node.
 
 Bring the declared durable mount into place before enabling account entry or autostart. Check the actual filesystem and source root, not merely that the pathname exists: an unmounted directory can silently accept writes on working storage. Retain recovery administration when a working device is absent. Every account with a declared durable directory is covered by (`inv:server:storage-admission-coverage`); (`inv:server:recorded-storage-admission`) states its mounted-identity and entry-path obligations. A complete enforcement mechanism across SSH, user managers and system units is not supplied or shown installed by this guide; do not claim that a session-only check covers every writer.
 
