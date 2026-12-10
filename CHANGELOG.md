@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-10
+
 ### Changed
 
 - Assign durable-directory contents and off-node-copy duties to the recorded owning authority for accounts without an owning loop, extend proposed default admission coverage to other accounts with declared durable directories, extend the management account's reconciliation duty to compute accounts and their allocation records, and clarify rootful-engine payload identity (`req:server:durable-data-in-declared-directory`), (`rule:server:persistent-node-storage-classes`), (`sec:persistentstorage:admission`), (`rule:server:management-account-boundary`).
@@ -260,7 +262,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/coraxloop/orchestration/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/coraxloop/orchestration/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/coraxloop/orchestration/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/coraxloop/orchestration/compare/v0.4.0...v0.5.0
