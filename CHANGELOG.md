@@ -14,7 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Propose node-local admission coverage independent of installed records, require denial in the omitted-account rehearsal, and distinguish that missing-record bypass from the remaining stale-record interval (`sec:persistentstorage:admission`), (`sec:persistentstorage:failure-rehearsal`).
 
-- Require durable-directory declarations for compute accounts on persistent nodes and retain owning-loop deletion authority while identifying the recorded authority for accounts without an owning loop (`rule:server:persistent-node-storage-classes`). Clarify that administrative identity alone does not exempt a declared durable directory from admission.
+- Require durable-directory declarations for compute accounts on persistent nodes, include durable directories the registry declares the same way for other accounts, and retain owning-loop deletion authority while identifying the recorded authority for accounts without an owning loop (`rule:server:persistent-node-storage-classes`). Clarify that administrative identity alone does not exempt a declared durable directory from admission and define the narrower recovery-administration exception (`def:server:recovery-administration`).
 
 - Prohibit admitted workloads under root, administration or recovery identities; assign subordinate-id processes to their owning compute account and clarify the interface scope of privacy evidence (`rule:server:management-account-boundary`), (`def:server:compute-account`), (`inv:server:compute-account-process-privacy`).
 
