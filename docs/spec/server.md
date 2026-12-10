@@ -80,11 +80,11 @@ Before a server action starts, the caller shall prove that the selected alias ex
 
 **Rule (Management-account boundary)** · `rule:server:management-account-boundary`
 
-The privileged management account is reserved for reconciling loop accounts, installing or updating shared immutable tools, maintaining shared storage surfaces and hubs, and repairing bootstrap-owned permissions. It shall not run routine builds, tests, worker commands, or source edits, and it shall not hold a loop's private cache or mutable work tree. Management activity uses its own alias and authentication boundary and records the affected management-owned objects.
+The privileged management account is reserved for reconciling compute accounts and their allocation records, installing or updating shared immutable tools, maintaining shared storage surfaces and hubs, and repairing bootstrap-owned permissions. It shall not run routine builds, tests, worker commands, or source edits, and it shall not hold a loop's private cache or mutable work tree. Management activity uses its own alias and authentication boundary and records the affected management-owned objects.
 
 Work admitted for a loop, contributor, other admitted person or tenant service shall run under compute accounts (`def:server:compute-account`), not as root or under an account entrusted with node-wide administration or recovery. Authorized bootstrap, platform and recovery operations performed for an account are administration, not permission to execute that account’s workload under an administrative identity.
 
-Container privilege is judged by the node identity and authority actually used; a container’s internal root identity alone does not establish that it runs as node root. A rootful engine whose payload maps into a compute account's subordinate ids runs that workload under that account; the engine's own processes are platform administration.
+Container privilege is judged by the node identity and authority actually used; a container’s internal root identity alone does not establish that it runs as node root. A rootful engine whose payload maps into a compute account's subordinate ids runs that workload under that account only while the account cannot direct the engine beyond that payload; an account able to direct a rootful engine exercises node-root authority, which the preceding paragraph prohibits for admitted work. The engine's own processes are platform administration.
 
 Loop accounts shall neither acquire management privilege nor modify another loop's account, hub, tools, or private surfaces. A bootstrap action may place loop-owned inputs on behalf of a loop, but ownership and permissions must be reconciled before routine work begins.
 
