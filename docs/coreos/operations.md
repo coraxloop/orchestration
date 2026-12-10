@@ -24,6 +24,12 @@ In a disaster rehearsal, stop the original before starting the restored copy. On
 
 At the fictional reference state, transferring the repository passphrase and database admin passwords into the owner’s custody through a channel other than chat remains planned, not executed. The on-machine files in (`setup:coreos:restic-setup`) do not complete that recovery-custody step. Choose the offsite passphrase’s recovery location before it is needed.
 
+**Verification (Restore durable account data independently)** · `verif:coreos:durable-restore`
+
+Declare the node-loss case separately from the member-loss case (`rule:server:persistent-node-storage-classes`). Check mirror synchronization before relying on member redundancy, and verify an off-node copy of data whose loss with the whole node is unacceptable. Restore into separate storage using independently held recovery inputs, compare contents and numeric ownership, ACLs and extended attributes, then test the application's consistency in isolation. For an identity-bearing service, stop the original before allowing the restored instance to act (`rule:coreos:restore-identity`). Record the restore's coverage and missing cases; a successful copy or filesystem check is not an application restore.
+
+Report which durable directories were carried, which were restored and which were lost, separately from reconstruction of the host-supplied system. Do not delete or reset a durable directory merely to make bootstrap converge. Account reconstruction and reviewed source recovery do not recreate node-only evidence (`sec:rootserver:storage-layout`).
+
 ## Provider rescue · `sec:coreos:rescue-operations`
 
 **Protocol (Rescue procedure)** · `proto:coreos:rescue`

@@ -14,3 +14,16 @@ Server names are locally meaningful bird names represented in ASCII. Repository 
 |----|--------|-----|------------|
 |`sagofink`|fictional island laboratory|fictional four-core host, ample memory, solid-state storage, immutable operating system|Persistent build host. Aliases include `sagofink-root`, `sagofink-orchestration`, and `sagofink-public`; all access is key-only and account-scoped.|
 |`mondreiher`|fictional mountain observatory|fictional twelve-core host, accelerator, redundant storage, enforcing mandatory access control|Persistent accelerator host. Aliases include `mondreiher-root`, `mondreiher-analysis`, and `mondreiher-public`; the showcase account has no administrative authority.|
+
+## Storage selections · `sec:exampleservers:storage-selections`
+
+The following fictional selections illustrate the fields to complete privately; they do not assert that a target layout has been installed. Record design status and observed mount identities separately. Transport coordinates remain in client configuration, never in this table.
+
+|Class|Example selection|Evidence to retain privately|
+|-----|-----------------|----------------------------|
+|Recovery core|Mirrored system with independently reachable rescue|Mounted identities, mirror state, retained deployment capacity and rescue result|
+|Durable account data|``/var/home/analysis/.var`` on a mirrored durable filesystem|Filesystem identity and source root, ownership, retention authority, off-node copy and restore result|
+|Working data|Remaining account home on single-copy storage|Backing filesystem, free bytes and inodes, account budget and disposable classes|
+|Temporary data|Private disk-backed ``TMPDIR``; literal ``/tmp`` handled separately|Session mount view, quota evidence and cleanup policy|
+
+Record failure cases as untested until exercised. A planned mount is not a mounted filesystem; a quota is not reserved space; a mirror is not an off-node copy.
