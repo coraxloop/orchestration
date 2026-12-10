@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Add a bounded storage-layout and admission proposal with mount-identity, entry-path, quota, recovery-boot and migration acceptance cases, explicitly separate from demonstrated practice and from invariant ratification (`proposal:persistentstorage:persistent-node-storage`). Declare it in the document inventory, public set and proposal reading route.
+
 - Explain shared floating toolchains, account-owned pins, complete gate environments, staged package limits and update/recovery evidence (`rem:deployment:shared-default-and-account-pin`), (`alg:coreos:prepare-update`), (`alg:coreos:staged-package-view`). Clarify registered execution/report boundaries without changing tools-owned report bytes (`spec:server:run-wrapper`). Replace unavailable service-kit links and deployment anecdotes with implementation responsibilities and timeless acceptance limits (`reg:rootserver:recorded-fcos-probe-basis`).
 
 - Separate host ingress, peer-account reachability, egress and container networking; explain why loopback and allocated listener ranges do not establish account isolation (`sec:rootserver:account-networking`). Document external SSH admission with unchanged compute profiles and selective container device grants with effective-ACL replay checks (`sec:rootserver:external-ssh-admission`), (`verif:coreos:container-device-access`).

@@ -28,6 +28,7 @@ proposal_names = [
   'proposals/node-mail.md',
   'proposals/per-user-wireguard-routing.md',
   'proposals/permission-triage.md',
+  'proposals/persistent-node-storage.md',
   'proposals/public-pack.md',
   'proposals/resident-steward.md',
   'proposals/root-server-account-model.md',

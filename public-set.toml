@@ -279,6 +279,9 @@ pattern = "docs/proposals/per-user-wireguard-routing.md"
 pattern = "docs/proposals/permission-triage.md"
 
 [[include.rows]]
+pattern = "docs/proposals/persistent-node-storage.md"
+
+[[include.rows]]
 pattern = "docs/proposals/public-pack.md"
 
 [[include.rows]]

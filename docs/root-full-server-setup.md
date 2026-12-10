@@ -71,6 +71,8 @@ off-node copy -> data whose loss with the whole node is unacceptable
 
 Bring the declared durable mount into place before enabling account entry or autostart. Check the actual filesystem and source root, not merely that the pathname exists: an unmounted directory can silently accept writes on working storage. Retain recovery administration when a working device is absent. A complete recorded-admission mechanism across SSH, user managers and system units is a design obligation, not a feature supplied by this guide; do not claim that a session-only check covers every writer.
 
+The [persistent-storage proposal](proposals/persistent-node-storage.md) describes physical separation, cooperative budgets versus hard bounds, protected mount anchors, recorded admission and a migration acceptance sequence. It is not a completed relayout or an installer. Its failure matrix makes clear which claims still require implementation and rehearsal (`sec:persistentstorage:failure-rehearsal`).
+
 **Probe.** Read mount identities and options with ``findmnt`` and filesystem-specific tools; compare them with the declaration, including bind sources or subvolume roots. Test private ownership from fresh account sessions. Measure free bytes and inodes before a bounded write in each selected class. Restore selected durable data from the off-node copy into separate storage and verify content, metadata and application usability (`verif:coreos:durable-restore`). Record which loss cases were exercised. An unperformed missing-device or absent-mount test remains unproven, even when normal boot succeeds.
 
 ## The account model · `sec:rootserver:the-account-model`
