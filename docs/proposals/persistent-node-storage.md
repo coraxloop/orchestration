@@ -2,7 +2,7 @@
 
 Reading order and parent: (`guide:docnav:proposals`).
 
-Status: proposed implementation and rehearsal plan. The adopted storage classes, retention conduct and host authority are (`rule:server:persistent-node-storage-classes`), (`req:server:durable-data-in-declared-directory`) and (`rule:server:host-is-restore-source`). This document proposes how a persistent node could realize them with separated filesystems and recorded account admission. It supplies no installer, admission helper, record schema or completed deployment evidence. No new invariant is adopted here. The setup guide distinguishes normal-operation practice from these unperformed failure cases (`sec:rootserver:storage-layout`).
+Status: proposed implementation and rehearsal plan. The adopted storage classes, retention conduct and host authority are (`rule:server:persistent-node-storage-classes`), (`req:server:durable-data-in-declared-directory`) and (`rule:server:host-is-restore-source`). The admission boundary is adopted in (`inv:server:recorded-storage-admission`). This document proposes how a persistent node could realize those obligations with separated filesystems and recorded account admission. It supplies no installer, admission helper, record schema or completed deployment evidence; the mechanism is not shown installed here. Adoption of the boundary does not adopt this implementation or demonstrate conformance. The setup guide distinguishes normal-operation practice from these unperformed failure cases (`sec:rootserver:storage-layout`).
 
 ## Purpose and limits · `sec:persistentstorage:purpose`
 
@@ -29,9 +29,9 @@ Classify container storage as a whole before moving it. Some stores mix rebuilda
 
 ## Proposed allocation record and entry checks · `sec:persistentstorage:admission`
 
-The proposed root-owned allocation record binds an account's numeric identity to every required mounted surface: path, filesystem identity and type, and source root such as a subvolume or bind source. It also names the entry paths and system units whose operation depends on those surfaces. A UUID alone does not distinguish two subvolumes of one filesystem, and a directory's ownership does not prove which device is below it. The implementation and serialization belong with the bootstrap/admission tools owner; this proposal creates no competing parser or schema.
+The required mounted-identity fields are fixed by (`inv:server:recorded-storage-admission`). The proposed record representation binds an account's numeric identity to those fields for every required mounted surface, including a subvolume or bind source where applicable. It also names the entry paths and system units whose operation depends on those surfaces. A UUID alone does not distinguish two subvolumes of one filesystem, and a directory's ownership does not prove which device is below it. The implementation and serialization belong with the bootstrap/admission tools owner; this proposal creates no competing parser or schema.
 
-The proposed admission check denies ordinary account entry when the record is absent or any declared surface is missing or mismatched. It covers SSH's PAM path, lingering user-manager startup and system units acting as or for that account, including root-run timers that write account data. A session check alone misses autostart, and a unit's ``User=`` field alone misses privileged writers. Inventory both. Derive mount ordering and requirements from the same declared allocation, then verify mounted identity at the point of admission: ordering alone does not establish identity.
+For accounts subject to recorded storage admission, the denial and entry-path obligations are adopted in (`inv:server:recorded-storage-admission`). The proposed enforcement mechanism covers SSH's PAM path, lingering user-manager startup and system units acting as or for that account, including root-run timers that write account data. A session check alone misses autostart, and a unit's ``User=`` field alone misses privileged writers. Inventory both. Derive mount ordering and requirements from the same declared allocation, then verify mounted identity at the point of admission: ordering alone does not establish identity.
 
 Recovery administration is explicitly exempt so the node remains repairable; an ordinary account must not acquire that exemption through a different entry path. Validate the inventory against actual enabled and installed units and test fresh entry after changes. Persistent SELinux labels and helper execution contexts are part of the implementation, including service-manager invocation, not only an interactive administrative test.
 
@@ -47,7 +47,7 @@ Working-device mounts should be wanted by the normal boot target rather than mak
 
 ## Proposed failure rehearsal · `sec:persistentstorage:failure-rehearsal`
 
-Run the cases on disposable, bounded, disk-backed rehearsal storage with recovery access retained. They are acceptance conditions for a future implementation, not recorded passes. Use actual login, manager and system-unit contexts; an administrative shell simulating an account is not a substitute for its PAM or manager lifecycle.
+Run the cases on disposable, bounded, disk-backed rehearsal storage with recovery access retained. They are proposed conformance evidence for (`inv:server:recorded-storage-admission`) and acceptance conditions for the wider layout and migration implementation, not recorded passes. Use actual login, manager and system-unit contexts; an administrative shell simulating an account is not a substitute for its PAM or manager lifecycle.
 
 |Case|Required observation before claiming acceptance|
 |----|-----------------------------------------------|
@@ -80,4 +80,4 @@ Keep evidence for each case, including expected outcome, actual context, status,
 
 ## Adoption boundary · `sec:persistentstorage:adoption`
 
-Before adoption, settle the storage-admission boundary with the appropriate ratification, implement it under the existing bootstrap/tool owners, and run the complete failure and migration acceptance conditions. Record deviations and incomplete coverage as such. This proposal neither tightens the existing invariant set nor claims that planned mount ordering, quota policy or custody already stands. Its purpose is to make the remaining engineering and evidence concrete without publishing any instance's allocations or operating history.
+The storage-admission boundary is settled by (`inv:server:recorded-storage-admission`). Before adopting this implementation and physical layout, implement enforcement under the existing bootstrap/tool owners and run the complete failure and migration acceptance conditions. Record deviations and incomplete coverage as such. Adoption of the invariant does not adopt the proposed physical layout or migration, or demonstrate that planned mount ordering, quota policy or custody already stands. Its purpose is to make the remaining engineering and evidence concrete without publishing any instance's allocations or operating history.

@@ -40,7 +40,7 @@ The adopted specification and contract sources below carry the repository's Inva
 |[docs/spec/lanes.md](docs/spec/lanes.md)|(`sec:lanes:work-and-verification`)|
 |[docs/spec/mail.md](docs/spec/mail.md)|(`sec:mail:domain-and-names`)|
 |[docs/spec/node-mail.md](docs/spec/node-mail.md)|(`sec:nodemail:service-properties`)|
-|[docs/spec/server.md](docs/spec/server.md)|(`sec:server:identity-and-isolation`)|
+|[docs/spec/server.md](docs/spec/server.md)|(`sec:server:identity-and-isolation`), (`sec:server:bootstrap-and-storage`)|
 
 Concept and proposal sources are kept separately from the adopted-part routes. The concept's layered-authority and common-evidence invariants are explicitly accepted at (`inv:architecture:layered-authority`) and (`inv:architecture:two-harnesses-one-evidence-path`); this route adopts no other proposal claim.
 

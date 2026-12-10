@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Adopt recorded storage admission across its declared entry paths, with mounted-identity matching, denial on absent or mismatched records, explicit recovery exemption and no claim of live revocation (`inv:server:recorded-storage-admission`). Keep enforcement, physical layout and migration proposed until implemented and rehearsed; route the invariant from the contributing guide (`sec:persistentstorage:adoption`).
+
 - Adopt the compute-account process-privacy boundary, making the existing per-loop process boundary explicit while retaining its stated visibility exclusions (`inv:server:compute-account-process-privacy`). Describe conformance checks separately from implementation evidence; adoption does not demonstrate that an installation keeps the invariant (`sec:rootserver:process-visibility`), (`sec:serveraccounts:process-privacy`).
 
 - Add a bounded storage-layout and admission proposal with mount-identity, entry-path, quota, recovery-boot and migration acceptance cases, explicitly separate from demonstrated practice and from invariant ratification (`proposal:persistentstorage:persistent-node-storage`). Declare it in the document inventory, public set and proposal reading route.
