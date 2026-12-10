@@ -354,13 +354,14 @@ gate | gate:server:trusted-host-verdict | Gate (Trusted-host verdict) | Require 
 
 ## Build and deployment topology outline · `sec:assembly:deployment-outline`
 
-Part: `docs/spec/deployment.md`. It owns the agent execution environment, execution-domain selection, dedicated tool containers, minimum build priority, contention interpretation, routine toolchains and formatter resolution. Tool construction and installation contracts belong to (`[TOOLS-spec:deployment:tool-build-and-install-contracts]`).
+Part: `docs/spec/deployment.md`. It owns the agent execution environment, execution-domain selection, the generic installation source, dedicated tool containers, minimum build priority, contention interpretation, routine toolchains and formatter resolution. Tool construction and installation contracts belong to (`[TOOLS-spec:deployment:tool-build-and-install-contracts]`).
 
 ```text
-sec | sec:deployment:scope | Scope | Delimit agent execution environments and orchestrator build conduct from tool construction and installation.
+sec | sec:deployment:scope | Scope | Delimit agent execution environments, the generic install source and orchestrator build conduct from tool construction and installation.
 sec | sec:deployment:build-domains | Build domains | Organize execution-domain selection, containers, priority and routine toolchains.
 def | def:deployment:agent-container | Definition (Agent container) | Define the toolbox container in which an agent's shell runs on the trusted host.
 rule | rule:deployment:build-where-executed | Rule (Build where executed) | Build server binaries on the server and host binaries in the trusted host domain.
+rule | rule:deployment:generic-install-from-verified-tag | Rule (Generic install from a verified tag) | Install the generic repository only from its verified signed public release tag.
 rule | rule:deployment:dedicated-tool-containers | Rule (Dedicated tool containers) | Run a tool the host lacks in a registered dedicated toolbox, never on the host.
 rule | rule:deployment:minimum-build-priority | Rule (Minimum build priority) | Place every compile and rebuilding gate in the lowest-priority scheduling class.
 rem | rem:deployment:contention-slowdown | Remark (Contention slowdown) | Treat a build slowed by interactive contention as the priority rule working.
