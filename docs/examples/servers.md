@@ -27,3 +27,16 @@ The following fictional selections illustrate the fields to complete privately; 
 |Temporary data|Private disk-backed ``TMPDIR``; literal ``/tmp`` handled separately|Session mount view, quota evidence and cleanup policy|
 
 Record failure cases as untested until exercised. A planned mount is not a mounted filesystem; a quota is not reserved space; a mirror is not an off-node copy.
+
+## Network and admission selections · `sec:exampleservers:network-selections`
+
+|Policy surface|Fictional selection|Acceptance evidence|
+|--------------|-------------------|-------------------|
+|Administration|Key-only account-scoped alias and independent rescue|Fresh administrative login, confined transition and rescue check|
+|External compute admission|Separate listener for the selected contributor class|Full effective-profile comparison and positive/negative account/listener matrix|
+|Local service|Loopback plus application authentication or account-aware filtering|Owner access and peer-account rejection; loopback alone is insufficient|
+|Application publication|Declared allocation and firewall admission|External application probe; binding authority checked separately|
+|Egress|Declared direct or selectively tunneled path|IPv4/IPv6 payload probes and tunnel-loss disposition where selected|
+|Network-denied work|Verified container namespace and inherited-socket selection|Connection failures plus successful isolation setup, not merely accepted unit properties|
+
+The private access configuration holds concrete listener coordinates and routes. The registry records policy ownership, configuration references, current verification and unresolved cases without exporting endpoint values. A listener allocation is not exclusive bind authority.

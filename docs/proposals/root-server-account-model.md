@@ -46,6 +46,10 @@ Status: proposed boundary and checks, not a ratified new invariant or a claim of
 
 Rehearse the two interfaces independently using harmless markers, direct reads and manager property queries from another ordinary account. Include sessions, lingering managers, containers and reload/reboot cases. A process-filesystem mount restriction alone is insufficient if another interface reveals the contents. Until a mechanism and its complete rehearsal exist, report the observed exposure; do not infer this proposed guarantee from home modes or from the wording of the existing per-loop isolation invariant.
 
+## External admission preserves the compute profile · `sec:serveraccounts:external-admission`
+
+An externally admitted compute account remains an ordinary confined compute identity unless a different profile is explicitly selected. A separate SSH listener controls the admission route, not an implicit change to commands, forwarding, TTY or file transfer. Test the complete effective profile across account classes and listeners, both before and after reload (`sec:rootserver:external-ssh-admission`). Keep account creation, key custody and listener reconstruction distinct so an access-path repair does not invent an identity or recover credentials from live state.
+
 ## Custody summary · `sec:serveraccounts:custody-summary`
 
 |Role|Administrative group|Password|SELinux|Key custody|

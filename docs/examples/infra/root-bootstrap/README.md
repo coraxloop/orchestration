@@ -13,3 +13,7 @@ Prepare account temporary storage and unit labels before enabling lingering or a
 ## Replay acceptance · `sec:examplebootstrap:replay-acceptance`
 
 Rehearse first boot, interruption and replay on disposable storage, then apply twice and compare the selected state. Prove fresh confined administrative and compute logins, separate auxiliary identities, correct mounts and quota assignments, manager startup, container bounds and the declared memory hierarchy. Test negative access cases and recovery independently. Record every absent optional mechanism and every unperformed failure case. An older platform's provisioning assumptions or a successful manual repair do not demonstrate that the current inputs reproduce the repaired system.
+
+## Network replay · `sec:examplebootstrap:network-replay`
+
+For a selected external SSH listener, supply its reviewed sshd configuration, firewall and SELinux inputs, bounded rollback and full effective-profile comparisons. Replaying these inputs does not create its account or keys. Test fresh positive and negative admissions before declaring success. For selective container device access, supply the type policy, root-owned node, effective ACL mask and replay tests; a global device-access boolean is not a substitute. Routes, listener allocations and secrets remain private selections, not values in this example.

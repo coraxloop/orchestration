@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Separate host ingress, peer-account reachability, egress and container networking; explain why loopback and allocated listener ranges do not establish account isolation (`sec:rootserver:account-networking`). Document external SSH admission with unchanged compute profiles and selective container device grants with effective-ACL replay checks (`sec:rootserver:external-ssh-admission`), (`verif:coreos:container-device-access`).
+
 - Replace the fixed earlyoom floor prescription with account and aggregate kernel memory ceilings and an explicit recovery-capacity boundary; explain unannounced group termination, inherited limits and the no-throttle no-swap selection without claiming a kill experiment (`sec:rootserver:mechanical-services`), (`rem:coreos:compute-memory-scope`). Add account temporary-storage and confinement checks and distinguish proposed process privacy from implemented isolation (`sec:rootserver:account-temporary-storage`), (`sec:rootserver:process-visibility`), (`sec:serveraccounts:process-privacy`).
 
 - State durable-directory retention across reinstall and relayout, the synchronized mirror's limited reach and the off-node copy required by loss tolerance (`rule:server:persistent-node-storage-classes`). Explain storage classes, mounted-identity evidence and independent data recovery in the setup and operations guides (`sec:rootserver:storage-layout`), (`verif:coreos:durable-restore`); carrying declared durable data does not make it a bootstrap authority.

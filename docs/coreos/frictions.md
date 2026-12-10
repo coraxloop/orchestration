@@ -61,6 +61,16 @@ Port 23 was `telnetd_port_t`; host-shell SSH to the backup box on that port was 
 
 Command-line `-J` did not propagate `-i` to the jump host. Give the jump alias its own `IdentityFile` in SSH configuration and use `ProxyJump`, consistent with (`rule:server:alias-only-addressing`). Wait for the login prompt before pasting a command: a line sent before the prompt was lost to the login banner.
 
+**Procedure (Capture administrative evidence in its actual context)** · `alg:coreos:administrative-evidence`
+
+Capture privileged command output through a permitted pipe rather than assuming a domain transition can write an already opened user file descriptor. An exit-zero command with unexpectedly empty output is an incomplete read, not evidence that the object is absent; confirm through an independent permitted route before concluding that a firewall, mount or unit has no configuration. For a user service, forwarding an output descriptor across the manager bus can fail even when the command is permitted: use a verified capture route or let the command open its own account-owned output. Keep system-service logs in the journal or an appropriately labeled system location.
+
+Identify the actual numeric uid, groups, domain and manager context of a probe. Symbolic account names can resolve differently across tools, and an existing manager can retain old group membership. Use fresh intended entry paths for login tests. An administrative cross-account observation must not start that account's user manager or create its home merely to read its state (`rule:server:cross-loop-probes-only-read`). Close audit-query stdin and retain boot identity when comparing observations across an update.
+
 **Warning (Replica reboot path)** · `warn:coreos:replica-reboot`
 
 Reboot replicas through their user unit, never by an in-guest reboot, because of the e1000 NIC hang in (`warn:coreos:replica-limits`). Prefer virtio disk and network and a QMP shutdown (`scenario:coreos:qmp-shutdown`).
+
+**Verification (Selective container device access)** · `verif:coreos:container-device-access`
+
+For the selected alternate device node, prove that the granted account's intended container payload can perform the operation while an account without the ACL, a payload using the ordinary node and an ungranted confined shell cannot. Inspect discretionary permissions, effective ACL mask, node identity and SELinux label separately. Repeat node creation and the tests, then reboot and repeat again: a replayed restrictive mode can leave named ACL entries present but ineffective. Report the exact coverage; a corrected replay that has not survived reboot is not a completed reboot test. Multiple grantees or a payload using subordinate ids need their own tests (`sec:rootserver:container-device-access`).
