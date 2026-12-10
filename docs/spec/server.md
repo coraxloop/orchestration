@@ -148,7 +148,7 @@ A storage-admission account is an account subject to (`inv:server:recorded-stora
 
 **Definition (Allocation record)** · `def:server:allocation-record`
 
-An allocation record is the root-owned representation used for admission of the server registry’s authoritative storage selections for an account, maintained by authorized management from host-held inputs and identifying the account and each declared mount’s path, filesystem identity, type and source root.
+An allocation record is the root-owned record of an account's storage selections that authorized management installs on a node from the registry's host-held selections and that node-local admission checks. It identifies the account and each declared mount's path, filesystem identity, type and source root. It carries the selections as last published and can lag a later registry change.
 
 **Invariant (Recorded storage admission)** · `inv:server:recorded-storage-admission`
 
