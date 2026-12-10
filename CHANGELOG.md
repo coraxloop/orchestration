@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Record ratification and adoption of mandatory recorded-admission coverage for every account with a declared durable directory (`inv:server:storage-admission-coverage`). Name the covered account class and add the omitted-account failure case while keeping implementation and rehearsal separate from adoption (`def:server:storage-admission-account`), (`sec:persistentstorage:failure-rehearsal`).
+
 - Scope the memory recipe to compute workloads within the login-account hierarchy, retaining account-level group kill, aggregate capacity limits and the distinction between reclaim protection and OOM-victim protection (`sec:rootserver:mechanical-services`).
 
 - Define the allocation record as the management-maintained representation of host-held registry selections and distinguish host-side registry reads from node-local admission (`def:server:allocation-record`), (`def:server:server-registry`). Propose publication readback and comparison at audit, retaining the stale-record interval as a limit rather than introducing an agreement invariant (`alg:persistentstorage:allocation-record-publication`).
