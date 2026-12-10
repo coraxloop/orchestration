@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Assign durable-directory contents and off-node-copy duties to the recorded owning authority for accounts without an owning loop, extend proposed default admission coverage to other accounts with declared durable directories, and clarify rootful-engine payload identity (`req:server:durable-data-in-declared-directory`), (`rule:server:persistent-node-storage-classes`), (`sec:persistentstorage:admission`), (`rule:server:management-account-boundary`).
+
 - Propose node-local admission coverage independent of installed records, require denial in the omitted-account rehearsal, and distinguish that missing-record bypass from the remaining stale-record interval (`sec:persistentstorage:admission`), (`sec:persistentstorage:failure-rehearsal`).
 
 - Require durable-directory declarations for compute accounts on persistent nodes and retain owning-loop deletion authority while identifying the recorded authority for accounts without an owning loop (`rule:server:persistent-node-storage-classes`). Clarify that administrative identity alone does not exempt a declared durable directory from admission.
