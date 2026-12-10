@@ -8,6 +8,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-10
+
+### Changed
+
+- Assign durable-directory contents and off-node-copy duties to the recorded owning authority for accounts without an owning loop, extend proposed default admission coverage to other accounts with declared durable directories, extend the management account's reconciliation duty to compute accounts and their allocation records, and clarify rootful-engine payload identity (`req:server:durable-data-in-declared-directory`), (`rule:server:persistent-node-storage-classes`), (`sec:persistentstorage:admission`), (`rule:server:management-account-boundary`).
+
+- Propose node-local admission coverage independent of installed records, require denial in the omitted-account rehearsal, and distinguish that missing-record bypass from the remaining stale-record interval (`sec:persistentstorage:admission`), (`sec:persistentstorage:failure-rehearsal`).
+
+- Require durable-directory declarations for compute accounts on persistent nodes, include durable directories the registry declares the same way for other accounts, and retain owning-loop deletion authority while identifying the recorded authority for accounts without an owning loop (`rule:server:persistent-node-storage-classes`). Clarify that administrative identity alone does not exempt a declared durable directory from admission and define the narrower recovery-administration exception (`def:server:recovery-administration`).
+
+- Prohibit admitted workloads under root, administration or recovery identities; assign subordinate-id processes to their owning compute account, clarify that a rootful engine does not preserve that classification when the account can direct it beyond the payload, and clarify the interface scope of privacy evidence (`rule:server:management-account-boundary`), (`def:server:compute-account`), (`inv:server:compute-account-process-privacy`).
+
+- Record ratification and adoption of mandatory recorded-admission coverage for every account with a declared durable directory (`inv:server:storage-admission-coverage`). Name the covered account class, state the home and mounted-directory provisioning cost for identities newly used for admitted work, and add the omitted-account failure case while keeping implementation and rehearsal separate from adoption (`def:server:storage-admission-account`), (`sec:persistentstorage:failure-rehearsal`).
+
+- Scope the memory recipe to compute workloads within the login-account hierarchy, requiring a separate ceiling for work outside it to claim containment, while retaining account-level group kill, aggregate capacity limits and the distinction between reclaim protection and OOM-victim protection (`sec:rootserver:mechanical-services`).
+
+- Define the allocation record by its installation from host-held registry selections and its node-local admission use, including that it can lag a later registry change; distinguish host-side registry reads from node-local admission (`def:server:allocation-record`), (`def:server:server-registry`). Propose publication readback and comparison at audit, retaining the stale-record interval as a limit rather than introducing an agreement invariant (`alg:persistentstorage:allocation-record-publication`).
+
+- Define compute accounts by their provisioning and use, distinguish the platform's trusted service identities and explain the privacy boundary for non-loop admitted work (`def:server:compute-account`). Clarify conformance evidence and profile selection without changing the adopted privacy statement (`sec:rootserver:process-visibility`), (`sec:serveraccounts:external-admission`).
+
 ## [0.7.0] - 2026-12-10
 
 ### Changed
@@ -242,7 +262,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/coraxloop/orchestration/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/coraxloop/orchestration/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/coraxloop/orchestration/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/coraxloop/orchestration/compare/v0.4.0...v0.5.0

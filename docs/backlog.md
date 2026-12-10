@@ -304,7 +304,7 @@ Earlier status: OPEN — (2026-11-27, adopted statements, inactive operation) Th
 
 **Open Question (Which implementation keeps the process-privacy boundary)** · `open:servers:compute-account-process-visibility`
 
-**OPEN.** The boundary is settled by (`inv:server:compute-account-process-privacy`), which makes the process boundary of (`inv:server:per-loop-isolation`) explicit. A complete implementation shown to keep it remains open; (`sec:serveraccounts:process-privacy`) and (`sec:rootserver:process-visibility`) describe the conformance checks and distinguish observed exposure from an enforced guarantee.
+**OPEN.** The boundary settled by (`inv:server:compute-account-process-privacy`) covers compute accounts as defined by their role and use (`def:server:compute-account`), making the loop-account case of (`inv:server:per-loop-isolation`) explicit and also covering non-loop admitted work. A complete implementation shown to keep it remains open; (`sec:serveraccounts:process-privacy`) and (`sec:rootserver:process-visibility`) describe the conformance checks, trusted platform inspection and observed exposure.
 
 Earlier status: OPEN — The proposed visibility boundary and checks are described in (`sec:serveraccounts:process-privacy`), with observed exposure distinguished from an enforced guarantee in (`sec:rootserver:process-visibility`). Ratification and a complete implementation/rehearsal remain open; the existing invariant is unchanged.
 
