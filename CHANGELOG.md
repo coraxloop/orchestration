@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Define compute accounts by their provisioning and use, distinguish the platform’s trusted service identities and explain the privacy boundary for non-loop admitted work (`def:server:compute-account`). Clarify conformance evidence and profile selection without changing the adopted privacy statement (`sec:rootserver:process-visibility`), (`sec:serveraccounts:external-admission`).
+
 ## [0.7.0] - 2026-12-10
 
 ### Changed
