@@ -2,7 +2,7 @@
 
 Reading order and parent: (`guide:docnav:proposals`).
 
-Status: RATIFIED in its four-class form for the Silverblue deployment, and amended for the root-full FCOS baseline to the model that baseline's first deploy measured: one confined administering login, no separate owner or unconfined administrator login, and independent provider rescue. The earlier Silverblue account split is historical evidence, not the current provisioning recipe. Live identities and key custody stay in the private registry; the setup recipe is (`sec:rootserver:the-account-model`).
+Status: RATIFIED in its four-class form for the Silverblue deployment, and amended for the root-full FCOS baseline, which uses one confined administering login, no separate owner or unconfined administrator login, and independent provider rescue. The earlier Silverblue account split is historical evidence, not the current provisioning recipe. The roles below describe that baseline; the process-privacy section is explicitly proposed and does not claim an implemented guarantee. Live identities and key custody stay in the private registry; the setup recipe is (`sec:rootserver:the-account-model`).
 
 ## Purpose · `sec:serveraccounts:purpose`
 
@@ -22,7 +22,7 @@ Every installed-system login is confined, including console administration; no u
 
 Declare the default and explicit staff mappings, sudoers and required local modules in the installation input. Rebuild the login store and validate sudoers in the first-boot identity unit before sshd, so confinement holds from the first session (`setup:coreos:first-boot-identity`). SELinux remains enforcing throughout; a failed identity setup is not repaired by admitting an unconfined routine login.
 
-The 2026-08-28 Fedora 44 container evidence remains scoped to the missing role authorization: ordinary rootless `container_t` containers worked, while privileged or label-disabled `spc_t` containers and Toolbx were refused. The documented `staff_r` authorization for `spc_t` is retained in the first-boot input and probed from a confined loop login (`sec:confinedadmin:containers-one-missing-role-authorization`).
+Ordinary rootless `container_t` execution and privileged or label-disabled `spc_t` execution require separate acceptance checks: success of the former does not prove the role authorization needed by the latter. The documented `staff_r` authorization for `spc_t` is retained in the first-boot input and probed from a confined loop login (`sec:confinedadmin:containers-one-missing-role-authorization`).
 
 ### 3. `public` — the shared showcase · `sec:serveraccounts:3-public-the-shared-showcase`
 
@@ -35,6 +35,16 @@ Applications reach this account the way they reach every human seat on the estat
 ### 4. Per-superloop accounts — the workers · `sec:serveraccounts:4-per-superloop-accounts-the-workers`
 
 Each superloop generates its own SSH key, and the administering account admits it to that loop's account; admission to a separately selected showcase is an additional role, not a compute-node prerequisite. Separate uids keep loop evidence, budgets, and disk attributable, and a leaked key exposes one loop, not the estate — revocation also removes any separately authorized showcase admission. These accounts hold no wheel and no passwords; their compute discipline (nice batch builds, per-loop workspaces, TMPDIR) carries over from the existing bootstrap unchanged.
+
+## Auxiliary identities · `sec:serveraccounts:auxiliary-identities`
+
+The primary loop account remains the principal defined by (`def:server:loop-account`). An auxiliary test identity isolates foreign code from that primary account; it has disjoint credentials, groups, subordinate ids and private state, with mutual read-denial probes. A non-login store serves a declared data-access purpose, not routine loop execution. Grant only the traversal or read access needed, or a fixed root-owned helper with constrained inputs; that helper is not general administrative sudo. Record who provisions, retires and recovers each auxiliary identity. A service-custody design is not adopted by this distinction.
+
+## Proposed process-privacy boundary · `sec:serveraccounts:process-privacy`
+
+Status: proposed boundary and checks, not a ratified new invariant or a claim of complete enforcement. Ordinary peer compute accounts should not be able to inspect each other's process names, command lines, environments or other per-process contents through either the process filesystem or service-manager interfaces. The proposal does not hide aggregate resource use, process existence, unit or container identifiers, account/session listings, listening endpoints or shared directory names. Names chosen for units can themselves disclose work, so that exception is meaningful. Authorized administration remains outside the peer boundary.
+
+Rehearse the two interfaces independently using harmless markers, direct reads and manager property queries from another ordinary account. Include sessions, lingering managers, containers and reload/reboot cases. A process-filesystem mount restriction alone is insufficient if another interface reveals the contents. Until a mechanism and its complete rehearsal exist, report the observed exposure; do not infer this proposed guarantee from home modes or from the wording of the existing per-loop isolation invariant.
 
 ## Custody summary · `sec:serveraccounts:custody-summary`
 
@@ -57,4 +67,4 @@ The mechanism is `sudo ostree admin pin <index>` (equivalently `rpm-ostree` depl
 
 ## Open questions for the owner · `sec:serveraccounts:open-questions-for-the-owner`
 
-None — every question raised by this document has been ruled on. Provisioning follows the root-full recipe and records its acceptance separately; a ratified model is not a live acceptance result.
+The proposed process-privacy boundary awaits ratification; a demonstrated mechanism is engineering work, not a question for the owner. Provisioning follows the root-full recipe and records its acceptance separately; a ratified model is not a live acceptance result.

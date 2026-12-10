@@ -57,6 +57,10 @@ Run the `testing` and `next` replicas against local workarounds and required hos
 
 In the fictional load scenario, units starting soon after boot need a larger first-start timeout: it rises from 45 s to 150 s within 8 minutes of boot. This is an illustrative adjustment, not a universal timeout.
 
+**Remark (Compute-account memory differs from the application example)** · `rem:coreos:compute-memory-scope`
+
+The fictional application ceilings and ``MemoryHigh=`` observations are scoped to that example, not the root-full compute-account prescription. The compute recipe uses account and aggregate hard ceilings, an explicitly protected administrative path and no pressure throttle in its no-swap arrangement (`sec:rootserver:mechanical-services`). Read effective cgroups and inherited limits; parent protection is not the sum of child promises. Kernel OOM semantics explain the possibility of unannounced group termination, but configuration readback is not a kill rehearsal. Changes to live ceilings need measured current usage and headroom, a staged transition and a retained recovery path; lowering a ceiling below live demand is not a harmless configuration edit.
+
 ## Monitoring and lessons · `sec:coreos:monitoring-and-lessons`
 
 **Register (Monitoring inventory)** · `reg:coreos:monitoring`
@@ -78,7 +82,7 @@ An alert states what is happening, who is consuming the resource and what action
 2. Include overwrite flags and every host-level increment in Butane or first-boot execution so reinstall reproduces the host (`reg:coreos:first-boot-additions`).
 3. Use a genuinely offsite target from day one, exclude rebuildable output, monitor free space and rehearse restoration (`obs:coreos:backup-deployment-gap`), (`scenario:coreos:backup-exclusions`).
 4. Decide encryption before buying hardware: select suitable UEFI/TPM hardware or record the owner’s explicit deferral (`obs:coreos:hardware`).
-5. Compute ceilings from machine fractions, protect the complete MemoryLow chain and isolate heavy builds (`tab:coreos:slice-ceilings`), (`req:coreos:memory-low-chain`), (`scenario:coreos:heavy-slice`).
+5. For the fictional application arrangement, compute its selected ceilings, protect the complete MemoryLow chain and isolate heavy builds (`tab:coreos:slice-ceilings`), (`req:coreos:memory-low-chain`), (`scenario:coreos:heavy-slice`).
 6. Install OnFailure with backoff before each account’s first service and deliver actionable alarms to a read channel (`listing:coreos:supervision-dropin`), (`req:coreos:actionable-alerts`).
 7. Avoid labelled SELinux application ports unless narrowly authorised or containerised; bind services to loopback and guard unauthenticated local APIs by UID (`tab:coreos:fcos-frictions`), (`listing:coreos:loopback-policy`).
 8. Use virtio disk/network and a lingering user Quadlet with clean QMP shutdown for replicas (`warn:coreos:replica-limits`), (`scenario:coreos:qmp-shutdown`).

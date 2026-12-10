@@ -21,6 +21,12 @@ The six failure mechanisms below are carried into the fictional example under (`
 
 The table retains the FCOS `connectto` allow rule and explicit unconfined invocation as historical alternatives, not current instructions. The baseline runs rpm-ostree through a system-context transient unit (`sec:confinedadmin:rpm-ostree-the-daemon-refuses-confined-dbus`). A historical workaround here does not broaden that estate administration path.
 
+**Procedure (Label user-unit surfaces before enabling them)** · `alg:coreos:user-unit-labels`
+
+Inspect the expected policy type with ``matchpathcon`` and the actual type with ``ls -Z`` for persistent user-unit directories, generated units and transient runtime units. Where the selected policy expects ``systemd_user_unit_t``, persist the narrow file-context rule and restore it before enabling lingering or admitting work; an inherited home-configuration type or generic temporary type can permit creation yet deny later manager operations. Recheck start, status and stop after daemon reload and fresh manager startup. The table's broad temporary-type workaround is historical evidence, not a reason to grant service control over all temporary files when correct labeling solves the case.
+
+Global ``Enforcing`` does not show whether an exercised domain is permissive. Inspect domains and the permissive-type list alongside AVCs. Preserve the denied class, permission and source/target contexts; correct mislabeled paths before considering a narrowly justified policy addition. A system service executing a helper needs its own execution-label test: successful interactive invocation does not prove its timer or rollback service can run it.
+
 ## Other illustrated traps · `sec:coreos:other-gotchas`
 
 **Hint (Missing policy utilities)** · `hint:coreos:policy-utilities`
