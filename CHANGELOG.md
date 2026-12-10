@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-10
+
 ### Changed
 
 - Document the generic release order, including coordinated version identities, the Compatibility account, stamp, checked pins, signature verification and atomic forge transport (`alg:contributing:release`). Require generic installation from the signed public tag by the recorded publishing key and refresh the share and documentation root only at releases (`rule:deployment:generic-install-from-verified-tag`). Correct the Meson label export identity (`sec:publicorchestration:build-identity`). Compatibility: generic installation now owes a verified signed tag reachable from the forge's `main`, and the share and documentation root no longer refresh from a development tip between releases; the label export's record, which declared 0.1.3 through v0.6.0, now declares the release version, while the version change alone alters neither the export's bytes nor its format.
@@ -240,7 +242,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/coraxloop/orchestration/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/coraxloop/orchestration/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/coraxloop/orchestration/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/coraxloop/orchestration/compare/v0.3.0...v0.4.0
