@@ -51,7 +51,17 @@ In the fictional first update window, the kernel changes to the next selected re
 
 **Procedure (Prepare each update window)** · `alg:coreos:prepare-update`
 
+Before staging, inspect free space on the boot filesystems, the retained deployment set and the update's staging needs. Pins prevent automatic pruning and can fill a small boot filesystem; choose retention and future sizing from the required rollback set, not just first-install use. Do not remove the last usable recovery candidate to make an update fit without another verified route. Declare the local maintenance and notice policy; this guide prescribes no universal notice interval.
+
 Run the `testing` and `next` replicas against local workarounds and required host functions (`rule:coreos:deployment-rules`), and use `sesearch` to check whether upstream policy now covers the SSH-session FIFO rule in (`tab:coreos:fcos-frictions`). Schedule consistent data copies and base backups ahead of the window (`setup:coreos:pre-window-maintenance`) and verify automatic service recovery.
+
+After reboot, compare the booted image with the selected staged image, read boot identity and failed units, and exercise fresh administrative and compute logins, effective mounts and memory controls, actual compiler/formatter/gate tools, interpreter environments and rootless containers. An active update service alone does not prove that staging, reboot or application recovery completed. Retain update and tool-renewal failures as actionable findings (`req:coreos:actionable-alerts`).
+
+**Procedure (Use a staged package view deliberately)** · `alg:coreos:staged-package-view`
+
+Prefer the declared live-package route when it succeeds, distinguishing installed, staged, applied-live and booted state. Where a package is available only in the staged deployment, an administrator can supply a validated read-only staged ``/usr`` view while retaining the caller's uid, working directory and writable ``/var``, ``/tmp`` and runtime surfaces. This repository supplies no view helper or automatic refresh service. Verify the selected deployment identity and harmless program probes in the actual view before using it; a package list alone does not establish execution.
+
+Manual selection and refresh do not establish safe automatic reconciliation. A refresh triggered before staging finishes can select the previous deployment, and replacement or pruning can remove files beneath an open view. Do not enable a watcher or promise old-view lifetime without a separate completion and retention design and rehearsal. The view is an explicitly limited operational option, not a substitute for verifying the next boot.
 
 **Observation (Loaded startup timeout)** · `obs:coreos:startup-timeout`
 

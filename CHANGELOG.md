@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Explain shared floating toolchains, account-owned pins, complete gate environments, staged package limits and update/recovery evidence (`rem:deployment:shared-default-and-account-pin`), (`alg:coreos:prepare-update`), (`alg:coreos:staged-package-view`). Clarify registered execution/report boundaries without changing tools-owned report bytes (`spec:server:run-wrapper`). Replace unavailable service-kit links and deployment anecdotes with implementation responsibilities and timeless acceptance limits (`reg:rootserver:recorded-fcos-probe-basis`).
+
 - Separate host ingress, peer-account reachability, egress and container networking; explain why loopback and allocated listener ranges do not establish account isolation (`sec:rootserver:account-networking`). Document external SSH admission with unchanged compute profiles and selective container device grants with effective-ACL replay checks (`sec:rootserver:external-ssh-admission`), (`verif:coreos:container-device-access`).
 
 - Replace the fixed earlyoom floor prescription with account and aggregate kernel memory ceilings and an explicit recovery-capacity boundary; explain unannounced group termination, inherited limits and the no-throttle no-swap selection without claiming a kill experiment (`sec:rootserver:mechanical-services`), (`rem:coreos:compute-memory-scope`). Add account temporary-storage and confinement checks and distinguish proposed process privacy from implemented isolation (`sec:rootserver:account-temporary-storage`), (`sec:rootserver:process-visibility`), (`sec:serveraccounts:process-privacy`).

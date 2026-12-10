@@ -42,6 +42,10 @@ Idle scheduling bites only under contention: on an idle machine a minimum-priori
 
 Routine Rust development, meaning every routine build, test, gate, and formatter run, uses one designated routine toolchain, which is nightly unless a project records another designation with its reason in its own documents; every routine run reuses that designation, so toolchains never alternate between routine runs. Stable and minimum-supported-version runs are not development toolchains: they are reserved for tags, releases, and other significant verification moments, alongside the full multi-toolchain sweeps, and never serve a routine lane or a per-merge gate. Formatter and lint configurations may use nightly-only keys, because the nightly formatter is the formatter of record and a stable run's silent fallback is no verdict.
 
+**Remark (A shared default is not an account pin)** · `rem:deployment:shared-default-and-account-pin`
+
+A management-updated floating toolchain and a project's registered account-owned pin have different update boundaries. The shared installation remains read-only to loops (`rule:server:shared-toolchains-private-caches`); an account override selects its own executable and tool home before the first invocation. Record the actual compiler, formatter and other build tools in the run environment. A wrapper that forces the shared tool home can defeat an environment-only override, and an operating-system interpreter update can invalidate a pinned package environment. Probe the selected tools after updates rather than assuming an unchanged project tree implies an unchanged execution environment (`sec:rootserver:toolchains-hubs-and-lane-surfaces`).
+
 **Hint (Formatter resolution)** · `hint:deployment:formatter-resolution`
 
 `cargo fmt` resolves through the cargo home's `bin` shims before `PATH`, so inside a toolbox it can run a different rustfmt than the one on `PATH`. Recipes therefore invoke the binary form `cargo-fmt`, which resolves the formatter on `PATH` deterministically.
