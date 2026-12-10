@@ -28,7 +28,7 @@ A loop account is the operating-system security principal and private mutable wo
 
 The server registry is the mutable, access-controlled runbook maintained by the orchestrator for server selection and recovery. It owns the current alias roster; observed capabilities and restrictions with audit freshness; loop and management account allocations; references to host-held authentication and bootstrap inputs; storage, toolchain, and hub selections; and the recovery notes needed to replace an instance. It records references and classifications rather than publishing secret material.
 
-Every action reads the registry at action time and captures the selected alias, relevant capability claims, and audit freshness in its evidence. A missing owner, stale safety-critical observation, ambiguous account mapping, or unresolved restriction fails closed for the affected action. Registry changes may select new values, but may not weaken any invariant in this part.
+Host-side server dispatch and management actions read the registry at action time and capture the selected alias, relevant capability claims and audit freshness in their evidence; node-local admission uses the management-installed allocation record (`def:server:allocation-record`). A missing owner, stale safety-critical observation, ambiguous account mapping, or unresolved restriction fails closed for the affected action. Registry changes may select new values, but may not weaken any invariant in this part.
 
 **Definition (Git hub)** · `def:server:git-hub`
 
@@ -131,6 +131,10 @@ Material that exists only on a failed or retiring instance, outside any declared
 **Rule (Persistent node storage classes)** · `rule:server:persistent-node-storage-classes`
 
 A persistent compute node, an instance kept across reinstallation rather than replaced whole, has three storage classes: the core system needed to start recovery is mirrored, durable data is mirrored, and everything else is single-copy working data. The instance registry declares one durable directory in each account's home, mapped to mirrored durable storage and mounted there before the account's sessions begin, so that no session writes durable data onto the working storage beneath it; the rest of the home is working data. Mirroring spends half the capacity and part of the write throughput, so it protects the core and irreplaceable data rather than the bulk that can be rebuilt or fetched. Classification by path lets sizing, migration, backup planning and loss assessment operate on declared directories rather than a census of account habits. A mirror protects against one drive's loss only while its members are in sync, not loss of the node, an operator's mistake or its administrator; durability grants no authority over host-held inputs (`rule:server:host-is-restore-source`). Operations does not delete or reset an account's durable directory unless its owning loop requests that action, and carries its contents across reinstallation or relayout. This retention conduct is not protection against administrative error. Each loop keeps away from the node a copy of whatever it cannot accept losing with the node; the durable class does not promise to outlast the node's tenancy. Recovery records distinguish a synchronized mirror, an independently recoverable copy and a tested restore, because none proves the other.
+
+**Definition (Allocation record)** · `def:server:allocation-record`
+
+An allocation record is the root-owned representation used for admission of the server registry’s authoritative storage selections for an account, maintained by authorized management from host-held inputs and identifying the account and each declared mount’s path, filesystem identity, type and source root.
 
 **Invariant (Recorded storage admission)** · `inv:server:recorded-storage-admission`
 
