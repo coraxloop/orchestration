@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Adopt the compute-account process-privacy boundary, making the existing per-loop process boundary explicit while retaining its stated visibility exclusions (`inv:server:compute-account-process-privacy`). Describe conformance checks separately from implementation evidence; adoption does not demonstrate that an installation keeps the invariant (`sec:rootserver:process-visibility`), (`sec:serveraccounts:process-privacy`).
+
 - Add a bounded storage-layout and admission proposal with mount-identity, entry-path, quota, recovery-boot and migration acceptance cases, explicitly separate from demonstrated practice and from invariant ratification (`proposal:persistentstorage:persistent-node-storage`). Declare it in the document inventory, public set and proposal reading route.
 
 - Explain shared floating toolchains, account-owned pins, complete gate environments, staged package limits and update/recovery evidence (`rem:deployment:shared-default-and-account-pin`), (`alg:coreos:prepare-update`), (`alg:coreos:staged-package-view`). Clarify registered execution/report boundaries without changing tools-owned report bytes (`spec:server:run-wrapper`). Replace unavailable service-kit links and deployment anecdotes with implementation responsibilities and timeless acceptance limits (`reg:rootserver:recorded-fcos-probe-basis`).

@@ -302,8 +302,10 @@ Earlier status: OPEN — (2026-11-27, adopted statements, inactive operation) Th
 
 ### The root-full servers · `sec:genericbacklog:open-servers`
 
-**Open Question (Whether the generic isolation text says what accounts see of each other's processes)** · `open:servers:compute-account-process-visibility`
+**Open Question (Which implementation keeps the process-privacy boundary)** · `open:servers:compute-account-process-visibility`
 
-**OPEN.** The proposed visibility boundary and checks are described in (`sec:serveraccounts:process-privacy`), with observed exposure distinguished from an enforced guarantee in (`sec:rootserver:process-visibility`). Ratification and a complete implementation/rehearsal remain open; the existing invariant is unchanged.
+**OPEN.** The boundary is settled by (`inv:server:compute-account-process-privacy`), which makes the process boundary of (`inv:server:per-loop-isolation`) explicit. A complete implementation shown to keep it remains open; (`sec:serveraccounts:process-privacy`) and (`sec:rootserver:process-visibility`) describe the conformance checks and distinguish observed exposure from an enforced guarantee.
+
+Earlier status: OPEN — The proposed visibility boundary and checks are described in (`sec:serveraccounts:process-privacy`), with observed exposure distinguished from an enforced guarantee in (`sec:rootserver:process-visibility`). Ratification and a complete implementation/rehearsal remain open; the existing invariant is unchanged.
 
 Earlier status: OPEN — (2026-12-02) The generic documents say nothing of what one node account may see of another's processes. An estate's server registry has adopted such a statement for its compute accounts and calls it, for loop accounts, the process boundary of (`inv:server:per-loop-isolation`) made explicit. Whether the generic text states it too, and what it would not promise, is open; the estate's statement does not amend the generic one.

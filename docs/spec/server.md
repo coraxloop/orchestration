@@ -82,6 +82,12 @@ At every runnable state, each superloop has exactly one loop account and a disti
 
 Isolation is checked after bootstrap and before accepting work. Any ambiguous ownership, shared mutable cache, inherited credential, writable shared tool, or cross-loop access blocks the affected accounts until bootstrap restores the declared ownership and a fresh isolation check passes.
 
+**Invariant (Compute-account process privacy)** · `inv:server:compute-account-process-privacy`
+
+An ordinary compute account cannot inspect another compute account's process names, command lines, environments or other per-process contents through process filesystems or service-manager interfaces. This boundary does not conceal aggregate resource use, process existence, unit or container identifiers, account and login-session listings, listening endpoints or shared directory names, and does not restrict authorized administration.
+
+This makes the process boundary of (`inv:server:per-loop-isolation`) explicit: private files do not protect work contents when a peer can recover those contents through process inspection. Every later design pays for enforcing the boundary across both process-filesystem and service-manager interfaces, including their indirect disclosure paths, and for checking those interfaces from an ordinary peer account. Restricting one interface alone cannot establish conformance. The stated exclusions preserve shared operational visibility and authorized administration; they also mean that an account's choice of unit or container identifiers can disclose information outside this protection. Adoption states the conformance boundary, not evidence that an installation keeps it.
+
 ## Bootstrap and storage · `sec:server:bootstrap-and-storage`
 
 This division makes loss and partial setup recoverable while preserving per-loop ownership. It classifies toolchains, workspaces, caches, and build artifacts by mutability and cleanup authority rather than by current paths or sizes.
