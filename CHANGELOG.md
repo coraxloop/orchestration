@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- State how committed documents write paths under the host account's home, another account's home and outside all homes, keeping account names private where the document's subject has not made them public (`rule:environment:home-paths-from-tilde`).
+
 ## [0.7.1] - 2026-12-10
 
 ### Changed
