@@ -75,7 +75,7 @@ template = true
 
 [[paths]]
 path = "permissions/permission-triage.env"
-purpose = "Optional permission-triage instance file, required when the owner-install map is used."
+purpose = "Optional permission-triage instance file with fictional paths, required when the owner-install map is used; replace its paths before deployment."
 required = false
 template = true
 

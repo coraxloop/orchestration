@@ -12,6 +12,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - State how committed prose, commands and files that programs read write paths under the host account's home, another account's home and outside every home, with placeholders for private account names (`rule:environment:home-paths-from-tilde`).
 
+### Fixed
+
+- Make the fictional permission-triage instance file parseable and give its program-read paths and the example shape-root option absolute fictional values (`rule:environment:home-paths-from-tilde`).
+
 ## [0.7.1] - 2026-12-10
 
 ### Changed
