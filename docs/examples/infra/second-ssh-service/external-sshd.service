@@ -6,8 +6,8 @@ Wants=sshd-keygen.target
 
 [Service]
 Type=notify
-ExecStartPre=/usr/sbin/sshd -t -f /etc/ssh/sshd_config_outside
 ExecStart=/usr/sbin/sshd -D -f /etc/ssh/sshd_config_outside
+ExecReload=/bin/kill -HUP $MAINPID
 KillMode=process
 Restart=on-failure
 RestartSec=10s
