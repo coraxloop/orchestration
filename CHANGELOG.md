@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.7.3] - 2026-12-14
+
+### Added
+
+- Show a separate SSH service for outside contributors, with static port policy and a guarded one-time denial on the ordinary entrance; align the external-admission guide with that service and its admission checks (`sec:rootserver:external-ssh-admission`).
+
 ## [0.7.2] - 2026-12-14
 
 ### Added
@@ -272,7 +278,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.7.2...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.7.3...HEAD
+[0.7.3]: https://github.com/coraxloop/orchestration/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/coraxloop/orchestration/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/coraxloop/orchestration/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/coraxloop/orchestration/compare/v0.6.0...v0.7.0

@@ -1,0 +1,11 @@
+# Standalone listener: never include the ordinary sshd_config.
+Port 922
+PidFile none
+AllowGroups outside-contributors
+PermitRootLogin no
+AuthenticationMethods publickey
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+UsePAM yes
+Include /etc/crypto-policies/back-ends/opensshserver.config
+Subsystem sftp /usr/libexec/openssh/sftp-server

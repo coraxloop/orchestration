@@ -134,6 +134,30 @@ mode = "0644"
 
 [[targets]]
 kind = "copy"
+source = "docs/examples/infra/second-ssh-service/20-outside-contributors.conf"
+destination = "examples/infra/second-ssh-service/20-outside-contributors.conf"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
+source = "docs/examples/infra/second-ssh-service/README.md"
+destination = "examples/infra/second-ssh-service/README.md"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
+source = "docs/examples/infra/second-ssh-service/external-sshd.service"
+destination = "examples/infra/second-ssh-service/external-sshd.service"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
+source = "docs/examples/infra/second-ssh-service/sshd_config_outside"
+destination = "examples/infra/second-ssh-service/sshd_config_outside"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
 source = "docs/examples/instance-contract.toml"
 destination = "examples/instance-contract.toml"
 mode = "0644"
