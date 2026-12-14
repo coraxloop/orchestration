@@ -2,7 +2,7 @@
 
 Reading order and parent: (`guide:examples:infrastructure`).
 
-This Fedora-style example is not an installer. Replace `ADMIN_ACCOUNT`, `ACCOUNT`, `PORT` and `SESSION_ID`; adapt paths and the firewall chain. The outside daemon has its own file and unit, without the ordinary configuration, `$OPTIONS` or socket. Both services must share host keys: compare effective `hostkey` values and copy site-specific selections. A packaged `sshd` parse-only run checked the earlier configuration; the changed file has not been run here.
+This Fedora-style example is not an installer. Replace `ADMIN_ACCOUNT`, `ACCOUNT`, `PORT` and `SESSION_ID`; adapt paths and firewall chain. The outside daemon uses neither the ordinary configuration, `$OPTIONS` nor socket. Both services share the default host keys; copy site-specific `HostKey` selections into the outside file and compare effective `hostkey` values.
 
 1. Keep a working administrative login and independent recovery route. Create the `outside-contributors` group, but install no contributor keys yet. `id -nG ADMIN_ACCOUNT` lists primary and further groups; stop if it includes that group. Inspect the ordinary file: its `Include` for the drop-in must stand before the first `Match`. A new global `DenyGroups` adds to existing global denials, but a matching block's own `DenyGroups` replaces them. Include `outside-contributors` in **every** `DenyGroups` inside a `Match` block before proceeding. Check profiles with each relevant address, because one fixed `-C addr=` can miss `Match Address`.
 
@@ -32,4 +32,4 @@ This Fedora-style example is not an installer. Replace `ADMIN_ACCOUNT`, `ACCOUNT
 
 12. Close **new admissions** with `sudo systemctl disable --now external-sshd.service`; check disabled, inactive and no listener. `sudo ss -tnp '( sport = :922 )'` shows established outside sessions that `KillMode=process` may retain. Find their IDs with `loginctl list-sessions`, inspect one with `loginctl session-status SESSION_ID`, and end it with `sudo loginctl terminate-session SESSION_ID` if needed. To end an account's access, expire it or remove its keys: **never remove only group membership**, which would open the ordinary entrance. The label and firewall rule stay static. After a restart, check the unit, both listeners, label and persistent firewall rule.
 
-PAM, SELinux, systemd, firewall persistence, fresh login and restart remain untested here.
+Packaged `sshd` passes this configuration's parse check and reports its intended listener and admission; `systemd-analyze verify` accepts the unit. Scratch logins with PAM off proved the group admission and refusal. PAM, SELinux, systemd execution, firewall persistence and restart remain untested.
