@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- State how committed prose, shell commands and program-read files write home paths, including tilde expansion, paths under another account's home and placeholders for private account names (`rule:environment:home-paths-from-tilde`).
+- State how committed prose, commands and files that programs read write paths under the host account's home, another account's home and outside every home, with placeholders for private account names (`rule:environment:home-paths-from-tilde`).
 
 ## [0.7.1] - 2026-12-10
 
