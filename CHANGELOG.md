@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-14
+
+### Added
+
+- State how committed prose, commands and files that programs read write paths under the host account's home, another account's home and outside every home, with placeholders for private account names (`rule:environment:home-paths-from-tilde`).
+
+### Fixed
+
+- Make the fictional permission-triage instance file parseable and give its program-read paths and the example shape-root option absolute fictional values (`rule:environment:home-paths-from-tilde`).
+
 ## [0.7.1] - 2026-12-10
 
 ### Changed
@@ -262,7 +272,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/coraxloop/orchestration/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/coraxloop/orchestration/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/coraxloop/orchestration/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/coraxloop/orchestration/compare/v0.5.0...v0.6.0

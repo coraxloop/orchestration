@@ -26,6 +26,10 @@ The working product is the destination; testing is continuing work in its servic
 
 A Markdown paragraph is one line, and so is each list item and table row; the viewer soft-wraps it. Prose is never hard-wrapped, a legacy-wrapped paragraph is reflowed when touched, and formatting is the toolchain's job rather than a hand-maintained artifact.
 
+**Rule (Home paths are written from the tilde)** · `rule:environment:home-paths-from-tilde`
+
+A committed document writes a path under the host account's home from `~`, never from the filesystem root: the root spelling ties the document to one machine and publishes an account name, while `~` follows the home when it moves. In prose `~` is always the host account's home, whatever home the reader's own shell has. What is run or parsed is written so that it resolves to the home it means: a command writes `~`, or `$HOME` inside quotes, for the home of the account that runs it, and a file that a program reads writes `~` only where that program expands it, the installation supplying the path otherwise. Where neither form resolves, as for a permission rule matched as written, and in prose for a home outside the host account's, the path is absolute, with a placeholder for an account name that the document's own subject does not already make public. A path outside every home is simply absolute.
+
 **Convention (Default human presentation format)** · `conv:environment:default-human-presentation-format`
 
 A document made for a human to read (a report, a comparison, a plan, a rendered view of data) is delivered as one standalone HTML file saved to the host's downloads folder, `~/Downloads`, and never as a harness artifact or a hosted page: the file opens in any browser, carries its styles, scripts and data inline so it needs no server, lands where the human already looks, and stays under the loop's own custody, whereas an artifact is published on a service the estate does not operate and lives by that service's rules. A Markdown document that belongs in a repository is the other form, and an answer in the conversation needs neither.
