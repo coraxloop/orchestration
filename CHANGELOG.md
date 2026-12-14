@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Show a separate SSH service for outside contributors, with static port policy and a guarded one-time denial on the ordinary entrance (`sec:rootserver:external-ssh-admission`).
+
 ## [0.7.2] - 2026-12-14
 
 ### Added

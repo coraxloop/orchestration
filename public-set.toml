@@ -198,6 +198,18 @@ pattern = "docs/examples/README.md"
 pattern = "docs/examples/infra/root-bootstrap/README.md"
 
 [[include.rows]]
+pattern = "docs/examples/infra/second-ssh-service/20-outside-contributors.conf"
+
+[[include.rows]]
+pattern = "docs/examples/infra/second-ssh-service/README.md"
+
+[[include.rows]]
+pattern = "docs/examples/infra/second-ssh-service/external-sshd.service"
+
+[[include.rows]]
+pattern = "docs/examples/infra/second-ssh-service/sshd_config_outside"
+
+[[include.rows]]
 pattern = "docs/examples/instance-contract.toml"
 
 [[include.rows]]
