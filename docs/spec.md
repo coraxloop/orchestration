@@ -605,7 +605,7 @@ Loops and workers correspond through the superloop mail system (`spec:mail:super
 
 **Protocol (Loop inbox watcher)** · `proto:dispatch:inbox-watcher`
 
-Every loop starts or resumes its Sonnet inbox watcher at session start, including while heartbeat is off. It waits on the mail inbox and returns the one-line notice under (`proto:mail:watch`); reading and moving letters use ordinary files. This label retains the supervision entry point, while the mail part owns waiting and notification. A notice never authorizes a paused lane's resume.
+Every loop starts or resumes its Sonnet inbox watcher at session start, including while heartbeat is off. It watches the mail inbox and checks its own outbox around bounded waits under (`proto:mail:watch`), returning `You've got mail.` for arrival or `Mail refused.` for an aged submission. Only the watcher gives the refusal hint; the hook remains under (`rule:mail:notice`). Reading and moving letters use ordinary files. This label retains the supervision entry point, while the mail part owns waiting and notification. Neither notice authorizes a paused lane's resume.
 
 **Protocol (Heartbeat supervision)** · `proto:dispatch:heartbeat-supervision`
 
@@ -843,6 +843,8 @@ Before worker-arrival activation, all mail resides beneath the host's loops root
 |`inbox`|`SENDER.DELIVERY.letter`|Recipient-owned incoming bytes; ignore unfinished `receiving-` names. Read completed letters or move them into `read`.|
 |`read`|Unstructured|The recipient chooses a noncolliding name when moving a letter from `inbox`; this is the durable read history and the destination for migrated letters.|
 
+A sender uses an exact registered recipient address (`def:mail:address`) and confirms that a submission reached `sent` or was refused; queueing in `outbox` is not delivery.
+
 **Decision (Unfinished delivery names are visible)** · `dec:mail:unfinished-delivery-names-visible`
 
 Hidden sending work and final naming at delivery are not promised. Reserved work prefixes are visible and naming can follow giving (`def:mail:folder`), (`proto:mail:deliver`). This tradeoff is accepted: readers ignore those prefixes, and an empty marker is not a sent letter.
@@ -1054,9 +1056,9 @@ At the existing SessionStart, UserPromptSubmit and Stop hook positions, a loop i
 
 **Protocol (Inbox watcher)** · `proto:mail:watch`
 
-Each loop starts or resumes its Sonnet inbox watcher at session start, independently of heartbeat and lane watchers. It observes the inbox through the loop entry and never from the session's uid, which cannot stat or list that inbox through the mail directory. It arms inotify on that loop's `inbox` before listing it, then waits for arrival events, ignoring reserved working names; a re-list after wakeup, overflow or watch replacement reconciles the actual directory so events are hints, not delivery records. Where inotify is unavailable, an ordinary listing at the runbook's bounded waiting interval supplies the fallback. Worker watchers may use the same filesystem means on their own mailbox, mounted into a box or bound inside an activated host workspace. Listing, `cat` and moving into `read` remain the letter-reading interface; authority checks also read the worker's protected receipts, and no metadata-list or follow command is retained.
+Each loop starts or resumes its Sonnet inbox watcher at session start, independently of heartbeat and lane watchers. It observes the inbox through the loop entry and never from the session's uid, which cannot stat or list that inbox through the mail directory. It arms inotify on that loop's `inbox` before listing it, then waits for arrival events, ignoring reserved working names; a re-list after wakeup, overflow or watch replacement reconciles the actual directory so events are hints, not delivery records. Where inotify is unavailable, an ordinary listing at the runbook's bounded waiting interval supplies the fallback. Before and after each bounded wait, the loop watcher also lists names and ages in its own `outbox` through the entry, without reading letters or reasons. An outgoing submission still present past an interval the runbook sets long against ordinary delivery warrants a refusal hint; the watcher keys on the submission, never a reason suffix. Worker watchers may use the same filesystem means on their own mailbox, mounted into a box or bound inside an activated host workspace. Listing, `cat` and moving into `read` remain the letter-reading interface; authority checks also read the worker's protected receipts, and no metadata-list or follow command is retained.
 
-The loop watcher hands back only `You've got mail.` and returns to waiting when resumed by the session. It may remember observed names in its own context to suppress repeated wakeups, but replacement reconstructs from inbox and may repeat a notice. A notice conveys neither content nor authority; the receiving actor lists and reads at its own judgement. A dead watch is stopped before replacement. Watchers do not filter subjects or maintain HOLD/RELEASE queues, and no observation automatically resumes a paused lane (`proto:dispatch:inbox-watcher`).
+The loop watcher hands back `You've got mail.` for inbox arrival or `Mail refused.` for an aged outbox submission, then returns to waiting when resumed by the session; only the watcher gives the latter line, while the hook remains under (`rule:mail:notice`). It may remember observed names in its own context to suppress repeated wakeups, but replacement reconstructs from the directories and may repeat a notice. Either notice is a hint without content or authority: the session lists the outbox, reads a reason through the entry if present, and withdraws the source into `draft` to correct and resend it or removes it. The service removes its stale reason under (`rule:mail:refusal`); the outbox notice ends when the source leaves. A dead watch is stopped before replacement. Watchers do not filter subjects or maintain HOLD/RELEASE queues, and no observation automatically resumes a paused lane (`proto:dispatch:inbox-watcher`).
 
 **Protocol (One-time migration)** · `proto:mail:migration`
 
@@ -1098,7 +1100,7 @@ Authority evidence covers local insertion, substituted paths, forged receipt-sha
 
 **Requirement (Notice and ordinary waiting)** · `req:mail:notice-and-wait`
 
-The hooks must emit exactly the one-line notice at the existing event positions and preserve deadline and fail-open behavior under (`rule:mail:notice`) and (`rule:hooks:letters-context`). The loop watcher must use ordinary inbox observation under (`proto:mail:watch`), including inotify arming before listing, overflow reconciliation, listing fallback and replacement. Evidence must show that neither hook nor watcher parses or relays letter bytes or metadata, an empty inbox with nonempty read history yields no notice, arrival between watch arming and listing is found, and a notice grants no resume authority.
+The hooks must emit exactly the one-line notice at the existing event positions and preserve deadline and fail-open behavior under (`rule:mail:notice`) and (`rule:hooks:letters-context`). The loop watcher must use ordinary inbox observation under (`proto:mail:watch`), including inotify arming before listing, overflow reconciliation, listing fallback and replacement, and check its own outbox for aged submissions around each wait. Evidence must show that neither hook nor watcher parses or relays letter or reason bytes, an empty inbox with nonempty read history yields no arrival notice, arrival between watch arming and listing is found, and neither notice grants resume authority.
 
 **Requirement (Migration command)** · `req:mail:migration-command`
 

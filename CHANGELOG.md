@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.7.4] - 2026-12-15
+
+### Changed
+
+- Have the loop inbox watcher notice aged outbox submissions, so a sender checks for delivery or refusal; the watcher gives a refusal hint without reading letters or reasons, while the hook notice remains inbox-only (`proto:mail:watch`), (`proto:dispatch:inbox-watcher`).
+
 ## [0.7.3] - 2026-12-14
 
 ### Added
@@ -278,7 +284,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.7.3...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.7.4...HEAD
+[0.7.4]: https://github.com/coraxloop/orchestration/compare/v0.7.3...v0.7.4
 [0.7.3]: https://github.com/coraxloop/orchestration/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/coraxloop/orchestration/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/coraxloop/orchestration/compare/v0.7.0...v0.7.1
