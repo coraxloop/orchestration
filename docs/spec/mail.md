@@ -68,7 +68,7 @@ Before worker-arrival activation, all mail resides beneath the host's loops root
 |`inbox`|`SENDER.DELIVERY.letter`|Recipient-owned incoming bytes; ignore unfinished `receiving-` names. Read completed letters or move them into `read`.|
 |`read`|Unstructured|The recipient chooses a noncolliding name when moving a letter from `inbox`; this is the durable read history and the destination for migrated letters.|
 
-A sender addresses an exact registered loop name (`def:mail:address`) and confirms that a submission reached `sent` or was refused; queueing in `outbox` is not delivery.
+A sender uses an exact registered recipient address (`def:mail:address`) and confirms that a submission reached `sent` or was refused; queueing in `outbox` is not delivery.
 
 **Decision (Unfinished delivery names are visible)** · `dec:mail:unfinished-delivery-names-visible`
 
