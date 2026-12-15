@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Have the loop inbox watcher notice aged outbox submissions, so a sender checks for delivery or refusal; the watcher gives a refusal hint without reading letters or reasons, while the hook notice remains inbox-only (`proto:mail:watch`), (`proto:dispatch:inbox-watcher`).
+
 ## [0.7.3] - 2026-12-14
 
 ### Added

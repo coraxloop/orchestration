@@ -291,7 +291,7 @@ Loops and workers correspond through the superloop mail system (`spec:mail:super
 
 **Protocol (Loop inbox watcher)** · `proto:dispatch:inbox-watcher`
 
-Every loop starts or resumes its Sonnet inbox watcher at session start, including while heartbeat is off. It waits on the mail inbox and returns the one-line notice under (`proto:mail:watch`); reading and moving letters use ordinary files. This label retains the supervision entry point, while the mail part owns waiting and notification. A notice never authorizes a paused lane's resume.
+Every loop starts or resumes its Sonnet inbox watcher at session start, including while heartbeat is off. It watches the mail inbox and checks its own outbox around bounded waits under (`proto:mail:watch`), returning `You've got mail.` for arrival or `Mail refused.` for an aged submission. Only the watcher gives the refusal hint; the hook remains under (`rule:mail:notice`). Reading and moving letters use ordinary files. This label retains the supervision entry point, while the mail part owns waiting and notification. Neither notice authorizes a paused lane's resume.
 
 **Protocol (Heartbeat supervision)** · `proto:dispatch:heartbeat-supervision`
 
