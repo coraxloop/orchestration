@@ -52,7 +52,7 @@ The machine carries no global git `user.name`, `user.email` or `user.signingkey`
 
 **Rule (Private credential custody)** · `rule:environment:private-credential-custody`
 
-The host's own uid owns no private credential: no gpg private key, ssh private key, forge token, harness sign-in outside the desktop-application exception. The only exceptions to keeping credentials off the host's uid are the public half of the server-provisioning key in the host's ssh directory and the owner's own desktop applications (including browsers and editors). Every loop's private credential lives in that loop's private tier under the loop's uid and is reached only through the loop entry, because a host-owned credential is readable by every session and toolbox of the host. A credential found at the host's uid outside those exceptions is a finding naming its migration to the owning loop's private tier.
+The host's own uid owns no private credential: no gpg private key, ssh private key, forge token or harness sign-in outside the desktop-application exception. The only exceptions to keeping credentials off the host's uid are the public half of the server-provisioning key in the host's ssh directory and the owner's own desktop applications (including browsers and editors). Every loop's private credential lives in that loop's private tier under the loop's uid and is reached only through the loop entry, because a host-owned credential is readable by every session and toolbox of the host. A credential found at the host's uid outside those exceptions is a finding naming its migration to the owning loop's private tier.
 
 **Rule (AI attribution trailers)** · `rule:environment:ai-attribution-trailers`
 
@@ -66,5 +66,16 @@ The token spelled angle bracket, the word c-h-a-r, angle bracket is kept out of 
 
 A tool is first looked for on the `PATH` of an existing toolbox and used directly when present. The host has no build route of its own: the SDK extensions its code editor's runtime carries serve the editor and are never used to build. A tool that executes on the host is built in the registered build toolbox on the distribution's packaged toolchain, package-scoped and `--release --locked`, at minimum priority, from the imported commit, with a provenance record naming the commit and the wall, because a binary cannot be reviewed as a text diff; every other tool the host lacks runs in a registered dedicated toolbox. Workers call a repository's registered prebuilt linter for its subcommands and never build it; rebuilding it after an import that touches it is the orchestrator's step.
 
-{{overlay:sec:environment:build-toolbox-profile}}
-{{overlay:sec:environment:temporary-storage-profile}}
+**Rule (Face instructions)** · `rule:environment:face-instructions-agents-md`
+
+A loop's face carries its instructions in ``AGENTS.md``, which Codex, Claude and Antigravity read, with no vendor-named instruction file beside it. One source prevents divergent instructions between harnesses. Dispatched workers receive their own brief and charter rather than the face's instructions (`pref:environment:audience`).
+
+**Rule (Loop memory home)** · `rule:environment:loop-memory-home`
+
+A loop's automatic session memory lives in ``memory/`` in its loop home, beside ``private/`` rather than inside it, owned by the session account at mode 0700. This keeps memory with the loop while allowing its session to reach it without exposing the private tier. The harness's project setting names this directory; worker homes disable automatic memory so that a worker does not inherit or write the session's accumulated instructions.
+
+**Rule (Loop notes home)** · `rule:environment:loop-notes-home`
+
+A loop keeps session-owned notes in ``notes/`` in its loop home; notes owned by the loop uid belong in its private tier, in ``private/notes/`` or its private repository. Placement follows the reader's access and keeps durable notes with the loop instead of mixing them into its launch face. The face tracks only ``AGENTS.md`` and its contributing guide. Workers keep their task evidence in the workspace granted by their brief, not in the session's memory or face.
+
+{{overlay:sec:environment:instance-profile}}

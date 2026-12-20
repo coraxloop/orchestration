@@ -161,7 +161,7 @@ test('labels-record-contract', python3, args: [files('tests/test_labels_record.p
 example_root = source_root / 'docs/examples'
 test('example-census', linter, args: ['census', '--root', example_root, '--declared', example_list, '--excluded', example_excluded, '--pattern', '^meson[.](build|options)$', '--required', example_root / 'instance-contract.toml'], suite: 'template', timeout: 120)
 test('example-check', linter, args: ['check', '--root', example_root], suite: 'template', timeout: 120)
-foreach map_name : ['routine-map', 'tools-map', 'install-map']
+foreach map_name : ['routine-map', 'antigravity-map', 'tools-map', 'install-map']
   stage_root = build_root / 'stage-' + map_name
   map_args = ['--map', example_root / 'rulebooks' / (map_name + '.toml'), '--shape-root', source_root]
   test(map_name + '-first', installer, args: map_args, env: {'DESTDIR': stage_root}, workdir: source_root, suite: 'template', timeout: 120, is_parallel: false, priority: 10)

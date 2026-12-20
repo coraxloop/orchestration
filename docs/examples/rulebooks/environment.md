@@ -1,4 +1,6 @@
-## Build toolbox profile · `sec:environment:build-toolbox-profile`
+## Instance profile · `sec:environment:instance-profile`
+
+### Build toolbox profile · `sec:environment:build-toolbox-profile`
 
 Reading order and parent: (`guide:examples:rulebooks`).
 
@@ -10,7 +12,7 @@ The fictional build box is `sagofink-build`. Its recipe pins `PATH` and keeps th
 example-host-run sagofink-build sh -c 'export PATH=/usr/bin:/bin TMPDIR=/srv/example/example-user/tmp CARGO_HOME=/srv/example/example-user/cache/build-box/cargo CARGO_TARGET_DIR=/srv/example/example-user/cache/build-box/<purpose>; cd <checkout> && example-low-priority cargo build -p <package> --release --locked'
 ```
 
-## Temporary storage profile · `sec:environment:temporary-storage-profile`
+### Temporary storage profile · `sec:environment:temporary-storage-profile`
 
 **Setting (Temporary root)** · `setup:environment:temporary-root`
 

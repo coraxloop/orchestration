@@ -6,7 +6,7 @@ The agent-side watching and waiting recipes retained below, including fresh-agen
 
 **Status:** Decided
 
-This record originally described two rendered rulebooks: the environment rulebook in `CLAUDE.md` and the orchestrator rulebook in `ORCHESTRATION.md`. Environment publication now composes the common specification with the receiving harness's specification; its audience is (`pref:environment:audience`). Measured before this record, the first carried machine profiles that restated the architecture documents and had drifted from the host, and the second was a shorter copy of the specification pressed against its byte cap; both minted only the root and section kinds. The measurements, exhibit and migration tables below record that earlier pair. The kind convention applies to the composed rulebooks as well (`conv:rulebooks:unique-kinds`).
+This record originally described two rendered rulebooks: the environment rulebook in `CLAUDE.md` and the orchestrator rulebook in `ORCHESTRATION.md`. Environment publication now composes the common specification with the receiving harness's specification; its audience is (`pref:environment:audience`). Measured before this record, the first carried machine profiles that restated the architecture documents and had drifted from the host, and the second was a shorter copy of the specification pressed against its byte cap; both minted only the root and section kinds. The measurements, exhibit and migration tables below record that earlier pair. The kind convention applies to the composed rulebooks as well (`conv:rulebooks:kinds-follow-meaning`).
 
 ## Measurements · `sec:rulebooks:measurements`
 
@@ -46,7 +46,7 @@ The environment rulebook keeps seven headed environments: its audience (`pref:en
 
 **Decision (Every statement is a headed environment of a unique kind)** · `dec:rulebooks:kind-exhibit`
 
-Both rendered rulebooks follow the convention of this record (`conv:rulebooks:unique-kinds`), and each environment's kind is chosen from the registry by what the statement is: a dedication, a perspective, a promise, an observation, an insight, a motivation, a motto, a precondition, a protocol, a definition, a rule, an axiom, a roadmap, a register, a terminology entry and a signature in the orchestrator rulebook; a preamble, a principle, a convention, a requirement, an invariant, a warning, a procedure, a listing and a setting in the environment rulebook. None is a reserved code-carried kind (`sig:labels:reserved-kinds`) and none is an extension kind. The reason is that a kind names what sort of statement a sentence is, and the rulebooks are read once per context by every session, so they are the cheapest place to show the label calculus they are written in; a render limited to structural mints teaches nothing of it.
+Both rendered rulebooks follow the convention of this record (`conv:rulebooks:kinds-follow-meaning`), and each environment's kind is chosen from the registry by what the statement is: a dedication, a perspective, a promise, an observation, an insight, a motivation, a motto, a precondition, a protocol, a definition, a rule, an axiom, a roadmap, a register, a terminology entry and a signature in the orchestrator rulebook; a preamble, a principle, a convention, a requirement, an invariant, a warning, a procedure, a listing and a setting in the environment rulebook. None is a reserved code-carried kind (`sig:labels:reserved-kinds`) and none is an extension kind. The reason is that a kind names what sort of statement a sentence is, and the rulebooks are read once per context by every session, so they are the cheapest place to show the label calculus they are written in; a render limited to structural mints teaches nothing of it.
 
 **Decision (The public examples follow the live shape)** · `dec:rulebooks:public-examples`
 
@@ -54,7 +54,9 @@ The public example overlays under `docs/examples/rulebooks/` carry exactly the s
 
 ## The kind rule and its exhibit · `sec:rulebooks:kind-rule`
 
-**Convention (Kinds follow statement meaning)** · `conv:rulebooks:unique-kinds`
+The former convention ``conv:rulebooks:unique-kinds`` is withdrawn: requiring distinct kinds misclassifies statements merely to diversify an exhibit.
+
+**Convention (Kinds follow statement meaning)** · `conv:rulebooks:kinds-follow-meaning`
 
 Every statement is a headed environment with its own complete label. Choose its kind for its meaning; kinds may repeat within and across rendered files. Requiring distinct kinds would misclassify repeated rules and harness specifications merely to diversify an exhibit. A rendered file is one target's ordered shapes, each with its overlay slots replaced, joined into one file. Complete label identities remain unique in their authored owner; rendered publications do not mint new authority.
 

@@ -294,3 +294,15 @@ kind = "copy"
 source = "operations.md"
 destination = "operations.md"
 mode = "0644"
+
+[[targets]]
+kind = "copy"
+source = "docs/examples/rulebooks/claude.md"
+destination = "examples/rulebooks/claude.md"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
+source = "docs/examples/rulebooks/antigravity-map.toml"
+destination = "examples/rulebooks/antigravity-map.toml"
+mode = "0644"

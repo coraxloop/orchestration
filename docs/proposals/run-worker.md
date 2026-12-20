@@ -126,7 +126,7 @@ Unit tests use the model the estate's other namespace-crossing binaries use: pur
 |Subcommand contract|Each subcommand's evidence and report lines, each `watch` outcome and its status, refusals before any privileged call|Status and report bytes are asserted against a scripted runner.|
 |Close|Live child reaped, outbox files re-owned or archived, table row removed, run directory renamed, slot freed|A reused uid owns neither its predecessor's run directory nor its outbox files.|
 
-The acceptance is one real launch. A read-back lane is prepared, launched at a real worker uid, and its first reply read; the run directory is read at the deployment uid without entering anything; the loop's `private/` tree and a sibling lane's tree are each proved unreadable from the worker's uid while `shared/` is proved readable and its login directory writable; and the lane is closed and its slot reused. Unit fixtures cannot authorize that step and do not claim to — the uid separation is the entire claim, and only a real uid tests it.
+The acceptance is one real launch. A read-back lane is prepared, launched at a real worker uid, and its first reply read; the run directory is read at the deployment uid without entering anything; the loop's `private/` tree, its session-owned `memory/` and `notes/` tiers, and a sibling lane's tree are each proved unreadable from the worker's uid while `shared/` is proved readable and its login directory writable; and the lane is closed and its slot reused. Unit fixtures cannot authorize that step and do not claim to — the uid separation is the entire claim, and only a real uid tests it.
 
 ## First bite · `sec:runworker:first-bite`
 

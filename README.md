@@ -49,11 +49,11 @@ The documentation entry in the orchestrator rulebook is (`preview:orch:which-par
 |[Contributing to orchestration](CONTRIBUTING.md)|(`guide:contributing:orchestration`)|
 |[ORCHESTRATION.md](ORCHESTRATION.md)|(`spec:orch:repository-orchestration-policy`)|
 |[Estate operations](operations.md)|(`spec:oper:estate-operations`)|
-|[Common environment](environment/common.md)|(`spec:environment:global-project-environment`)|
+|[Environment (applies to every project on this machine)](environment/common.md)|(`spec:environment:global-project-environment`)|
 |[Claude environment](environment/claude.md)|(`spec:environment:claude-environment`)|
 |[Antigravity environment](environment/antigravity.md)|(`spec:environment:antigravity-environment`)|
 |[Documentation reading order](docs/README.md)|(`guide:docnav:documentation`)|
 |[Corpus Philosophy Records](adr/README.md)|(`reg:records:philosophy-records`)|
 |[Changelog](CHANGELOG.md)||
 
-The environment shapes are ``environment/common.md``, ``environment/claude.md`` and ``environment/antigravity.md``. A harness global file composes the common shape with its own shape. The generic checkout no longer carries root ``CLAUDE.md`` project instructions: Claude sessions there use their installed global file and explicitly read this contributing guide; unrendered overlay markers are not project instructions. Retire the published ``~/.local/share/orchestration/CLAUDE.md`` and its backup through the tools installer’s reviewed-retirement route in the same deployment that switches instance maps. Removing a copy target alone does not remove its old destination; verify old maps refuse the retired base. The rendered ``~/.claude/CLAUDE.md`` remains the Claude destination.
+The generic checkout carries no project instruction file; contributors read (`guide:contributing:orchestration`). Claude sessions using the default configuration directory load their global ``~/.claude/CLAUDE.md`` and any applicable parent-directory instructions. Each harness global file composes the common environment shape with its own harness shape.
