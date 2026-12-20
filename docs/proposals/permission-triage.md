@@ -337,7 +337,7 @@ The home goes from 0700 to 0711 and has the named subtrees below. Every mode bel
 
 |Path|Owner|Group|Mode|Holds|
 |----|-----|-----|----|-----|
-|`LOOP_HOME`|estate owner|estate owner|0711|Traversable by every uid; not enumerable or writable by the loop uid, which cannot replace session-owned entries.|
+|`LOOP_HOME`|session|session|0711|Traversable by every uid; not enumerable or writable by the loop uid, which cannot replace session-owned entries.|
 |`memory/`|session|session|0700|Session memory, outside the private tier.|
 |`notes/`|session|session|0700|Session notes, outside the private tier.|
 |`private/`|loop|loop|0700|Clone, keys, the loop's own adjudication and journal work. Closed to everything but the loop.|
@@ -444,7 +444,7 @@ The ordering constraint is that steps 1 and 3 through 6 change layout only and a
 9. Move one loop's lane dispatch to the launcher. Superloop-run, one loop first. Verification: one real launch of a read-back lane, whose run directory is readable at the deployment uid without entering, whose clone and brief are unreadable from a peer lane's uid, whose worker reads the shared rubric and writes the shared login, and whose slot is reclaimed when the lane closes.
 10. Rewrite the live instance: the missing mode, the estate uid the registry loader checks against, and the estate tree's paths for the owner rubric, the registry, the state root, and the hook binaries. Owner-run. Verification: a probe request through the installed wrapper produces zero stdout bytes, exit zero, and one correlated schema-2 verdict in the expected journal — the audit-silence read-back ``sec:permissiontriage:enforce-flip`` step 3 already requires.
 
-(2026-12-20) Loop homes additionally carry session-owned ``memory/`` and ``notes/`` at 0700 under (`rule:environment:loop-memory-home`) and (`rule:environment:loop-notes-home`). The loop-home root is not writable by the loop uid, so that uid cannot replace the session-owned directories.
+(2026-12-20) The loop-home table shows the current layout rather than the layout verified by executed step 6. Loop homes additionally carry session-owned ``memory/`` and ``notes/`` at 0700 under (`rule:environment:loop-memory-home`) and (`rule:environment:loop-notes-home`). The loop-home root is not writable by the loop uid, so that uid cannot replace the session-owned directories.
 
 After step 10 the owner procedure resumes unchanged from its step 2: the window, the limits, and the observation are not altered by this layout, only the paths and the principals they are measured over. One measure changes in kind and should be declared before the window rather than explained after it, and its timing should be stated exactly rather than optimistically. A lane launched through the launcher carries a resolved role where it previously resolved `unknown`; a lane of a loop that has not yet moved still resolves `unknown`, because nothing about it has changed. Step 9 moves one loop on purpose, and the launcher's own first bite defers the subcommand that closes a lane, so the estate will run staggered for as long as that takes. The zero unknown count ``sec:permissiontriage:enforce-flip`` step 4 requires is therefore reachable at the end of the migration and not after step 10, and an acceptance window opened before every loop has moved will fail on the loops that have not — which is the correct outcome and worth stating in advance rather than discovering in a review.
 

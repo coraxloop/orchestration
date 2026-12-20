@@ -60,7 +60,7 @@ Every subcommand writes one evidence line naming what it did and ends on standar
 
 |Path|Owner|Group|Mode|Contents|
 |----|-----|-----|----|--------|
-|`LOOP_HOME`|estate owner|estate owner|0711|Traversable by every uid, not writable by the loop uid, so it cannot replace session-owned entries.|
+|`LOOP_HOME`|session|session|0711|Traversable by every uid and enumerable by none; not writable by the loop uid, so it cannot replace session-owned entries.|
 |`LOOP_HOME/memory/`|session|session|0700|Session memory; closed to workers.|
 |`LOOP_HOME/notes/`|session|session|0700|Session notes; closed to workers.|
 |`LOOP_HOME/private/`|loop|loop|0700|The loop's clone, keys, and its own journal work. Closed to the worker entirely.|
