@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-20
+
 ### Changed
 
 - Place face instructions in AGENTS.md and memory and notes in the loop home (`rule:environment:face-instructions-agents-md`), (`rule:environment:loop-memory-home`), (`rule:environment:loop-notes-home`), (`rule:oper:face-history`). Common instance values use one profile slot; the Claude profile owns exact setting forms.
@@ -292,7 +294,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.7.4...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/coraxloop/orchestration/compare/v0.7.4...v0.8.0
 [0.7.4]: https://github.com/coraxloop/orchestration/compare/v0.7.3...v0.7.4
 [0.7.3]: https://github.com/coraxloop/orchestration/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/coraxloop/orchestration/compare/v0.7.1...v0.7.2
