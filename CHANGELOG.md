@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Admit hyphen-joined uppercase owner segments in the label calculus and define their unambiguous boundary with a label kind, retaining complete-token validation and displayed-material exclusion (`lang:labels:label-language`), (`gram:labels:well-formed`), (`sig:labels:owners`). Existing single-segment owners remain valid; this language amendment does not implement export-prefix or import-rename configuration.
+
 ## [0.7.4] - 2026-12-15
 
 ### Changed

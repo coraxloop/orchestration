@@ -10,15 +10,15 @@ This record defines the owner-scoped reference graph shared by Markdown and sour
 
 **Language (Labels)** · `lang:labels:label-language`
 
-A label is a colon-joined kind, area, and name. Kind and area are lowercase alphanumeric words; the name is one or more such words separated by hyphens. Prose uses a single backtick span for a mint, a parenthesized span for a same-owner citation, and a parenthesized bracketed prefix for an imported citation. Source comments use the corresponding acute-delimited forms.
+A label is a colon-joined kind, area, and name. Kind and area are lowercase alphanumeric words; the name is one or more such words separated by hyphens. Prose uses a single backtick span for a mint, a parenthesized span for a same-owner citation, and a parenthesized bracketed prefix for an imported citation. Source comments use the corresponding acute-delimited forms. An owner token consists of one or more segments of the form ``[A-Z][A-Z0-9]*`` joined by single hyphens. Each segment begins with an ASCII uppercase letter and continues with zero or more ASCII uppercase letters or digits.
 
 **Grammar (Well-formed occurrences)** · `gram:labels:well-formed`
 
-An occurrence participates only when its complete delimiter and label grammar parse in a scanned prose or documentation-comment region. Fenced blocks, doubled display delimiters, ordinary code strings, and fixture payloads outside scanned regions create no occurrence.
+An occurrence participates only when its complete delimiter and label grammar parse in a scanned prose or documentation-comment region. Fenced blocks, doubled display delimiters, ordinary code strings, and fixture payloads outside scanned regions create no occurrence. In a bracketed interior, the owner ends at the first hyphen not followed by ``[A-Z]``; if no such hyphen exists, it is not an imported citation. Validate the preceding owner as an owner token and the following label under the label grammar; malformed parts are not repaired into valid occurrences.
 
 **Signature (Owners and partition)** · `sig:labels:owners`
 
-Every participating source belongs to exactly one declared owner. A complete label is unique only within that owner; an imported citation names the target owner explicitly by its registered prefix.
+Every participating source belongs to exactly one declared owner. A complete label is unique only within that owner; an imported citation names the target owner explicitly by its registered owner token, called its prefix in citation syntax.
 
 **Signature (Inventory profiles)** · `sig:labels:profiles`
 
