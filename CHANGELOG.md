@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Define backend-independent lane sandbox grants and require mappings to include settings dependencies and measured evidence (`def:lanes:sandbox-modes`), (`req:lanes:sandbox-mode-mapping-evidence`). Existing driver flags alone do not establish conformance; backend mappings need their supporting measurements.
+
 ## [0.8.0] - 2026-12-20
 
 ### Changed
