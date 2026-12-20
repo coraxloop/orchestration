@@ -1,4 +1,4 @@
-project('orchestration', version: '0.7.4', meson_version: '>=1.12.0')
+project('orchestration', version: '0.8.0', meson_version: '>=1.12.0')
 
 source_root = meson.project_source_root()
 build_root = meson.project_build_root()
@@ -46,7 +46,7 @@ endif
 
 # Generated output uses build-sync's non-Cargo version authority.
 script_version_roster = {
-  'share/orchestration/labels.toml': ['', '0.7.4', 'orchestration'],
+  'share/orchestration/labels.toml': ['', '0.8.0', 'orchestration'],
 }
 assert(script_version_roster['share/orchestration/labels.toml'][1] == meson.project_version(), 'labels export version must equal the project version')
 labels_program = '{"kind":"program","identity":"share/orchestration/labels.toml","output":"labels.toml","package":"orchestration","form":"shell","version_authority":"meson.build:script_version_roster","version":"@0@","release_group":"orchestration"}'.format(meson.project_version())
@@ -83,7 +83,7 @@ linter_paths = [
   '.linter/shape.toml',
   'docs/public/unpublished-labels.toml',
 ]
-root_paths = ['.gitignore', 'CHANGELOG.md', 'CLAUDE.md', 'LICENSE-CODE', 'LICENSE-DOCS', 'ORCHESTRATION.md', 'operations.md', 'README.md', 'CONTRIBUTING.md', 'maps/generic-map.toml', 'public-set.toml', 'tests/test_labels_record.py', 'tests/test_rulebook_render.py']
+root_paths = ['.gitignore', 'CHANGELOG.md', 'environment/common.md', 'environment/claude.md', 'environment/antigravity.md', 'LICENSE-CODE', 'LICENSE-DOCS', 'ORCHESTRATION.md', 'operations.md', 'README.md', 'CONTRIBUTING.md', 'maps/generic-map.toml', 'public-set.toml', 'tests/test_labels_record.py', 'tests/test_rulebook_render.py']
 example_subject_paths = []
 example_relative_subjects = []
 foreach path : example_names_paths
@@ -96,7 +96,7 @@ foreach name : example_names
     example_relative_subjects += name.replace('examples/', '')
   endif
 endforeach
-prose_paths = adr_names_paths + spec_names_paths + docs_top_names_paths + coreos_names_paths + reference_names_paths + proposal_names_paths + ['CHANGELOG.md', 'CLAUDE.md', 'ORCHESTRATION.md', 'operations.md', 'README.md', 'CONTRIBUTING.md']
+prose_paths = adr_names_paths + spec_names_paths + docs_top_names_paths + coreos_names_paths + reference_names_paths + proposal_names_paths + ['CHANGELOG.md', 'environment/common.md', 'environment/claude.md', 'environment/antigravity.md', 'ORCHESTRATION.md', 'operations.md', 'README.md', 'CONTRIBUTING.md']
 foreach path : example_subject_paths
   if path.endswith('.md')
     prose_paths += path
@@ -131,7 +131,7 @@ foreach path : linter_paths
   project_inputs += files(path)
   export_inputs += files(path)
 endforeach
-foreach path : adr_names_paths + spec_names_paths + docs_top_names_paths + coreos_names_paths + reference_names_paths + proposal_names_paths + ['CLAUDE.md', 'ORCHESTRATION.md', 'operations.md', 'README.md', 'CONTRIBUTING.md']
+foreach path : adr_names_paths + spec_names_paths + docs_top_names_paths + coreos_names_paths + reference_names_paths + proposal_names_paths + ['environment/common.md', 'environment/claude.md', 'environment/antigravity.md', 'ORCHESTRATION.md', 'operations.md', 'README.md', 'CONTRIBUTING.md']
   export_inputs += files(path)
 endforeach
 foreach path : spec_names_paths + ['docs/spec.md']
@@ -161,7 +161,7 @@ test('labels-record-contract', python3, args: [files('tests/test_labels_record.p
 example_root = source_root / 'docs/examples'
 test('example-census', linter, args: ['census', '--root', example_root, '--declared', example_list, '--excluded', example_excluded, '--pattern', '^meson[.](build|options)$', '--required', example_root / 'instance-contract.toml'], suite: 'template', timeout: 120)
 test('example-check', linter, args: ['check', '--root', example_root], suite: 'template', timeout: 120)
-foreach map_name : ['routine-map', 'tools-map', 'install-map']
+foreach map_name : ['routine-map', 'antigravity-map', 'tools-map', 'install-map']
   stage_root = build_root / 'stage-' + map_name
   map_args = ['--map', example_root / 'rulebooks' / (map_name + '.toml'), '--shape-root', source_root]
   test(map_name + '-first', installer, args: map_args, env: {'DESTDIR': stage_root}, workdir: source_root, suite: 'template', timeout: 120, is_parallel: false, priority: 10)

@@ -21,7 +21,7 @@ template = true
 
 [[paths]]
 path = "rulebooks/environment.md"
-purpose = "Render the environment overlay over the generic CLAUDE.md shape."
+purpose = "Compose the common environment shape and overlay with the Claude shape."
 required = true
 template = true
 
@@ -172,5 +172,17 @@ template = true
 [[paths]]
 path = "rulebooks/README.md"
 purpose = "Provide directory reading order and a parent route within the example corpus."
+required = false
+template = true
+
+[[paths]]
+path = "rulebooks/claude.md"
+purpose = "Supply the fictional Claude profile."
+required = true
+template = true
+
+[[paths]]
+path = "rulebooks/antigravity-map.toml"
+purpose = "Compose the Antigravity global file with its byte bound."
 required = false
 template = true

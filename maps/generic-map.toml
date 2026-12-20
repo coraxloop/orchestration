@@ -68,8 +68,20 @@ mode = "0644"
 
 [[targets]]
 kind = "copy"
-source = "CLAUDE.md"
-destination = "CLAUDE.md"
+source = "environment/common.md"
+destination = "environment/common.md"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
+source = "environment/claude.md"
+destination = "environment/claude.md"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
+source = "environment/antigravity.md"
+destination = "environment/antigravity.md"
 mode = "0644"
 
 [[targets]]
@@ -281,4 +293,16 @@ domain = "server"
 kind = "copy"
 source = "operations.md"
 destination = "operations.md"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
+source = "docs/examples/rulebooks/claude.md"
+destination = "examples/rulebooks/claude.md"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
+source = "docs/examples/rulebooks/antigravity-map.toml"
+destination = "examples/rulebooks/antigravity-map.toml"
 mode = "0644"

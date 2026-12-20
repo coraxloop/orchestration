@@ -60,8 +60,10 @@ Every subcommand writes one evidence line naming what it did and ends on standar
 
 |Path|Owner|Group|Mode|Contents|
 |----|-----|-----|----|--------|
-|`LOOP_HOME`|loop|loop|0711|The four subtrees below; traversable by every uid and enumerable by none.|
-|`LOOP_HOME/private/`|loop|loop|0700|The loop's clone, memory, keys, and its own journal work. Closed to the worker entirely.|
+|`LOOP_HOME`|session|session|0711|Traversable by every uid and enumerable by none; not writable by the loop uid, so it cannot replace session-owned entries.|
+|`LOOP_HOME/memory/`|session|session|0700|Session memory; closed to workers.|
+|`LOOP_HOME/notes/`|session|session|0700|Session notes; closed to workers.|
+|`LOOP_HOME/private/`|loop|loop|0700|The loop's clone, keys, and its own journal work. Closed to the worker entirely.|
 |`LOOP_HOME/shared/`|loop|loop|0750|What the loop hands its workers, and nothing else.|
 |`LOOP_HOME/shared/permissions/domain.md`|loop|loop|0640|The worker rubric, read at the exact path `identity.env` names.|
 |`LOOP_HOME/shared/logins/`|loop|loop|1770|The Claude credentials directory and the link to the shared Codex sign-in, files at 0660. The one write grant.|
@@ -126,7 +128,7 @@ Unit tests use the model the estate's other namespace-crossing binaries use: pur
 |Subcommand contract|Each subcommand's evidence and report lines, each `watch` outcome and its status, refusals before any privileged call|Status and report bytes are asserted against a scripted runner.|
 |Close|Live child reaped, outbox files re-owned or archived, table row removed, run directory renamed, slot freed|A reused uid owns neither its predecessor's run directory nor its outbox files.|
 
-The acceptance is one real launch. A read-back lane is prepared, launched at a real worker uid, and its first reply read; the run directory is read at the deployment uid without entering anything; the loop's `private/` tree and a sibling lane's tree are each proved unreadable from the worker's uid while `shared/` is proved readable and its login directory writable; and the lane is closed and its slot reused. Unit fixtures cannot authorize that step and do not claim to — the uid separation is the entire claim, and only a real uid tests it.
+The acceptance is one real launch. A read-back lane is prepared, launched at a real worker uid, and its first reply read; the run directory is read at the deployment uid without entering anything; the loop's `private/` tree, its session-owned `memory/` and `notes/` tiers, and a sibling lane's tree are each proved unreadable from the worker's uid while `shared/` is proved readable and its login directory writable; and the lane is closed and its slot reused. Unit fixtures cannot authorize that step and do not claim to — the uid separation is the entire claim, and only a real uid tests it.
 
 ## First bite · `sec:runworker:first-bite`
 

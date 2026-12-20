@@ -1,0 +1,8 @@
+root = "~/.gemini"
+
+[[targets]]
+kind = "render"
+parts = [{ base = "environment/common.md", overlay = "docs/examples/rulebooks/environment.md" }, { base = "environment/antigravity.md" }]
+destination = "AGENTS.md"
+mode = "0644"
+max_bytes = 24000

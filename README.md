@@ -4,7 +4,7 @@ Orchestration is a philosophy for running software loops with agent workers. Thi
 
 ## Rulebooks and instances · `sec:publicorchestration:rulebooks-and-instances`
 
-A rulebook states an agent's responsibilities, boundaries and working practices. The generic shapes in [CLAUDE.md](CLAUDE.md) and [ORCHESTRATION.md](ORCHESTRATION.md) leave explicit overlay slots for the values of an instance. This separates reusable rules from the environment in which they apply.
+A rulebook states an agent's responsibilities, boundaries and working practices. The generic shapes in [environment/common.md](environment/common.md) and [ORCHESTRATION.md](ORCHESTRATION.md) leave explicit overlay slots for the values of an instance. The environment target adds its harness's shape after the common shape. This separates reusable rules from the environment in which they apply.
 
 The fictional [instance templates](docs/examples/README.md) illustrate those overlays, installation maps and supporting records. Their [instance contract](docs/examples/instance-contract.toml) names the required and optional files. The [specification](docs/spec.md) explains how the parts fit together, and the [decision records](adr/) preserve the reasons behind the design.
 
@@ -49,7 +49,11 @@ The documentation entry in the orchestrator rulebook is (`preview:orch:which-par
 |[Contributing to orchestration](CONTRIBUTING.md)|(`guide:contributing:orchestration`)|
 |[ORCHESTRATION.md](ORCHESTRATION.md)|(`spec:orch:repository-orchestration-policy`)|
 |[Estate operations](operations.md)|(`spec:oper:estate-operations`)|
-|[Environment (applies to every project on this machine)](CLAUDE.md)|(`spec:environment:global-project-environment`)|
+|[Environment (applies to every project on this machine)](environment/common.md)|(`spec:environment:global-project-environment`)|
+|[Claude environment](environment/claude.md)|(`spec:environment:claude-environment`)|
+|[Antigravity environment](environment/antigravity.md)|(`spec:environment:antigravity-environment`)|
 |[Documentation reading order](docs/README.md)|(`guide:docnav:documentation`)|
 |[Corpus Philosophy Records](adr/README.md)|(`reg:records:philosophy-records`)|
 |[Changelog](CHANGELOG.md)||
+
+The generic checkout carries no project instruction file; contributors read (`guide:contributing:orchestration`). Claude sessions using the default configuration directory load their global ``~/.claude/CLAUDE.md`` and any applicable parent-directory instructions. Each harness global file composes the common environment shape with its own harness shape.

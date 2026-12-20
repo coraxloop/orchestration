@@ -81,7 +81,7 @@ pattern = ".linter/shape.toml"
 pattern = "CHANGELOG.md"
 
 [[include.rows]]
-pattern = "CLAUDE.md"
+pattern = "environment/*.md"
 
 [[include.rows]]
 pattern = "LICENSE-CODE"
@@ -418,4 +418,10 @@ licence_code = "LICENSE-CODE"
 licence_docs = "LICENSE-DOCS"
 name = "orchestration"
 readme = "README.md"
-version = "0.7.4"
+version = "0.8.0"
+
+[[include.rows]]
+pattern = "docs/examples/rulebooks/claude.md"
+
+[[include.rows]]
+pattern = "docs/examples/rulebooks/antigravity-map.toml"
