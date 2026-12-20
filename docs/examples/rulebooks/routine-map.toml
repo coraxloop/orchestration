@@ -3,7 +3,6 @@ root = "~/.claude"
 
 [[targets]]
 kind = "render"
-base = "CLAUDE.md"
-overlay = "docs/examples/rulebooks/environment.md"
+parts = [{ base = "environment/common.md", overlay = "docs/examples/rulebooks/environment.md" }, { base = "environment/claude.md" }]
 destination = "CLAUDE.md"
 mode = "0644"

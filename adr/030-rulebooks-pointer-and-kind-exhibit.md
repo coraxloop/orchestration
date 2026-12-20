@@ -6,7 +6,7 @@ The agent-side watching and waiting recipes retained below, including fresh-agen
 
 **Status:** Decided
 
-The repository renders two harness rulebooks: `CLAUDE.md`, the environment rulebook every session on the machine reads, and `ORCHESTRATION.md`, the orchestrator rulebook the hook injects into top-level sessions. Measured before this record, the first carried machine profiles that restated the architecture documents and had drifted from the host, and the second was a shorter copy of the specification pressed against its byte cap; both minted only the root and section kinds. This record fixes what each rulebook keeps, where the rest went, and the rule that every statement in the two renders is a headed environment of a kind unique across the pair, with the exhibit of those mints and the sentence-by-sentence migration of both present renders.
+This record originally described two rendered rulebooks: the environment rulebook in `CLAUDE.md` and the orchestrator rulebook in `ORCHESTRATION.md`. Environment publication now composes the common specification with the receiving harness's specification; its audience is (`pref:environment:audience`). Measured before this record, the first carried machine profiles that restated the architecture documents and had drifted from the host, and the second was a shorter copy of the specification pressed against its byte cap; both minted only the root and section kinds. The measurements, exhibit and migration tables below record that earlier pair. The kind convention applies to the composed rulebooks as well (`conv:rulebooks:unique-kinds`).
 
 ## Measurements · `sec:rulebooks:measurements`
 
@@ -54,13 +54,13 @@ The public example overlays under `docs/examples/rulebooks/` carry exactly the s
 
 ## The kind rule and its exhibit · `sec:rulebooks:kind-rule`
 
-**Convention (Unique kinds across the two renders)** · `conv:rulebooks:unique-kinds`
+**Convention (Kinds follow statement meaning)** · `conv:rulebooks:unique-kinds`
 
-In the two rendered rulebooks every statement is a headed environment with a mint, and no kind appears twice across the two renders together, except the document root `spec` and the containers `sec` and `tab`, which may repeat but count for nothing they hold: every statement inside a section carries its own mint of a unique kind, and a table is in order only as the body of an environment of a unique kind or under a head that carries one, so a bare `tab` head is never a statement's mint. A render is the base with each overlay slot replaced by its overlay section.
+Every statement is a headed environment with its own complete label. Choose its kind for its meaning; kinds may repeat within and across rendered files. Requiring distinct kinds would misclassify repeated rules and harness specifications merely to diversify an exhibit. A rendered file is one target's ordered shapes, each with its overlay slots replaced, joined into one file. Complete label identities remain unique in their authored owner; rendered publications do not mint new authority.
 
 **Table (Kind exhibit)** · `tab:rulebooks:kind-exhibit`
 
-Every mint in the two renders, overlays included, in render order. Base mints are cited; overlay mints belong to the rendering package's owner, whose sources this owner does not reach, so they are displayed. The count: 31 mints; 27 kinds used, 25 of them outside the exceptions, each once; `spec` twice and `sec` four times; duplicates outside the exceptions, 0.
+Historical exhibit of the two renders, overlays included, in render order. Base mints are cited; overlay mints belong to the rendering package's owner, whose sources this owner does not reach, so they are displayed. The count: 31 mints; 27 kinds used, 25 of them outside the exceptions, each once; `spec` twice and `sec` four times; duplicates outside the exceptions, 0.
 
 |Mint|Kind|Environment|File|
 |----|----|-----------|----|

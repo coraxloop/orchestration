@@ -28,7 +28,7 @@ The adopted specification and contract sources below carry the repository's Inva
 
 |Document|Place of the invariant mints|
 |--------|----------------------------|
-|[CLAUDE.md](CLAUDE.md)|(`inv:environment:git-identity-per-repository`)|
+|[environment/common.md](environment/common.md)|(`inv:environment:git-identity-per-repository`)|
 |[adr/011-environment-kinds.md](adr/011-environment-kinds.md)|(`sec:kinds:invariants`), (`sec:kinds:attestation`)|
 |[adr/014-label-calculus.md](adr/014-label-calculus.md)|(`sec:labels:warrants-and-citations`)|
 |[adr/015-test-label-profile.md](adr/015-test-label-profile.md)|(`sec:profiles:test-census`)|

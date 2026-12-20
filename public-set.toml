@@ -81,7 +81,7 @@ pattern = ".linter/shape.toml"
 pattern = "CHANGELOG.md"
 
 [[include.rows]]
-pattern = "CLAUDE.md"
+pattern = "environment/*.md"
 
 [[include.rows]]
 pattern = "LICENSE-CODE"

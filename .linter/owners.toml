@@ -25,7 +25,7 @@ pattern = '%s".linter" [ "/" *VCHAR ]'
 [[partitions]]
 name = "root-files"
 owner = "ORCHESTRATION"
-pattern = '( %s".gitignore" / %s"CHANGELOG.md" / %s"CLAUDE.md" / %s"LICENSE-CODE" / %s"LICENSE-DOCS" / %s"ORCHESTRATION.md" / %s"operations.md" / %s"README.md" / %s"CONTRIBUTING.md" / %s"meson.build" / %s"meson.options" / %s"public-set.toml" )'
+pattern = '( %s".gitignore" / %s"CHANGELOG.md" / %s"LICENSE-CODE" / %s"LICENSE-DOCS" / %s"ORCHESTRATION.md" / %s"operations.md" / %s"README.md" / %s"CONTRIBUTING.md" / %s"meson.build" / %s"meson.options" / %s"public-set.toml" )'
 
 [[partitions]]
 name = "root-adrs"
@@ -56,3 +56,8 @@ pattern = '%s"docs/examples" [ "/" *VCHAR ]'
 name = "build-tests"
 owner = "ORCHESTRATION"
 pattern = '%s"tests" [ "/" *VCHAR ]'
+
+[[partitions]]
+name = "environment-shapes"
+owner = "ORCHESTRATION"
+pattern = '%s"environment/" *VCHAR'

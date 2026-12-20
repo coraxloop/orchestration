@@ -4,7 +4,7 @@ Reading order and parent: (`guide:publicorchestration:orchestration`).
 
 **Preamble (Audience)** · `pref:environment:audience`
 
-This file carries the rules every agent session on this machine needs, orchestrator or dispatched worker, top-level or subagent. Orchestration policy reaches top-level sessions separately, and a dispatched worker's brief and charter govern its task.
+This specification carries common environment rules for top-level sessions and their in-harness subagents when their harness loads its global instruction file. Orchestration policy reaches top-level sessions separately. Dispatched workers receive applicable rules through their brief and charter, not this file (`rule:architecture:audience-separation`).
 
 **Notation (Labels)** · `ntn:environment:labels`
 
@@ -32,7 +32,7 @@ A committed document writes a path under the host account's home from `~`, never
 
 **Convention (Default human presentation format)** · `conv:environment:default-human-presentation-format`
 
-A document made for a human to read (a report, a comparison, a plan, a rendered view of data) is delivered as one standalone HTML file saved to the host's downloads folder, `~/Downloads`, and never as a harness artifact or a hosted page: the file opens in any browser, carries its styles, scripts and data inline so it needs no server, lands where the human already looks, and stays under the loop's own custody, whereas an artifact is published on a service the estate does not operate and lives by that service's rules. A Markdown document that belongs in a repository is the other form, and an answer in the conversation needs neither.
+A document made for a human to read (a report, a comparison, a plan, a rendered view of data) is delivered as one standalone HTML file saved to the host's downloads folder, `~/Downloads`, and never as an externally hosted artifact or page: the file opens in any browser, carries its styles, scripts and data inline so it needs no server, lands where the human already looks, and stays under the loop's own custody, whereas an external artifact service lives by rules the estate does not operate. A Markdown document that belongs in a repository is the other form, and an answer in the conversation needs neither.
 
 **Requirement (Wall time is measured and reported)** · `req:environment:wall-time-reported`
 
@@ -52,7 +52,7 @@ The machine carries no global git `user.name`, `user.email` or `user.signingkey`
 
 **Rule (Private credential custody)** · `rule:environment:private-credential-custody`
 
-The host's own uid owns no private credential: no gpg private key, ssh private key, forge token, Codex sign-in or Claude sign-in other than the host's own Claude desktop application. The only exceptions to keeping credentials off the host's uid are the public half of the server-provisioning key in the host's ssh directory and the owner's own desktop applications (Claude desktop, browser and editor). Every loop's private credential lives in that loop's private tier under the loop's uid and is reached only through the loop entry, because a host-owned credential is readable by every session and toolbox of the host. A credential found at the host's uid outside those exceptions is a finding naming its migration to the owning loop's private tier.
+The host's own uid owns no private credential: no gpg private key, ssh private key, forge token, harness sign-in outside the desktop-application exception. The only exceptions to keeping credentials off the host's uid are the public half of the server-provisioning key in the host's ssh directory and the owner's own desktop applications (including browsers and editors). Every loop's private credential lives in that loop's private tier under the loop's uid and is reached only through the loop entry, because a host-owned credential is readable by every session and toolbox of the host. A credential found at the host's uid outside those exceptions is a finding naming its migration to the owning loop's private tier.
 
 **Rule (AI attribution trailers)** · `rule:environment:ai-attribution-trailers`
 

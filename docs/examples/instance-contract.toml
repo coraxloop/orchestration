@@ -21,7 +21,7 @@ template = true
 
 [[paths]]
 path = "rulebooks/environment.md"
-purpose = "Render the environment overlay over the generic CLAUDE.md shape."
+purpose = "Compose the common environment shape and overlay with the Claude shape."
 required = true
 template = true
 

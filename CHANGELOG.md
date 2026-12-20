@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Publish common, Claude and Antigravity environment shapes with accurate session audiences, harness-specific custody and presentation statements, and unchanged common Git identity. Kinds may repeat according to meaning (`pref:environment:audience`), (`conv:rulebooks:unique-kinds`). Instance maps must use ordered parts and retire the old published CLAUDE.md shape in the coordinated deployment; worker instructions and the orchestration hook cap are unchanged.
+
 - Admit hyphen-joined uppercase owner segments in the label calculus and define their unambiguous boundary with a label kind, retaining complete-token validation and displayed-material exclusion (`lang:labels:label-language`), (`gram:labels:well-formed`), (`sig:labels:owners`). Existing single-segment owners remain valid; this language amendment does not implement export-prefix or import-rename configuration.
 
 ## [0.7.4] - 2026-12-15
