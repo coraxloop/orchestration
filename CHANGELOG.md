@@ -8,9 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-20
+
 ### Added
 
-- Define backend-independent lane sandbox grants and require mappings to include settings dependencies and measured evidence (`def:lanes:sandbox-modes`), (`req:lanes:sandbox-mode-mapping-evidence`). Bind fresh launch and resume to the applicable mapping (`proto:lanes:fresh-launch`), (`proto:lanes:read-back-resume`). Compatibility: existing driver flags alone do not establish conformance; mappings need attempted-action evidence for their version and execution form, and unsupported modes refuse before launch. Codex `read-only` steps remain admitted and run with inspection commands; their mapping states this deviation from the no-command generic grant and records its evidence rather than claiming conformance. Pure text-only execution is distinct, with evidence of available tools or their exclusion. Workspace-write evidence probes both file-tool and command writes outside declared roots.
+- Define backend-independent lane sandbox grants and require mappings to include settings dependencies and measured evidence (`def:lanes:sandbox-modes`), (`req:lanes:sandbox-mode-mapping-evidence`). Bind fresh launch and resume to the applicable mapping (`proto:lanes:fresh-launch`), (`proto:lanes:read-back-resume`). Compatibility: no instance action is required to install this release, and published shape behavior is unchanged. The tools’ driver mappings are read against these statements from tools 0.27.1 onward. Existing driver flags alone do not establish conformance; mappings need attempted-action evidence for their version and execution form, and unsupported modes refuse before launch. Codex `read-only` steps remain admitted and run with inspection commands; their mapping states this deviation from the no-command generic grant and records its evidence rather than claiming conformance. Pure text-only execution is distinct, with evidence of available tools or their exclusion. Workspace-write evidence probes both file-tool and command writes outside declared roots.
 
 ## [0.8.0] - 2026-12-20
 
@@ -298,7 +300,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/coraxloop/orchestration/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/coraxloop/orchestration/compare/v0.7.4...v0.8.0
 [0.7.4]: https://github.com/coraxloop/orchestration/compare/v0.7.3...v0.7.4
 [0.7.3]: https://github.com/coraxloop/orchestration/compare/v0.7.2...v0.7.3
