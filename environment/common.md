@@ -72,10 +72,10 @@ A loop's face carries its instructions in ``AGENTS.md``, which Codex, Claude and
 
 **Rule (Loop memory home)** · `rule:environment:loop-memory-home`
 
-A loop's automatic session memory lives in ``memory/`` in its loop home, beside ``private/`` rather than inside it, owned by the session account at mode 0700. This keeps memory with the loop while allowing its session to reach it without exposing the private tier. The harness's project setting names this directory; worker homes disable automatic memory so that a worker does not inherit or write the session's accumulated instructions.
+A loop's automatic session memory lives in ``memory/`` in its loop home, beside ``private/`` rather than inside it, owned by the session account at mode 0700. This keeps memory with the loop while allowing its session to reach it without exposing the private tier. The loop home itself is not writable by the loop uid, so the loop cannot replace this directory. Where the harness offers a project setting for its memory directory, that setting names this directory; each harness specification states its setting or whether one is established. Worker homes disable automatic memory so that a worker does not inherit or write the session's accumulated instructions.
 
 **Rule (Loop notes home)** · `rule:environment:loop-notes-home`
 
-A loop keeps session-owned notes in ``notes/`` in its loop home; notes owned by the loop uid belong in its private tier, in ``private/notes/`` or its private repository. Placement follows the reader's access and keeps durable notes with the loop instead of mixing them into its launch face. The face tracks only ``AGENTS.md`` and its contributing guide. Workers keep their task evidence in the workspace granted by their brief, not in the session's memory or face.
+A loop keeps session-owned notes at mode 0700 in ``notes/`` in its loop home; notes owned by the loop uid belong in its private tier, in ``private/notes/`` or its private repository. Placement follows the reader's access and keeps durable notes with the loop instead of mixing them into its launch face. The face’s tracked files are specified by (`rule:oper:face-history`). Workers keep their task evidence in the workspace granted by their brief, not in the session's memory or face.
 
 {{overlay:sec:environment:instance-profile}}

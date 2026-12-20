@@ -184,5 +184,5 @@ template = true
 [[paths]]
 path = "rulebooks/antigravity-map.toml"
 purpose = "Compose the Antigravity global file with its byte bound."
-required = true
+required = false
 template = true

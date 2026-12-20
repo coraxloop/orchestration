@@ -24,4 +24,8 @@ Interactive chat replies use the harness's ``file://`` URI scheme for clickable 
 
 **Observation (Global rule loading)** · `obs:environment:antigravity-global-loading`
 
-Observed on 2026-12-20 at 13:56:37Z in Antigravity Desktop 2.41.1: ``~/.gemini/AGENTS.md`` was loaded verbatim as the user-global rule, including all 16,148 bytes, and reinserted after compacting an existing conversation.
+Observed on 2026-12-20 at 13:56:37Z in Antigravity Desktop 2.41.1: the 16,148-byte demonstration file ``~/.gemini/AGENTS.md`` was loaded verbatim as the user-global rule and reinserted after compacting an existing conversation.
+
+**Rule (Antigravity memory configuration)** · `rule:environment:antigravity-memory-configuration`
+
+No project setting for redirecting automatic memory is established for Antigravity by this specification. Do not infer one from the Claude setting; any future configured memory route follows (`rule:environment:loop-memory-home`).

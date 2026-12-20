@@ -12,6 +12,6 @@ The owner's own Claude desktop application falls within the desktop-application 
 
 **Rule (Claude memory setting)** · `rule:environment:claude-memory-setting`
 
-Claude names the loop's memory directory through a project setting (`rule:environment:loop-memory-home`). The instance profile supplies the setting's exact form and the session's execution environment.
+Claude names the loop's memory directory through ``autoMemoryDirectory`` in ``.claude/settings.local.json`` (`rule:environment:loop-memory-home`). The Claude profile (``sec:environment:claude-profile``) supplies the setting's exact form and the session's execution environment.
 
 {{overlay:sec:environment:claude-profile}}
