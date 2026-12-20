@@ -276,6 +276,8 @@ The following were measured on the deployment host on 2026-09-22 and are the fac
 - Lane clones live at `~/.cache/tmp/lane-<name>`, beneath no registered checkout, and therefore resolve `unknown` under rule 1 of ``sec:permissiontriage:role-resolution``.
 - Measured on the deployment host on 2026-09-23 (a `PreToolUse` capture hook on a lane session that ran one Bash call, one foreground `general-purpose` subagent making one Bash call, and one more Bash call): the subagent's hook input carries `session_id` equal to its main session's, `transcript_path` naming the main session's own transcript rather than a file under `subagents/`, and non-null `agent_id` and `agent_type` (`general-purpose`), while the main session's own calls carry null `agent_id` and `agent_type`. Two consequences for the identity rules: requiring an exact `LOOP_SID` match cannot resolve an in-session subagent `unknown`, because it presents the registered identifier; and of the two subagent signals rule 5 of ``sec:permissiontriage:role-resolution`` accepts, only a truthy `agent_id` fires on this harness, since the transcript path carries no `subagents/` component. The bite that requires the identifier therefore lands as stated, with the fixture recording these three inputs verbatim.
 
+(2026-12-20) Faces hold `AGENTS.md`, read by Codex, Claude and Antigravity alike.
+
 Three of these are defects rather than design questions: the entry mode, the missing instance mode, and the two unparsed registry keys. They are repaired by the migration below whichever design is chosen, and until they are repaired no measurement of this gate on this host means anything, because the registry load fails before identity is attempted.
 
 ### Three tiers of ownership · `sec:permissiontriage:uid-tiers`
