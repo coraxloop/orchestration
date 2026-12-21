@@ -275,9 +275,9 @@ A `lane-watch` diagnostic probe proceeds in this order:
 
 **Rule (Producer liveness contradicts stall)** · `rule:lanes:producer-liveness-contradicts-stall`
 
-For an existing event source at or beyond the watcher threshold, an established TCP connection owned by the locked driver's producer tree or movement in that tree's `rchar` plus `wchar` counters across the one-second sample is independent producer-liveness evidence and requires `running`; a missing lock, dead driver PID, unreadable process evidence, no established connection, and no I/O movement cannot contradict the stalled event evidence. The threshold this rule tests is reached on awake time wherever a live step's own monitor publishes it in the `.monitor` record and the reader's own boot clock is readable and not behind the record's, so a suspended host never brings a healthy step to this rule at all, and on the modification-time-derived age in every other case, where liveness evidence remains the only admitted contradiction.
+For an existing event source at or beyond the lane-watch threshold, an established TCP connection owned by the locked driver's producer tree or movement in that tree's `rchar` plus `wchar` counters across the one-second sample is independent producer-liveness evidence and requires `running`; a missing lock, dead driver PID, unreadable process evidence, no established connection, and no I/O movement cannot contradict the stalled event evidence. The threshold this rule tests is reached on awake time wherever a live step's own monitor publishes it in the `.monitor` record and the reader's own boot clock is readable and not behind the record's, so a suspended host never brings a healthy step to this rule at all, and on the modification-time-derived age in every other case, where liveness evidence remains the only admitted contradiction.
 
-**Specification (Watcher verdicts)** · `spec:lanes:watcher-verdicts`
+**Specification (Lane-watch verdicts)** · `spec:lanes:watcher-verdicts`
 
 The semantic `lane-watch` diagnostic verdicts are exhaustive and disjoint for one successful probe:
 

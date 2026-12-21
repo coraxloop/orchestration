@@ -32,13 +32,13 @@ Normal-mode health is scoped to the affected provider path. One provider can rem
 
 **Terminology (Degraded mode)** · `term:dispatch:degraded-mode`
 
-Degraded mode is deliberate, recorded operation after failure or overload of a normal-tier provider path. It begins only through the degraded-entry protocol (`proto:dispatch:degraded-mode-entry`). The impaired vendor's degraded roster names no producing tier; observation stays with the lane watcher role. Producing work moves to an explicitly permitted healthy path, is split to fit one, or pauses. Continuing on a healthy path does not rename it as the impaired path's replacement and does not itself prove recovery.
+Degraded mode is deliberate, recorded operation after failure or overload of a normal-tier provider path. It begins only through the degraded-entry protocol (`proto:dispatch:degraded-mode-entry`). The impaired vendor's degraded roster names no producing tier; observation stays with the watcher role. Producing work moves to an explicitly permitted healthy path, is split to fit one, or pauses. Continuing on a healthy path does not rename it as the impaired path's replacement and does not itself prove recovery.
 
 Degradation is a state with an owner, scope, cause, start time, and most recent normal-tier attempt. Merely observing a difficult task, attaching a lane watcher, or exceeding a task budget does not enter degraded mode.
 
 **Terminology (Watcher role)** · `term:dispatch:follower-task`
 
-A watcher is a read-only background subagent within the orchestrator session's own harness, running on the lighter model named for that harness by the instance roster, such as Sonnet on Claude; no other model may stand in for it. It holds waits, relays results and tracks absolute UTC deadlines. The role was earlier called the Sonnet watcher, and that name in existing statements denotes the watcher on every harness. Its kinds are a lane watcher, the loop's inbox watcher and, where a loop has one, its forge watcher. A watcher is not a dispatch or lane worker and has no worker charter, brief, budget or run directory of its own. It does not own a producer's deliverable, mutate its work, accept verification, authorize a resume, or issue a gate verdict. Its concrete model version remains a roster value. A lane watcher's duty message names its lane, step or gate, evidence source and absolute UTC deadline, so a replacement can reconstruct the observation state.
+A watcher is a read-only background subagent within the orchestrator session's own harness, running on the lighter model named for that harness by the current roster, such as Sonnet on Claude; no other model may stand in for it. Its spawn instructions state the resolved model explicitly and state that it is read-only. It holds waits, relays results and tracks absolute UTC deadlines. The name Sonnet watcher denotes this role on every harness. Its kinds are a lane watcher, the loop's inbox watcher and, where a loop has one, its forge watcher. The inbox watcher observes the loop's mail inbox (`proto:mail:watch`); the forge watcher observes arrivals at the loop's public forge and hands back a notice only. A worker's own inbox waiter, which wakes it within its round, is not a watcher in this sense. A watcher is not a dispatch or lane worker and has no worker charter, brief, budget or run directory of its own. It does not own a producer's deliverable, mutate its work, accept verification, authorize a resume, or issue a gate verdict. Its concrete model version remains a roster value. A watcher's duty message names its lane and step or gate where applicable, evidence source, absolute UTC deadline, reporting channel and replacement behavior, so a replacement can reconstruct the observation state.
 
 A lane watcher's output is supervision evidence only. Losing that output can reduce visibility, but cannot change the producing worker's authority or turn the lane watcher into a producer.
 
@@ -72,7 +72,7 @@ The following mapping fixes role selection while leaving current model values to
 |Mechanical exact-shape sweep|`normal-tier heavy`|A healthy other-provider `normal-tier heavy`, or defer|Inputs and output shape are closed, verification is deterministic, the receiving path is healthy, and the dispatch is gated.|
 |Auxiliary tracking, backlog consumption, watching, or bounded health observation|Watcher role|Watcher role; missing lane coverage is a dispatch defect|A watcher receives a duty message, not a dispatch or its budget; the duty owns no producing deliverable and cannot substitute for review or verification.|
 
-Both operation columns name roles, not products. At action time the orchestrator resolves the selected role through the current roster; producing values enter the dispatch declaration (`sig:dispatch:dispatch-declaration`), while a watcher receives a duty message naming its lane where applicable, step or gate, evidence source and absolute UTC deadline (`term:dispatch:follower-task`).
+Both operation columns name roles, not products. At action time the orchestrator resolves the selected role through the current roster; producing values enter the dispatch declaration (`sig:dispatch:dispatch-declaration`), while a watcher receives the duty message defined by (`term:dispatch:follower-task`).
 
 **Rule (Explicit model)** · `rule:dispatch:explicit-model`
 
@@ -106,7 +106,7 @@ When the available role is too small, the orchestrator must split the bite, prom
 
 **Rule (Watcher exception)** · `rule:dispatch:follower-exception`
 
-The recorded `follower` role is the watcher role (`term:dispatch:follower-task`). It is the sole normal-mode exception that permits approved lighter observation outside the producing normal-tier roster, including lane, inbox and forge watching. A watcher receives a duty message, not a worker brief; the message names its lane and step or gate where applicable, evidence source, absolute UTC deadline, reporting channel and replacement behavior. Its read-only boundary applies to every watcher kind.
+The recorded `follower` role is the watcher role (`term:dispatch:follower-task`). It is the sole normal-mode exception that permits approved lighter observation outside the producing normal-tier roster, including lane, inbox and forge watching. A watcher receives the duty message defined by (`term:dispatch:follower-task`), not a worker brief. Its read-only boundary applies to every watcher kind.
 
 If a task authors a deliverable, edits shared state, decides correctness, or owns a verification result, it is producing work and the exception does not apply. Relabelling such work as summarization is prohibited.
 
@@ -315,7 +315,7 @@ A missing, replaced, truncated, or regressed source is a distinct evidence failu
 
 **Scenario (Stalled worker)** · `scenario:dispatch:stalled-worker`
 
-A worker is presumed stalled when a valid lane watcher observation shows no growth against the immediately prior recorded basis, when the declared watcher returns its stalled outcome, or when a completion callback remains silent past its declared evidence-movement rule. The presumption is recorded with the two measurements; it is not inferred from elapsed wall time alone. Source loss or regression is classified separately under the progress requirement (`req:dispatch:progress-measurement`).
+A worker is presumed stalled when a valid lane watcher observation shows no growth against the immediately prior recorded basis, when the lane's watcher returns its stalled outcome, or when a completion callback remains silent past its declared evidence-movement rule. The presumption is recorded with the two measurements; it is not inferred from elapsed wall time alone. Source loss or regression is classified separately under the progress requirement (`req:dispatch:progress-measurement`).
 
 Recovery begins promptly by re-verifying the declared worktree, base identity, current diff, and durable checkpoints before any resume message. If an unchanged disposable worktree was reclaimed, the orchestrator recreates it from the declaration's integration base and never substitutes an unrelated checkout. It then resumes the same worker only if identity and instruction continuity remain intact; otherwise it creates a replacement dispatch.
 
@@ -412,7 +412,7 @@ Entry is incomplete until both the degradation stamp and a deliberate dispositio
 
 **Rule (Within-vendor degradation)** · `rule:dispatch:within-vendor-degradation`
 
-An impaired vendor's degraded roster names no producing tier; observation stays with the lane watcher role (`term:dispatch:follower-task`). The predicate is roster position rather than model size: a producing role outside the approved normal roster costs more than it saves, because the review bar was never sized for it. Its work is reviewed by a normal-tier dispatch either way, so the reviewer outweighs the producer, and its characteristic failure is plausible work that misses a cross-file fact, which no automated gate tail detects. A normal-roster role carried for mechanical work is inside that bar and is not what this rule excludes.
+An impaired vendor's degraded roster names no producing tier; observation stays with the watcher role (`term:dispatch:follower-task`). The predicate is roster position rather than model size: a producing role outside the approved normal roster costs more than it saves, because the review bar was never sized for it. Its work is reviewed by a normal-tier dispatch either way, so the reviewer outweighs the producer, and its characteristic failure is plausible work that misses a cross-file fact, which no automated gate tail detects. A normal-roster role carried for mechanical work is inside that bar and is not what this rule excludes.
 
 The orchestrator therefore answers impairment by crossing producing work to a permitted healthy normal tier (`rule:dispatch:cross-vendor-normal`), splitting the work into bites that tier carries, or pausing it until recovery. The watcher role remains within the session harness, with its concrete model version resolved from the roster; impairment does not authorize another watcher model or direct session-side watching.
 
@@ -447,7 +447,7 @@ Verification reconstructs a dispatch from its evidence rather than trusting its 
 1. Recompute the task class and role from the manufactured bite and the roster observation, then confirm that model, reasoning depth, read-back policy, budget, cadence, and terminal controls were explicit before launch.
 2. Compare the declaration with harness launch evidence and prove that the selected identity, model, effort, working root, charter boundary, and callback agree.
 3. Order every restatement, audit, correction, and proceed event; prove that there was no more than one correction and no gated task action before proceed.
-4. Compare the starting state, complete diff or lane watcher output, checkpoints, verification evidence, and report with the declared scope and constraints.
+4. Compare the starting state, complete diff, lane watcher hand-backs, checkpoints, verification evidence, and report with the declared scope and constraints.
 5. Recompute callback handling, progress deltas, wall times, budget findings, stall responses, degraded transitions, fallback selections, and probe outcomes from their underlying records.
 6. Reconcile the final callback, process status, terminal report, retained evidence, and claimed dispatch outcome. For gated work, also verify the full-diff review and independent claim recomputation (`rule:dispatch:gated-tier-audit`).
 

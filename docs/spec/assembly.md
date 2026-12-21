@@ -91,7 +91,7 @@ sec | sec:dispatch:degraded-operation | Degraded operation | Organize deliberate
 def | def:dispatch:dispatch | Definition (Dispatch) | Define one bounded assignment of work to one selected worker context.
 def | def:dispatch:worker-tier | Definition (Worker tier) | Define a roster position by capability and operating mode rather than by mutable model value.
 term | term:dispatch:normal-mode | Terminology (Normal mode) | Name operation using the owner-approved primary capability roster.
-term | term:dispatch:degraded-mode | Terminology (Degraded mode) | Name the recorded impairment state whose degraded roster names no producing tier; observation stays with the lane watcher role.
+term | term:dispatch:degraded-mode | Terminology (Degraded mode) | Name the recorded impairment state whose degraded roster names no producing tier; observation stays with the watcher role.
 term | term:dispatch:follower-task | Terminology (Watcher role) | Name the lighter in-harness observation role, its kinds and read-only boundary, without owning a producer's deliverable.
 sig | sig:dispatch:dispatch-declaration | Signature (Dispatch declaration) | Fix the required model, reasoning depth, read-back policy, scope, and report fields of a brief.
 tab | tab:dispatch:role-roster | Table (Role roster) | Map task classes to normal-tier and watcher roles without embedding current model names.
@@ -124,7 +124,7 @@ rule | rule:dispatch:published-history-rewrite-authority | Rule (Published histo
 rule | rule:dispatch:user-presentations | Rule (User presentations) | Present to the user as a standalone HTML file rather than a harness artifact.
 rule | rule:dispatch:transcript-extraction | Rule (Transcript extraction) | Extract pasted chat bytes from the session transcript rather than retyping them.
 proto | proto:dispatch:degraded-mode-entry | Protocol (Degraded-mode entry) | Record the failure, stamp degraded state, and choose a healthy disposition deliberately.
-rule | rule:dispatch:within-vendor-degradation | Rule (Within-vendor degradation) | The impaired vendor's degraded roster names no producing tier; observation stays with the lane watcher role.
+rule | rule:dispatch:within-vendor-degradation | Rule (Within-vendor degradation) | The impaired vendor's degraded roster names no producing tier; observation stays with the watcher role.
 rule | rule:dispatch:cross-vendor-normal | Rule (Cross-vendor normal tier) | Answer isolated impairment with the other vendor's normal tier rather than a smaller producer.
 proto | proto:dispatch:normal-tier-probe | Protocol (Normal-tier probe) | Periodically retry the normal tier and clear degraded state on demonstrated recovery.
 scenario | scenario:dispatch:terminal-worker-failure | Scenario (Terminal worker failure) | Stop retrying only at a defined terminal condition and preserve the evidence gathered.
@@ -297,7 +297,7 @@ rule | rule:lanes:runaway-termination | Rule (Runaway termination) | Stop execut
 scenario | scenario:lanes:stalled-step | Scenario (Stalled step) | Confirm non-growth, classify the stall, and resume or replace according to step state.
 scenario | scenario:lanes:missing-worktree-after-stall | Scenario (Missing worktree after stall) | Recreate an auto-cleaned empty worktree from the integration base before resuming.
 proto | proto:lanes:watcher-probe | Protocol (Lane diagnostic probe) | Inspect event growth, marker state, process state, and report availability without consuming output.
-spec | spec:lanes:watcher-verdicts | Specification (Watcher verdicts) | Define running, completed, failed, and stalled watcher meanings independently of prose.
+spec | spec:lanes:watcher-verdicts | Specification (Lane-watch verdicts) | Define running, completed, failed, and stalled lane-watch diagnostic verdicts independently of prose.
 def | def:lanes:feeder-offset | Definition (Capture offset) | Define the durable byte position from which the next capture delta begins.
 proto | proto:lanes:feeder-delta | Protocol (Capture delta) | Emit bounded new event bytes and advance the offset only for accepted output.
 proto | proto:lanes:feeder-completion | Protocol (Capture completion) | Emit terminal report bytes and optional last-message bytes after the lane settles.
