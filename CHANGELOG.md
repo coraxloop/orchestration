@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-21
+
+### Changed
+
+- Admit a measured `workspace-write` deviation when a backend's file tools refuse every write inside the working root and each declared writable root and outside all declared roots, while commands meet the grant (`def:lanes:sandbox-modes`), (`proto:lanes:fresh-launch`). Require successful command writes in the working root and every declared writable root, a refused command write outside all roots, file-tool refusals inside and outside all roots, and the resulting state of every attempted target (`req:lanes:sandbox-mode-mapping-evidence`); the mapping names the unmet inside-root file-tool clause and tells the caller that writes use commands (`def:lanes:sandbox-modes`), without claiming conformance. Compatibility: no instance action is required; tools mappings may cite this admission.
+
 ## [0.9.0] - 2026-12-21
 
 ### Changed
@@ -306,7 +312,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/coraxloop/orchestration/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/coraxloop/orchestration/compare/v0.8.1...v0.9.0
 [0.8.1]: https://github.com/coraxloop/orchestration/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/coraxloop/orchestration/compare/v0.7.4...v0.8.0
