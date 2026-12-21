@@ -182,6 +182,12 @@ required = true
 template = true
 
 [[paths]]
+path = "rulebooks/antigravity.md"
+purpose = "Supply the fictional Antigravity profile when the Antigravity render map is used."
+required = false
+template = true
+
+[[paths]]
 path = "rulebooks/antigravity-map.toml"
 purpose = "Compose the Antigravity global file with its byte bound."
 required = false

@@ -303,6 +303,12 @@ mode = "0644"
 
 [[targets]]
 kind = "copy"
+source = "docs/examples/rulebooks/antigravity.md"
+destination = "examples/rulebooks/antigravity.md"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
 source = "docs/examples/rulebooks/antigravity-map.toml"
 destination = "examples/rulebooks/antigravity-map.toml"
 mode = "0644"

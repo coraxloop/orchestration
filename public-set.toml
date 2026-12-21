@@ -424,4 +424,7 @@ version = "0.9.1"
 pattern = "docs/examples/rulebooks/claude.md"
 
 [[include.rows]]
+pattern = "docs/examples/rulebooks/antigravity.md"
+
+[[include.rows]]
 pattern = "docs/examples/rulebooks/antigravity-map.toml"
