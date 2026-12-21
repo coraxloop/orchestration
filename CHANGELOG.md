@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-21
+
+### Changed
+
+- Name the watcher role rather than the Sonnet model in (`inv:dispatch:callbacks-before-watchdog`) and its assembly summary; the callback and heartbeat property is unchanged.
+- Assign operations the runs and node session and worker SSH keys of a loop with a row in the loops file and no top-level session, through that loop's entry under its uid; before its instance activates signed letters, operations ends its runs and asks the person to remove its row, and no face history or signing identity is made (`rule:oper:loop-owner-inputs`), (`rule:oper:owner-and-operations`). Fresh launch puts exactly the loop public key in the worker key home when signing is active for that worker; otherwise that home holds no key other than the loop public key (`proto:lanes:fresh-launch`). Compatibility: operations provisions these inputs for such loops; any loop's launcher may omit the loop key for a worker whose signing is inactive. Nothing is owed by installers.
+
+### Added
+
+- Keep one reviewer with a producing lane through corrections where available, permit an earlier reviewer on a new lane when the review letter names its relevant context, and carry findings to an unavailable reviewer's replacement (`rule:dispatch:reviewer-continuity-per-lane`).
+
 ## [0.10.0] - 2026-12-21
 
 ### Changed
@@ -318,7 +329,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.10.1...HEAD
+[0.10.1]: https://github.com/coraxloop/orchestration/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/coraxloop/orchestration/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/coraxloop/orchestration/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/coraxloop/orchestration/compare/v0.8.1...v0.9.0
