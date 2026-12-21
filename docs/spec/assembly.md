@@ -83,24 +83,24 @@ Part: `docs/spec/dispatch.md`. It owns worker selection, explicit dispatch decla
 
 ```text
 sec | sec:dispatch:scope | Scope | Delimit dispatch and supervision from worker execution and hook implementation.
-sec | sec:dispatch:selection | Worker selection | Organize task weight, rosters, and Sonnet watcher exceptions.
+sec | sec:dispatch:selection | Worker selection | Organize task weight, rosters, and lane watcher exceptions.
 sec | sec:dispatch:gated-dispatch | Gated dispatch | Organize declarations, read-back, correction, and proceed authorization.
-sec | sec:dispatch:supervision | Supervision | Organize callbacks, heartbeat measurements, and stall response.
+sec | sec:dispatch:supervision | Supervision | Assign one lighter in-harness watcher to a lane for life and organize callbacks, heartbeat measurements, and stall response.
 sec | sec:dispatch:owner-interface | Owner interface | Organize questions, commands, presentations, and transcript extraction addressed to the owner.
 sec | sec:dispatch:degraded-operation | Degraded operation | Organize deliberate degradation, probing, recovery, and terminal failure.
 def | def:dispatch:dispatch | Definition (Dispatch) | Define one bounded assignment of work to one selected worker context.
 def | def:dispatch:worker-tier | Definition (Worker tier) | Define a roster position by capability and operating mode rather than by mutable model value.
 term | term:dispatch:normal-mode | Terminology (Normal mode) | Name operation using the owner-approved primary capability roster.
-term | term:dispatch:degraded-mode | Terminology (Degraded mode) | Name the recorded impairment state whose degraded roster names no producing tier; observation stays with the Sonnet watcher role.
-term | term:dispatch:follower-task | Terminology (Sonnet watcher task) | Name auxiliary observation work that tracks a producing lane without owning its deliverable.
+term | term:dispatch:degraded-mode | Terminology (Degraded mode) | Name the recorded impairment state whose degraded roster names no producing tier; observation stays with the lane watcher role.
+term | term:dispatch:follower-task | Terminology (Lane watcher task) | Name the lighter in-harness observation subagent that tracks one lane without becoming its worker.
 sig | sig:dispatch:dispatch-declaration | Signature (Dispatch declaration) | Fix the required model, reasoning depth, read-back policy, scope, and report fields of a brief.
-tab | tab:dispatch:role-roster | Table (Role roster) | Map task classes to normal-tier and Sonnet watcher roles without embedding current model names.
+tab | tab:dispatch:role-roster | Table (Role roster) | Map task classes to normal-tier and lane watcher roles without embedding current model names.
 rule | rule:dispatch:explicit-model | Rule (Explicit model) | Require every dispatch to state its selected model rather than inherit one.
 rule | rule:dispatch:explicit-reasoning | Rule (Explicit reasoning depth) | Require every dispatch to state its intended reasoning depth.
 rule | rule:dispatch:explicit-read-back | Rule (Explicit read-back policy) | Gate every lane worker by a read-back and authorization exchanged with its own loop by mail.
 rule | rule:dispatch:authorization-names-latest-read-back | Rule (Authorization names the latest read-back) | Require authorization to identify the latest read-back occurrence under either transport.
 rule | rule:dispatch:task-weight-selection | Rule (Task-weight selection) | Select worker capability from the bounded bite's judgment and verification burden.
-rule | rule:dispatch:follower-exception | Rule (Sonnet watcher exception) | Permit the Sonnet watcher role in normal operation only for non-deliverable tracking work.
+rule | rule:dispatch:follower-exception | Rule (Lane watcher exception) | Permit the lane watcher role in normal operation only for non-deliverable tracking work.
 req | req:dispatch:manufactured-bite | Requirement (Manufactured bite) | Require exact scope, files, constraints, verification, and report shape before launch.
 req | req:dispatch:design-names-focused-tests | Requirement (Design names its focused tests) | Name focused tests, their commands and claims, deferred testing and continuing obligations before implementation.
 proto | proto:dispatch:read-back-gate | Protocol (Read-back gate) | Sequence enrollment where signed letters are active, read-back mail, the worker's inbox wait, audit, correction if needed, and authorization by mail.
@@ -114,8 +114,8 @@ proto | proto:dispatch:inbox-watcher | Protocol (Loop inbox watcher) | Keep an i
 proto | proto:dispatch:heartbeat-supervision | Protocol (Heartbeat supervision) | Check only each live lane’s watcher for liveness, absolute UTC deadlines and complete duty coverage.
 req | req:dispatch:progress-measurement | Requirement (Progress measurement) | Record source, size, time, and comparison basis for every liveness judgment.
 scenario | scenario:dispatch:stalled-worker | Scenario (Stalled worker) | Reverify the worktree, resume promptly, and request small durable increments after no growth.
-scenario | scenario:dispatch:log-eater-loss | Scenario (Sonnet watcher loss) | Resume and correct a live watcher by message; replace only a dead watcher after stopping its tool process, and report instruction-linked friction.
-proto | proto:dispatch:log-eater-callback | Protocol (Sonnet watcher callback) | Assign every step and gate duty to the lane’s continuing Sonnet watcher, which owns waiting, relay and absolute UTC deadlines and hands each result back once.
+scenario | scenario:dispatch:log-eater-loss | Scenario (Lane watcher loss) | Resume and correct a live watcher by message; replace only a dead watcher after stopping its tool process, and report instruction-linked friction.
+proto | proto:dispatch:log-eater-callback | Protocol (Lane watcher callback) | Assign every step and gate duty to the lane’s continuing watcher, which owns waiting, relay and absolute UTC deadlines and hands each result back once.
 rule | rule:dispatch:timing-led-decisions | Rule (Timing-led decisions) | Decide with measured durations, report civil instants as explicit UTC, and treat overruns or missing timings as findings.
 rule | rule:dispatch:turn-end | Rule (Turn end) | End an orchestrator turn only at task completion or when blocked on the user.
 proto | proto:dispatch:owner-questions | Protocol (Questions to the owner) | Shape an owner question in four parts so it is answered at a glance or safely left.
@@ -124,7 +124,7 @@ rule | rule:dispatch:published-history-rewrite-authority | Rule (Published histo
 rule | rule:dispatch:user-presentations | Rule (User presentations) | Present to the user as a standalone HTML file rather than a harness artifact.
 rule | rule:dispatch:transcript-extraction | Rule (Transcript extraction) | Extract pasted chat bytes from the session transcript rather than retyping them.
 proto | proto:dispatch:degraded-mode-entry | Protocol (Degraded-mode entry) | Record the failure, stamp degraded state, and choose a healthy disposition deliberately.
-rule | rule:dispatch:within-vendor-degradation | Rule (Within-vendor degradation) | The impaired vendor's degraded roster names no producing tier; observation stays with the Sonnet watcher role.
+rule | rule:dispatch:within-vendor-degradation | Rule (Within-vendor degradation) | The impaired vendor's degraded roster names no producing tier; observation stays with the lane watcher role.
 rule | rule:dispatch:cross-vendor-normal | Rule (Cross-vendor normal tier) | Answer isolated impairment with the other vendor's normal tier rather than a smaller producer.
 proto | proto:dispatch:normal-tier-probe | Protocol (Normal-tier probe) | Periodically retry the normal tier and clear degraded state on demonstrated recovery.
 scenario | scenario:dispatch:terminal-worker-failure | Scenario (Terminal worker failure) | Stop retrying only at a defined terminal condition and preserve the evidence gathered.
@@ -273,7 +273,7 @@ def | def:lanes:host-worker | Definition (Host worker) | Define the shared subor
 rule | rule:lanes:worker-arrival-activation | Rule (Worker arrival activation) | Bind the prepared arrival form only after coordinated prerequisites, without excusing existing gaps.
 def | def:lanes:lane | Definition (Lane) | Define one durable dispatched Codex execution with a run directory and resumable thread.
 def | def:lanes:run-directory | Definition (Run directory) | Define the durable evidence root for events, reports, messages, offsets, and step state.
-sig | sig:lanes:event-stream | Signature (Event stream) | Define the append-only event record consumed by capture tools and Sonnet watchers.
+sig | sig:lanes:event-stream | Signature (Event stream) | Define the append-only event record consumed by capture tools and lane watchers.
 def | def:lanes:lifecycle-step | Definition (Lifecycle step) | Define a launch, work, or verification step with one owning process and terminal record.
 def | def:lanes:budget | Definition (Budget) | Define expected wall time plus tolerance for a lane or recurring step.
 req | req:lanes:worker-arrival-instructions | Requirement (Common worker arrival instructions) | Supply supported pinned standing instructions before the worker reads its delivered brief.
@@ -301,7 +301,7 @@ spec | spec:lanes:watcher-verdicts | Specification (Watcher verdicts) | Define r
 def | def:lanes:feeder-offset | Definition (Capture offset) | Define the durable byte position from which the next capture delta begins.
 proto | proto:lanes:feeder-delta | Protocol (Capture delta) | Emit bounded new event bytes and advance the offset only for accepted output.
 proto | proto:lanes:feeder-completion | Protocol (Capture completion) | Emit terminal report bytes and optional last-message bytes after the lane settles.
-rule | rule:lanes:log-eater-replacement | Rule (Sonnet watcher replacement) | Resume live watchers by message and replace only dead watchers after tool cleanup, preserving duties and evidence.
+rule | rule:lanes:log-eater-replacement | Rule (Lane watcher replacement) | Resume live watchers by message and replace only dead watchers after tool cleanup, preserving duties and evidence.
 rule | rule:lanes:terminal-condition | Rule (Terminal condition) | End persistence only on verified completion, explicit user block, or defined unrecoverable failure.
 spec | spec:lanes:final-lane-report | Specification (Final lane report) | Require scope result, deviations, verification rounds, findings, and per-step timings.
 verif | verif:lanes:lifecycle-replay | Verification (Lifecycle replay) | Reconstruct state from one run directory and prove launch, resumes, offsets, and markers agree.
@@ -341,7 +341,7 @@ spec | spec:server:run-wrapper | Specification (Run wrapper) | Require every ser
 req | req:server:wall-and-space-reporting | Requirement (Wall and space reporting) | Record exit, elapsed wall time, temporary-space remainder, and workspace remainder.
 rule | rule:server:gateway-served-iteration | Rule (Gateway-served iteration) | Run a Rust-iterating lane's server rounds through the registered lane gateway.
 rule | rule:server:budgeted-server-run | Rule (Budgeted server run) | Give every recurring server action an expected duration and tolerance.
-proto | proto:server:remote-callback | Protocol (Remote callback) | Launch detached work assigned to the lane's Sonnet watcher, which hands back completion, silence or the absolute UTC deadline.
+proto | proto:server:remote-callback | Protocol (Remote callback) | Launch detached work assigned to the lane's watcher, which hands back completion, silence or the absolute UTC deadline.
 scenario | scenario:server:silent-remote-job | Scenario (Silent remote job) | Classify a job as stalled after the declared interval without log movement and return evidence.
 proto | proto:server:host-to-hub-flow | Protocol (Host-to-hub flow) | Push reviewed host source to the loop hub and update the isolated server clone.
 proto | proto:server:hub-to-quarantine-flow | Protocol (Hub-to-quarantine flow) | Fetch server-authored commits into isolated host refs without executing them.

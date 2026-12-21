@@ -240,7 +240,7 @@ Recovery preserves any already completed atomic file effects and starts the next
 
 ## Heartbeat guard · `sec:hooks:heartbeat-guard`
 
-This division specifies the stop-hook graph. It separates a pending scheduler fact, which can outlive a user turn, from violation, warning, and block-count facts, which are scoped to the latest real user turn. The wakeup itself exists only to check Sonnet watcher liveness, absolute UTC deadlines and complete duty coverage (`proto:dispatch:heartbeat-supervision`); the hook mechanics do not authorize lane, gate or inbox polling by the session.
+This division specifies the stop-hook graph. It separates a pending scheduler fact, which can outlive a user turn, from violation, warning, and block-count facts, which are scoped to the latest real user turn. The wakeup itself exists only to check lane watcher liveness, absolute UTC deadlines and complete duty coverage (`proto:dispatch:heartbeat-supervision`); the hook mechanics do not authorize lane, gate or inbox polling by the session.
 
 **Rule (Mail notice)** · `rule:hooks:letters-context`
 
