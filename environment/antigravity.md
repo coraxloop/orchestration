@@ -6,6 +6,8 @@ Reading order and parent: (`spec:environment:global-project-environment`).
 
 Antigravity sessions run natively on the host. The standalone global file ``~/.gemini/AGENTS.md`` combines the common specification and this specification for top-level sessions using the host account's default ``~/.gemini`` home and their in-harness subagents. Keep no second global rule file beside it. Registered orchestration sessions receive their separate policy through ``SessionStart`` and ``PreInvocation`` hooks. Isolated worker homes receive their brief and charter, not this global file (`pref:environment:audience`).
 
+The Antigravity profile (``sec:environment:antigravity-profile``) supplies the session's execution environment and instance settings.
+
 **Rule (Antigravity desktop credentials)** · `rule:environment:antigravity-credential-custody`
 
 The owner's own Antigravity desktop application and its ``~/.gemini`` tree fall within the desktop-application class of (`rule:environment:private-credential-custody`). This grants no exception for isolated CLI or lane-home sign-ins owned by a loop.
@@ -29,3 +31,5 @@ Observed on 2026-12-20 at 13:56:37Z in Antigravity Desktop 2.41.1: the 16,148-by
 **Rule (Antigravity memory configuration)** · `rule:environment:antigravity-memory-configuration`
 
 No project setting for redirecting automatic memory is established for Antigravity by this specification. Do not infer one from the Claude setting; any future configured memory route follows (`rule:environment:loop-memory-home`).
+
+{{overlay:sec:environment:antigravity-profile}}

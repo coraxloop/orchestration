@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-21
+
+### Changed
+
+- Add an Antigravity profile overlay slot to the global Antigravity environment shape, with a matching fictional profile, render map, inventory, install row and instance contract (`spec:environment:antigravity-environment`). Compatibility: instances rendering the Antigravity part must add its overlay and profile; a map without an `overlay` key is refused. Every rendered Antigravity rulebook now carries the profile pointer sentence. Instances that do not render the Antigravity part need no action. The 0.10.0 minor bump reflects this new requirement on instances that render the Antigravity part.
+
 ## [0.9.1] - 2026-12-21
 
 ### Changed
@@ -312,7 +318,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/coraxloop/orchestration/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/coraxloop/orchestration/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/coraxloop/orchestration/compare/v0.8.1...v0.9.0
 [0.8.1]: https://github.com/coraxloop/orchestration/compare/v0.8.0...v0.8.1

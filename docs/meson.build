@@ -73,6 +73,7 @@ example_names = [
   'examples/plans/backlog.md',
   'examples/rulebooks/environment.md',
   'examples/rulebooks/claude.md',
+  'examples/rulebooks/antigravity.md',
   'examples/rulebooks/antigravity-map.toml',
   'examples/rulebooks/install-map.toml',
   'examples/rulebooks/orchestration.md',

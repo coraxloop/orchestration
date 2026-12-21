@@ -418,10 +418,13 @@ licence_code = "LICENSE-CODE"
 licence_docs = "LICENSE-DOCS"
 name = "orchestration"
 readme = "README.md"
-version = "0.9.1"
+version = "0.10.0"
 
 [[include.rows]]
 pattern = "docs/examples/rulebooks/claude.md"
+
+[[include.rows]]
+pattern = "docs/examples/rulebooks/antigravity.md"
 
 [[include.rows]]
 pattern = "docs/examples/rulebooks/antigravity-map.toml"
