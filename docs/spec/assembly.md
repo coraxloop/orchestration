@@ -92,15 +92,15 @@ def | def:dispatch:dispatch | Definition (Dispatch) | Define one bounded assignm
 def | def:dispatch:worker-tier | Definition (Worker tier) | Define a roster position by capability and operating mode rather than by mutable model value.
 term | term:dispatch:normal-mode | Terminology (Normal mode) | Name operation using the owner-approved primary capability roster.
 term | term:dispatch:degraded-mode | Terminology (Degraded mode) | Name the recorded impairment state whose degraded roster names no producing tier; observation stays with the lane watcher role.
-term | term:dispatch:follower-task | Terminology (Lane watcher task) | Name the lighter in-harness observation subagent that tracks one lane without becoming its worker.
+term | term:dispatch:follower-task | Terminology (Watcher role) | Name the lighter in-harness observation role, its kinds and read-only boundary, without owning a producer's deliverable.
 sig | sig:dispatch:dispatch-declaration | Signature (Dispatch declaration) | Fix the required model, reasoning depth, read-back policy, scope, and report fields of a brief.
-tab | tab:dispatch:role-roster | Table (Role roster) | Map task classes to normal-tier and lane watcher roles without embedding current model names.
+tab | tab:dispatch:role-roster | Table (Role roster) | Map task classes to normal-tier and watcher roles without embedding current model names.
 rule | rule:dispatch:explicit-model | Rule (Explicit model) | Require every dispatch to state its selected model rather than inherit one.
 rule | rule:dispatch:explicit-reasoning | Rule (Explicit reasoning depth) | Require every dispatch to state its intended reasoning depth.
 rule | rule:dispatch:explicit-read-back | Rule (Explicit read-back policy) | Gate every lane worker by a read-back and authorization exchanged with its own loop by mail.
 rule | rule:dispatch:authorization-names-latest-read-back | Rule (Authorization names the latest read-back) | Require authorization to identify the latest read-back occurrence under either transport.
 rule | rule:dispatch:task-weight-selection | Rule (Task-weight selection) | Select worker capability from the bounded bite's judgment and verification burden.
-rule | rule:dispatch:follower-exception | Rule (Lane watcher exception) | Permit the lane watcher role in normal operation only for non-deliverable tracking work.
+rule | rule:dispatch:follower-exception | Rule (Watcher exception) | Permit the watcher role in normal operation only for non-deliverable observation work.
 req | req:dispatch:manufactured-bite | Requirement (Manufactured bite) | Require exact scope, files, constraints, verification, and report shape before launch.
 req | req:dispatch:design-names-focused-tests | Requirement (Design names its focused tests) | Name focused tests, their commands and claims, deferred testing and continuing obligations before implementation.
 proto | proto:dispatch:read-back-gate | Protocol (Read-back gate) | Sequence enrollment where signed letters are active, read-back mail, the worker's inbox wait, audit, correction if needed, and authorization by mail.

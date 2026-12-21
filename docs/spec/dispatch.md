@@ -36,9 +36,9 @@ Degraded mode is deliberate, recorded operation after failure or overload of a n
 
 Degradation is a state with an owner, scope, cause, start time, and most recent normal-tier attempt. Merely observing a difficult task, attaching a lane watcher, or exceeding a task budget does not enter degraded mode.
 
-**Terminology (Lane watcher task)** · `term:dispatch:follower-task`
+**Terminology (Watcher role)** · `term:dispatch:follower-task`
 
-A lane watcher is a background subagent within the orchestrator session's own harness, running on a model lighter than the producing workers, such as Sonnet on Claude or `gemini-4-hydrogen` on Antigravity. It performs auxiliary observation for one lane across its dispatches; it is not a lane worker and has no worker charter, brief, budget or run directory of its own. It consumes declared evidence and relays reports, but does not own the producer's deliverable, mutate its work, accept verification, authorize a resume, or issue a gate verdict. Its concrete model remains a roster value, and an unapproved fallback watcher model is not permitted. Its instructions name the lane, its duties, their evidence sources and absolute UTC deadlines, so a replacement can reconstruct the observation state.
+A watcher is a read-only background subagent within the orchestrator session's own harness, running on the lighter model named for that harness by the instance roster, such as Sonnet on Claude; no other model may stand in for it. It holds waits, relays results and tracks absolute UTC deadlines. The role was earlier called the Sonnet watcher, and that name in existing statements denotes the watcher on every harness. Its kinds are a lane watcher, the loop's inbox watcher and, where a loop has one, its forge watcher. A watcher is not a dispatch or lane worker and has no worker charter, brief, budget or run directory of its own. It does not own a producer's deliverable, mutate its work, accept verification, authorize a resume, or issue a gate verdict. Its concrete model version remains a roster value. A lane watcher's duty message names its lane, step or gate, evidence source and absolute UTC deadline, so a replacement can reconstruct the observation state.
 
 A lane watcher's output is supervision evidence only. Losing that output can reduce visibility, but cannot change the producing worker's authority or turn the lane watcher into a producer.
 
@@ -48,8 +48,8 @@ Before launch, the orchestrator must create a declaration containing every field
 
 |Field|Required content|
 |-----|----------------|
-|Identity|Unique dispatch identity, producing or lane watcher role, selected harness, and fresh or resumed lifecycle status.|
-|Task|One objective, task class, expected deliverable or lane watcher outcome, and completion condition.|
+|Identity|Unique dispatch identity, producing role, selected harness, and fresh or resumed lifecycle status.|
+|Task|One objective, task class, expected deliverable, and completion condition.|
 |Scope|Exact allowed files or systems, allowed mutations and commands, excluded surfaces, authoritative starting state, and working root.|
 |Selection|Operating mode, worker tier, exact resolved model value, exact reasoning depth, roster edition or observation time, and the evidence used to judge availability.|
 |Read-back|Required restatement fields; `gated` for every lane worker, with read-back and authorization exchanged by mail with its own loop, and whether signed-letter operation is active for it; for any other dispatch, `gated` or `audit-first` and, under `gated`, the channel by which explicit proceed authorization will arrive (`rule:dispatch:explicit-read-back`).|
@@ -70,9 +70,9 @@ The following mapping fixes role selection while leaving current model values to
 |Cross-file judgment, adoption, verification, or deep design|`normal-tier heavy`|A healthy other-provider `normal-tier heavy`, or split or defer|Splitting must produce bites the receiving normal tier carries whole; no producing role below `normal-tier heavy` exists to receive the remainder.|
 |Bounded design or implementation bite|`normal-tier heavy`|A healthy other-provider `normal-tier heavy`, or defer|The bite is exact, the receiving provider path is healthy and authorized, and the dispatch is gated.|
 |Mechanical exact-shape sweep|`normal-tier heavy`|A healthy other-provider `normal-tier heavy`, or defer|Inputs and output shape are closed, verification is deterministic, the receiving path is healthy, and the dispatch is gated.|
-|Auxiliary tracking, backlog consumption, watching, or bounded health observation|Lane watcher|Lane watcher; missing coverage is a dispatch defect|The task owns no producing deliverable and cannot substitute for review or verification.|
+|Auxiliary tracking, backlog consumption, watching, or bounded health observation|Watcher role|Watcher role; missing lane coverage is a dispatch defect|A watcher receives a duty message, not a dispatch or its budget; the duty owns no producing deliverable and cannot substitute for review or verification.|
 
-Both operation columns name roles, not products. At action time the orchestrator resolves the selected role through the current roster and copies the resulting values into the dispatch declaration (`sig:dispatch:dispatch-declaration`).
+Both operation columns name roles, not products. At action time the orchestrator resolves the selected role through the current roster; producing values enter the dispatch declaration (`sig:dispatch:dispatch-declaration`), while a watcher receives a duty message naming its lane where applicable, step or gate, evidence source and absolute UTC deadline (`term:dispatch:follower-task`).
 
 **Rule (Explicit model)** · `rule:dispatch:explicit-model`
 
@@ -90,7 +90,7 @@ A later promotion, correction, or provider change restates the depth and its rat
 
 Every lane worker is `gated`: it sends a read-back letter to its own loop before any task work and begins work only on that loop's reply letter explicitly authorizing it. Where signed-letter operation is active, key creation and enrollment precede the read-back (`inv:signing:lane-key-enrollment`). The worker arranges its own waking on its own inbox, by a wait it holds open or a watcher of its own that wakes it, and its round keeps running until the reply arrives, so the loop need not launch it again to deliver authorization (`proto:dispatch:read-back-gate`). The exchange lets the loop check understanding before work is spent and lets the worker know that check passed.
 
-Every dispatch declares its read-back policy. A dispatch that is not a lane worker, such as a lane watcher under (`rule:dispatch:follower-exception`) or an in-harness subagent under (`rule:dispatch:producing-workers-run-in-boxes`), declares `gated` or `audit-first`. Under `gated` it stops until explicit authorization arrives through its declared reporting channel; under `audit-first`, a lane watcher or an approved ungated normal role may continue after its restatement while the orchestrator audits that restatement at the first lane watcher hand-back. Producing work dispatched under a recorded impairment and every role declared gated by its roster use `gated`. Silence is not `audit-first`, and silence, roster convention and harness choice grant no exception for a lane worker.
+Every dispatch declares its read-back policy. A dispatch that is not a lane worker, such as an in-harness producing subagent under (`rule:dispatch:producing-workers-run-in-boxes`), declares `gated` or `audit-first`. Under `gated` it stops until explicit authorization arrives through its declared reporting channel; under `audit-first`, an approved ungated normal role may continue after its restatement while the orchestrator audits that restatement at the first lane watcher hand-back. A watcher receives a duty message rather than a dispatch or read-back policy (`term:dispatch:follower-task`). Producing work dispatched under a recorded impairment and every role declared gated by its roster use `gated`. Silence is not `audit-first`, and silence, roster convention and harness choice grant no exception for a lane worker.
 
 **Rule (Authorization names the latest read-back)** · `rule:dispatch:authorization-names-latest-read-back`
 
@@ -104,9 +104,9 @@ The orchestrator must weight a manufactured bite by ambiguity, breadth of state,
 
 When the available role is too small, the orchestrator must split the bite, promote it, cross to an approved healthy normal tier, or defer it. It may not hide a capability mismatch by loosening verification or leaving design choices open for the worker.
 
-**Rule (Lane watcher exception)** · `rule:dispatch:follower-exception`
+**Rule (Watcher exception)** · `rule:dispatch:follower-exception`
 
-The recorded `follower` role, fulfilled by the lane watcher, is permitted during normal operation only for lane watcher tasks (`term:dispatch:follower-task`). This is the sole normal-mode exception that permits the approved lighter observation role outside the producing normal-tier roster. The watcher's instructions must make it read-only with respect to the producer and must name its parent dispatch, input backlog, reporting channel, and replacement behavior.
+The recorded `follower` role is the watcher role (`term:dispatch:follower-task`). It is the sole normal-mode exception that permits approved lighter observation outside the producing normal-tier roster, including lane, inbox and forge watching. A watcher receives a duty message, not a worker brief; the message names its lane and step or gate where applicable, evidence source, absolute UTC deadline, reporting channel and replacement behavior. Its read-only boundary applies to every watcher kind.
 
 If a task authors a deliverable, edits shared state, decides correctness, or owns a verification result, it is producing work and the exception does not apply. Relabelling such work as summarization is prohibited.
 
@@ -277,7 +277,7 @@ A repository's CONTRIBUTING document defines its own label and citation form and
 
 ## Supervision · `sec:dispatch:supervision`
 
-The lane watcher is the only watcher. One lane watcher belongs to each lane: it is spawned at the lane's first dispatch, resumed by message with every later duty, and never reused for a new lane throughout its life. Its context retains that lane's commands, deadlines and hand-backs, so reuse would carry one lane's observation state into another. A lane's steps share its run directory, so one watcher per lane and one per run directory are the same rule. A boxed duty's message names its active round directory without changing the watcher's lane identity. The lane's watcher holds every watching duty: read-backs, investigations, work, fix rounds, review rounds, closes and gates. It owns the waiting, the relay of the step's report or gate's exit line, and the absolute UTC deadline; the session owns the decision when the hand-back arrives.
+A lane's only watcher is its lane watcher. One lane watcher belongs to each lane: it is spawned at the lane's first dispatch, resumed by message with every later duty, and never reused for another lane. Its context retains that lane's commands, deadlines and hand-backs, so reuse would carry one lane's observation state into another. A lane's steps share its run directory, so one watcher per lane and one per run directory are the same rule. A boxed duty's message names its active round directory without changing the watcher's lane identity. The lane's watcher holds every watching duty: read-backs, investigations, work, fix rounds, review rounds, closes and gates. It owns the waiting, the relay of the step's report or gate's exit line, and the absolute UTC deadline; the session owns the decision when the hand-back arrives.
 
 **Invariant (Callbacks before watchdog)** · `inv:dispatch:callbacks-before-watchdog`
 
@@ -426,7 +426,7 @@ Using the healthy provider does not clear or conceal the impaired provider's deg
 
 Recovery probing proceeds as follows:
 
-1. The lane watcher holds the wait until the next attempt and its absolute UTC deadline at the registry-owned cadence; on its hand-back the session selects each degraded provider path whose next attempt is due. The cadence must be bounded by the recovery objective while avoiding probe load that worsens the impairment.
+1. The relevant lane's watcher holds the wait until the next attempt and its absolute UTC deadline at the registry-owned cadence; on its hand-back the session selects each degraded provider path whose next attempt is due. The cadence must be bounded by the recovery objective while avoiding probe load that worsens the impairment.
 2. The session, never the watcher, launches a bounded, low-risk probe against the exact normal-tier harness path with explicit selection and completion evidence. A production dispatch is not silently repurposed as a probe.
 3. Record start and finish times, provider response, event movement, callback, report, expected outcome, and the roster observation used.
 4. Clear degraded state only when the probe demonstrates successful launch, execution, evidence flow, and completion on that normal path. Record the recovery time before routing later work back to the primary roster.
@@ -457,4 +457,4 @@ The record passes only when every required field exists, ordering is possible, a
 
 A producing dispatch is accepted only when its declaration was authorized, its read-back policy was satisfied, the complete scoped deliverable exists, the verification bar passes over that deliverable, every deviation and timing finding is adjudicated, the terminal callback and status agree, and the exact report contract is fulfilled. Gated work additionally requires the diff and claim audit (`rule:dispatch:gated-tier-audit`). Deliverable without report, report without deliverable, partial scope, unauthorized extra work, or a green status over different state blocks completion.
 
-A lane watcher may close only its declared observation assignment and report; its closure never satisfies the producing dispatch's deliverable or gate. A successful degraded dispatch does not clear degraded mode without the probe protocol (`proto:dispatch:normal-tier-probe`). This is a dispatch-level gate, not the release verdict: accepted work remains subject to reviewed-host integration and the trusted final gate (`inv:architecture:trusted-final-gate`).
+Completion of a lane watcher's observation duty and report never satisfies a producing dispatch's deliverable or gate. A successful degraded dispatch does not clear degraded mode without the probe protocol (`proto:dispatch:normal-tier-probe`). This is a dispatch-level gate, not the release verdict: accepted work remains subject to reviewed-host integration and the trusted final gate (`inv:architecture:trusted-final-gate`).
