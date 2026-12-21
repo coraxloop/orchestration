@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Admit a measured `workspace-write` deviation when a backend's file tools refuse writes inside and outside the declared roots while its sandboxed commands meet the grant (`def:lanes:sandbox-modes`), (`proto:lanes:fresh-launch`). Require the mapping to retain attempted file-tool writes at both locations and their denials beside command measurements, and to name the inside-root file-tool clause it does not meet; admission does not claim conformance (`req:lanes:sandbox-mode-mapping-evidence`). Compatibility: no instance action is required; tools mappings may cite this admission.
+- Admit a measured `workspace-write` deviation when a backend's file tools refuse every write inside the working root and each declared writable root and outside all declared roots, while commands meet the grant (`def:lanes:sandbox-modes`), (`proto:lanes:fresh-launch`). Require successful command writes in the working root and every declared writable root, a refused command write outside all roots, file-tool refusals inside and outside all roots, and the resulting state of every attempted target; the mapping names the unmet inside-root file-tool clause and tells the caller that writes use commands, without claiming conformance (`req:lanes:sandbox-mode-mapping-evidence`). Compatibility: no instance action is required; tools mappings may cite this admission.
 
 ## [0.9.0] - 2026-12-21
 
