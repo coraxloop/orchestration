@@ -123,7 +123,7 @@ The read-back resumes task work within the running round, not by ending and rela
 2. When a letter reaches the worker's inbox, the worker's own wait ends, whether it held that wait open or a watcher of its own woke it, and the worker reads the letter. Require the explicit authorization letter from its own loop naming its latest read-back under (`proto:dispatch:read-back-gate`) and (`rule:dispatch:authorization-names-latest-read-back`); if the audit failed, is absent, or names another dispatch, task work remains gated.
 3. Continue work in that round after authorization, retaining its delivery evidence and the worker's receipt before the first task action. A correction instead repeats the read-back exchange without starting work.
 
-If the round is interrupted, recovery uses the same thread and run directory and the ordinary authorized mail resume (`proto:mail:round-transport`), preserving the exchange rather than treating interruption as permission. A notice alone never resumes a paused lane. Once the driver establishes a recovered step, message the lane's existing Sonnet watcher with its step identity, evidence location and absolute UTC deadline; a boxed round's active directory is a capture target, not a new watcher identity.
+If the round is interrupted, recovery uses the same thread and run directory and the ordinary authorized mail resume (`proto:mail:round-transport`), preserving the exchange rather than treating interruption as permission. A notice alone never resumes a paused lane. Once the driver establishes a recovered step, message the lane's existing lane watcher with its step identity, evidence location and absolute UTC deadline; a boxed round's active directory is a capture target, not a new watcher identity.
 
 For that recovery, retain the preceding step's report before removing the shared live-step report, give the resumed step a unique name and durably record its exact input. Preserve the working root, sandbox where applicable (`def:lanes:sandbox-modes`) and declared harness values; append events and diagnostics without replacing the original brief or prior evidence. Monitor from the recovered step's own starting event offset and publish its report in the ordinary completion order.
 
@@ -137,7 +137,7 @@ Because resume reuses the live report pathname, the preceding report must be arc
 
 Each lane must have one run directory that no other producing lane or concurrent step uses. The fresh allocator must establish absence or exclusive ownership before writing, every resume must resolve that same directory, and at most one producer wrapper may be live there. Step names must be unique within the lane so saving a later input cannot overwrite an earlier one.
 
-Sonnet watchers and diagnostic probes are read-only. A capture tool may write only its declared offset state. Orchestrator retention may add immutable step-index evidence but may not edit the brief, event stream, message, diagnostic, or report bytes attributed to a producer. A collision, concurrent producer, or cross-lane artifact is an evidence-integrity failure and blocks resume until isolated.
+Watchers and diagnostic probes are read-only. A capture tool may write only its declared offset state. Orchestrator retention may add immutable step-index evidence but may not edit the brief, event stream, message, diagnostic, or report bytes attributed to a producer. A collision, concurrent producer, or cross-lane artifact is an evidence-integrity failure and blocks resume until isolated.
 
 **Rule (Append-only events)** · `rule:lanes:append-only-events`
 
@@ -156,7 +156,7 @@ A work step proceeds in this order:
 1. Reverify the lane identity, run directory, thread identity, working root, current worktree state, and the authorization for this message. The first work step additionally requires read-back evidence (`req:lanes:read-back-evidence`).
 2. Preserve the preceding step's marker and report, write a uniquely named step input, remove the shared live marker, and sample the event stream's starting size.
 3. Resume the same thread with only instructions permitted by the original brief. A correction may resolve how to meet the brief but may not silently change scope, verification, or report shape.
-4. Append events and diagnostics while the step owner monitors budget, progress, stall, and runaway conditions. The Sonnet watcher may observe but cannot direct or mutate the work.
+4. Append events and diagnostics while the step owner monitors budget, progress, stall, and runaway conditions. The lane watcher may observe but cannot direct or mutate the work.
 5. Wait for natural completion or a protocol-authorized kill, settle all evidence, write the step report last, and deliver the worker result and wrapper report to the orchestrator.
 
 A failed work step retains its partial edits and evidence for review. It is not automatically retried, accepted, or converted into a new brief.
@@ -201,7 +201,7 @@ The final report states the total and says what every non-green round found. Ret
 
 **Rule (Step-owned marker)** · `rule:lanes:step-owned-marker`
 
-Only the wrapper process that owns the current lifecycle step may remove the preceding shared marker at step start and publish the current step's `run-report.txt` at step end. The worker child supplies events and its last message but does not declare wrapper completion. A Sonnet watcher, capture tool, capture consumer, or recovery routine must never manufacture, truncate, delete, or repair the marker.
+Only the wrapper process that owns the current lifecycle step may remove the preceding shared marker at step start and publish the current step's `run-report.txt` at step end. The worker child supplies events and its last message but does not declare wrapper completion. A lane watcher, capture tool, capture consumer, or recovery routine must never manufacture, truncate, delete, or repair the marker.
 
 Marker existence denotes completion of the current step, not completion of the whole lane. On resume, prior reports remain immutable under their step identities while the shared marker is re-armed by absence. An old last-message file or an old report copied outside that live pathname cannot serve as the new marker.
 
@@ -275,9 +275,9 @@ A `lane-watch` diagnostic probe proceeds in this order:
 
 **Rule (Producer liveness contradicts stall)** · `rule:lanes:producer-liveness-contradicts-stall`
 
-For an existing event source at or beyond the watcher threshold, an established TCP connection owned by the locked driver's producer tree or movement in that tree's `rchar` plus `wchar` counters across the one-second sample is independent producer-liveness evidence and requires `running`; a missing lock, dead driver PID, unreadable process evidence, no established connection, and no I/O movement cannot contradict the stalled event evidence. The threshold this rule tests is reached on awake time wherever a live step's own monitor publishes it in the `.monitor` record and the reader's own boot clock is readable and not behind the record's, so a suspended host never brings a healthy step to this rule at all, and on the modification-time-derived age in every other case, where liveness evidence remains the only admitted contradiction.
+For an existing event source at or beyond the lane-watch threshold, an established TCP connection owned by the locked driver's producer tree or movement in that tree's `rchar` plus `wchar` counters across the one-second sample is independent producer-liveness evidence and requires `running`; a missing lock, dead driver PID, unreadable process evidence, no established connection, and no I/O movement cannot contradict the stalled event evidence. The threshold this rule tests is reached on awake time wherever a live step's own monitor publishes it in the `.monitor` record and the reader's own boot clock is readable and not behind the record's, so a suspended host never brings a healthy step to this rule at all, and on the modification-time-derived age in every other case, where liveness evidence remains the only admitted contradiction.
 
-**Specification (Watcher verdicts)** · `spec:lanes:watcher-verdicts`
+**Specification (Lane-watch verdicts)** · `spec:lanes:watcher-verdicts`
 
 The semantic `lane-watch` diagnostic verdicts are exhaustive and disjoint for one successful probe:
 
@@ -296,7 +296,7 @@ A capture tool offset is the durable nonnegative byte position in `events.jsonl`
 
 The offset belongs to one capture consumer consumption history, not to the producer or to all observers. Its accepted value advances to a sampled event size only after the complete corresponding delta frame has been written and flushed. When a cap intentionally selects only the newest suffix, advancing to that size records that older unread bytes were skipped for this capture consumer; the frame's truncation evidence must not be suppressed.
 
-The compatibility pathname supports one active `worker-monitor` consumption history per run directory. Concurrent capture consumers must not share it; independent program consumers need independently owned offset state without changing producer bytes or tool semantics. This program boundary does not permit a second Sonnet watcher: one watcher per lane and one per shared run directory are the same rule.
+The compatibility pathname supports one active `worker-monitor` consumption history per run directory. Concurrent capture consumers must not share it; independent program consumers need independently owned offset state without changing producer bytes or tool semantics. This program boundary does not permit a second lane watcher: one watcher per lane and one per shared run directory are the same rule.
 
 **Protocol (Capture delta)** · `proto:lanes:feeder-delta`
 
@@ -318,13 +318,13 @@ Completion emission proceeds in this order:
 2. When no delta is due, test the current step's settled report marker. If it is absent, wait without output or offset mutation.
 3. If the marker exists, read the complete current-step report and determine whether a last-message file exists. Do not infer completion from the last-message file alone.
 4. Emit and flush exactly one finished frame containing the report and the optional last-message payload under (`[TOOLS-spec:output:feeder-streams]`), then exit successfully.
-5. Complete the named step's observation duty after that record. A later lifecycle step gets a newly armed marker and a message to the same live Sonnet watcher after the driver establishes that step; it does not get a fresh Agent merely because the previous duty finished.
+5. Complete the named step's observation duty after that record. A later lifecycle step gets a newly armed marker and a message to the same live lane watcher after the driver establishes that step; it does not get a fresh Agent merely because the previous duty finished.
 
 Completion frames describe the current lifecycle step. Whole-lane acceptance requires the separate lane-completion gate.
 
-**Rule (Sonnet watcher replacement)** · `rule:lanes:log-eater-replacement`
+**Rule (Lane watcher replacement)** · `rule:lanes:log-eater-replacement`
 
-The Sonnet watcher is the only watcher. One Sonnet watcher belongs to each lane: it is spawned at the lane's first dispatch and resumed by message with every later duty. A lane's steps share its run directory, so one watcher per lane and one per run directory are the same rule. A boxed duty's message names its active round directory without changing the watcher's lane identity. The lane's watcher holds every watching duty: read-backs, investigations, work, fix rounds, review rounds, closes and gates. It owns the waiting, the relay of the step's report or gate's exit line, and the absolute UTC deadline; the session owns the decision when the hand-back arrives. The step capture is supplied by `worker-monitor`; gate duties use the runbook's gate-output recipe. Neither the capture tool nor the `lane-watch` diagnostic is another agent.
+A lane's only watcher is its lane watcher. One lane watcher belongs to each lane: it is spawned at the lane's first dispatch, resumed by message with every later duty, and never reused for another lane (`sec:dispatch:supervision`). A lane's steps share its run directory, so one watcher per lane and one per run directory are the same rule. A boxed duty's message names its active round directory without changing the watcher's lane identity. The lane's watcher holds every watching duty: read-backs, investigations, work, fix rounds, review rounds, closes and gates. It owns the waiting, the relay of the step's report or gate's exit line, and the absolute UTC deadline; the session owns the decision when the hand-back arrives. The step capture is supplied by `worker-monitor`; gate duties use the runbook's gate-output recipe. Neither the capture tool nor the `lane-watch` diagnostic is another agent.
 
 Resume and correct a live watcher by message against its instructions. Replace only a dead watcher after stopping any surviving tool process, preserving the lane's duties and absolute UTC deadlines and reconstructing observation from retained evidence under (`scenario:dispatch:log-eater-loss`). The replacement must recover any truncated backlog before claiming continuity. Missing coverage is a dispatch defect corrected by assigning the duty, never by direct session-side watching. Compare strange behavior and friction with the watcher's instructions. Its hand-back names the instruction, the obstacle and the evidence. Every loop reports watcher frictions to the orchestration loop as findings, so watcher prompts and documents are corrected from measured friction, never guesses.
 
@@ -332,7 +332,7 @@ Resume and correct a live watcher by message against its instructions. Replace o
 
 The execution-and-recovery loop ends only on one of three recorded conditions: the requested outcome has passed its declared verification and completion gate; the user has explicitly blocked the authority or input required to continue; or the dispatch's predeclared unrecoverable-failure condition has been demonstrated with retained evidence. Each condition names the deciding authority, source state, time, and disposition of partial work.
 
-Budget overrun, one stalled or failed step, Sonnet watcher loss, missing auxiliary summary, and a non-green verification round are not terminal by themselves. Neither repeated blind retries nor indefinite persistence is allowed: recovery continues only through authorized resumes or replacement dispatches and stops at the declared terminal policy.
+Budget overrun, one stalled or failed step, lane watcher loss, missing auxiliary summary, and a non-green verification round are not terminal by themselves. Neither repeated blind retries nor indefinite persistence is allowed: recovery continues only through authorized resumes or replacement dispatches and stops at the declared terminal policy.
 
 ## Completion · `sec:lanes:completion`
 
@@ -351,7 +351,7 @@ Every terminal lane, whether successful, blocked, or unrecoverably failed, must 
 |Timings|Wall time for launch/read-back, every work and correction step, every verification request, final reporting, and each separately timed substantive action required by the brief.|
 |Evidence|Run identity, thread identity, run directory, terminal step report, and references to retained diff, event, verifier, and gate evidence.|
 
-The worker authors the report when continuity permits; otherwise the orchestrator assembles it from retained evidence and marks the missing worker report as a deviation. `READY FOR VERIFY`, a Sonnet watcher recap, and the wrapper's `RUN-REPORT` line are not substitutes. Transport of the wrapper line remains governed by (`[TOOLS-spec:output:codex-lane-report]`).
+The worker authors the report when continuity permits; otherwise the orchestrator assembles it from retained evidence and marks the missing worker report as a deviation. `READY FOR VERIFY`, a lane watcher recap, and the wrapper's `RUN-REPORT` line are not substitutes. Transport of the wrapper line remains governed by (`[TOOLS-spec:output:codex-lane-report]`).
 
 **Verification (Lifecycle replay)** · `verif:lanes:lifecycle-replay`
 
@@ -374,8 +374,8 @@ The orchestrator may accept a lane only when all applicable conditions below are
 1. The exact requested outcome exists in the allowed scope, no unauthorized mutation remains, and the original completion condition is met.
 2. Read-back and proceed evidence is complete, every lifecycle step has one settled report and status, and lifecycle replay passes without unexplained loss or overlap.
 3. Every required verification ran over the exact accepted source state, its terminal status is green, and round accounting agrees with the final lane report.
-4. Wrapper, Sonnet watcher, diagnostic, capture tool, and verifier evidence has internally consistent statuses and obeys its owning output contract, including the agent-text status agreement (`[TOOLS-req:output:agent-text-status-agreement]`).
+4. Wrapper, lane watcher, diagnostic, capture tool, and verifier evidence has internally consistent statuses and obeys its owning output contract, including the agent-text status agreement (`[TOOLS-req:output:agent-text-status-agreement]`).
 5. Every over-budget, failed, stalled, runaway, skipped, unavailable, or divergent condition is disclosed and either recovered or resolved by the declared terminal authority.
 6. The final lane report is complete, its per-step timings agree with wrapper evidence, and the dispatch completion gate also passes (`gate:dispatch:dispatch-completion`).
 
-A worker assertion, growing event stream, successful Sonnet watcher observation, server-green result, or `ok` wrapper line cannot waive any condition. A successful over-budget step may pass once its finding is disclosed; missing terminal evidence cannot.
+A worker assertion, growing event stream, successful lane watcher observation, server-green result, or `ok` wrapper line cannot waive any condition. A successful over-budget step may pass once its finding is disclosed; missing terminal evidence cannot.

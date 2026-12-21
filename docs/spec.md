@@ -22,7 +22,7 @@ This division separates actors from the processes and machines that happen to re
 
 **Definition (Orchestrator)** · `def:architecture:orchestrator`
 
-The orchestrator is the top-level coordinator acting under corpus-owner policy. It partitions work, selects a permitted harness and capability, constructs briefs, authorizes gated continuations, receives callbacks and reports, checks Sonnet watcher liveness, absolute UTC deadlines and duty coverage, and decides from their hand-backs, reviews diffs and evidence, integrates accepted material, and runs or commissions the final gates. It does not perform the lane's application work and does not treat a worker or compute result as its own verdict. Delegation changes who computes, not who reviews.
+The orchestrator is the top-level coordinator acting under corpus-owner policy. It partitions work, selects a permitted harness and capability, constructs briefs, authorizes gated continuations, receives callbacks and reports, checks lane watcher liveness, absolute UTC deadlines and duty coverage, and decides from their hand-backs, reviews diffs and evidence, integrates accepted material, and runs or commissions the final gates. It does not perform the lane's application work and does not treat a worker or compute result as its own verdict. Delegation changes who computes, not who reviews.
 
 **Definition (Worker)** · `def:architecture:worker`
 
@@ -129,7 +129,7 @@ Claude worker contexts and Codex lanes retain distinct launch, instruction, resu
 
 **Specification (Claude harness boundary)** · `spec:architecture:claude-harness-boundary`
 
-The Claude harness launches a provider worker context from the top-level orchestrator and binds it to a brief and matching worker instruction chain. Machine-wide rules applicable to the context remain in force; the orchestrator-only rulebook is not delivered. The harness owns the provider worker identity, tool boundary, work context, event transcript, and completion callback. A transcript is retained as review and liveness evidence, while the harness callback is terminal transport evidence relayed by the lane's Sonnet watcher; the orchestrator session does not poll for it (`proto:dispatch:log-eater-callback`).
+The Claude harness launches a provider worker context from the top-level orchestrator and binds it to a brief and matching worker instruction chain. Machine-wide rules applicable to the context remain in force; the orchestrator-only rulebook is not delivered. The harness owns the provider worker identity, tool boundary, work context, event transcript, and completion callback. A transcript is retained as review and liveness evidence, while the harness callback is terminal transport evidence relayed by the lane's watcher; the orchestrator session does not poll for it (`proto:dispatch:log-eater-callback`).
 
 The callback must identify the dispatch and expose its terminal report and result location to the orchestrator. A provider-side completion, transcript message, or tool success is evidence only. Restarting or resuming a Claude context must preserve the brief and charter boundary or create a new dispatch; it cannot inherit orchestration instructions from the parent context.
 
@@ -346,15 +346,15 @@ Normal-mode health is scoped to the affected provider path. One provider can rem
 
 **Terminology (Degraded mode)** · `term:dispatch:degraded-mode`
 
-Degraded mode is deliberate, recorded operation after failure or overload of a normal-tier provider path. It begins only through the degraded-entry protocol (`proto:dispatch:degraded-mode-entry`). The impaired vendor's degraded roster names no producing tier; observation stays with the Sonnet watcher role. Producing work moves to an explicitly permitted healthy path, is split to fit one, or pauses. Continuing on a healthy path does not rename it as the impaired path's replacement and does not itself prove recovery.
+Degraded mode is deliberate, recorded operation after failure or overload of a normal-tier provider path. It begins only through the degraded-entry protocol (`proto:dispatch:degraded-mode-entry`). The impaired vendor's degraded roster names no producing tier; observation stays with the watcher role. Producing work moves to an explicitly permitted healthy path, is split to fit one, or pauses. Continuing on a healthy path does not rename it as the impaired path's replacement and does not itself prove recovery.
 
-Degradation is a state with an owner, scope, cause, start time, and most recent normal-tier attempt. Merely observing a difficult task, attaching a Sonnet watcher, or exceeding a task budget does not enter degraded mode.
+Degradation is a state with an owner, scope, cause, start time, and most recent normal-tier attempt. Merely observing a difficult task, attaching a lane watcher, or exceeding a task budget does not enter degraded mode.
 
-**Terminology (Sonnet watcher task)** · `term:dispatch:follower-task`
+**Terminology (Watcher role)** · `term:dispatch:follower-task`
 
-A Sonnet watcher performs auxiliary observation for a lane across its dispatches. It consumes declared evidence and relays reports, but does not own the producer's deliverable, mutate its work, accept verification, authorize a resume, or issue a gate verdict. Sonnet is the watcher role; its concrete model version remains a roster value, and no fallback watcher model is permitted. Its instructions name the lane, its duties, their evidence sources and absolute UTC deadlines, so a replacement can reconstruct the observation state.
+A watcher is a read-only background subagent within the orchestrator session's own harness, running on the lighter model named for that harness by the current roster, such as Sonnet on Claude; no other model may stand in for it. Its spawn selects the resolved model explicitly, its instructions state that model and the read-only boundary, and the spawn evidence shows the model. It holds waits, relays results and tracks absolute UTC deadlines. The name Sonnet watcher denotes this role on every harness. Its kinds are a lane watcher, the loop's inbox watcher and, where a loop has one, its forge watcher. The inbox watcher observes the loop's mail inbox (`proto:mail:watch`); the forge watcher observes arrivals at the loop's public forge and hands back a notice only. A worker's own inbox waiter, which wakes it within its round, is not a watcher in this sense. A watcher is not a dispatch or lane worker and has no worker charter, brief, budget or run directory of its own. It does not own a producer's deliverable, mutate its work, accept verification, authorize a resume, or issue a gate verdict. Its concrete model version remains a roster value. A watcher's duty message names its lane and step or gate where applicable, evidence source, reporting channel, replacement behavior and deadline: an absolute UTC deadline for a lane watcher, and the end of the current bounded wait or the session's stated duty deadline where one is set for an inbox or forge watcher. These fields let a replacement reconstruct the observation state.
 
-A Sonnet watcher's output is supervision evidence only. Losing that output can reduce visibility, but cannot change the producing worker's authority or turn the Sonnet watcher into a producer.
+A lane watcher's output is supervision evidence only. Losing that output can reduce visibility, but cannot change the producing worker's authority or turn the lane watcher into a producer.
 
 **Signature (Dispatch declaration)** · `sig:dispatch:dispatch-declaration`
 
@@ -362,8 +362,8 @@ Before launch, the orchestrator must create a declaration containing every field
 
 |Field|Required content|
 |-----|----------------|
-|Identity|Unique dispatch identity, producing or Sonnet watcher role, selected harness, and fresh or resumed lifecycle status.|
-|Task|One objective, task class, expected deliverable or Sonnet watcher outcome, and completion condition.|
+|Identity|Unique dispatch identity, producing role, selected harness, and fresh or resumed lifecycle status.|
+|Task|One objective, task class, expected deliverable, and completion condition.|
 |Scope|Exact allowed files or systems, allowed mutations and commands, excluded surfaces, authoritative starting state, and working root.|
 |Selection|Operating mode, worker tier, exact resolved model value, exact reasoning depth, roster edition or observation time, and the evidence used to judge availability.|
 |Read-back|Required restatement fields; `gated` for every lane worker, with read-back and authorization exchanged by mail with its own loop, and whether signed-letter operation is active for it; for any other dispatch, `gated` or `audit-first` and, under `gated`, the channel by which explicit proceed authorization will arrive (`rule:dispatch:explicit-read-back`).|
@@ -384,9 +384,9 @@ The following mapping fixes role selection while leaving current model values to
 |Cross-file judgment, adoption, verification, or deep design|`normal-tier heavy`|A healthy other-provider `normal-tier heavy`, or split or defer|Splitting must produce bites the receiving normal tier carries whole; no producing role below `normal-tier heavy` exists to receive the remainder.|
 |Bounded design or implementation bite|`normal-tier heavy`|A healthy other-provider `normal-tier heavy`, or defer|The bite is exact, the receiving provider path is healthy and authorized, and the dispatch is gated.|
 |Mechanical exact-shape sweep|`normal-tier heavy`|A healthy other-provider `normal-tier heavy`, or defer|Inputs and output shape are closed, verification is deterministic, the receiving path is healthy, and the dispatch is gated.|
-|Auxiliary tracking, backlog consumption, watching, or bounded health observation|Sonnet watcher|Sonnet watcher; missing coverage is a dispatch defect|The task owns no producing deliverable and cannot substitute for review or verification.|
+|Auxiliary tracking, backlog consumption, watching, or bounded health observation|Watcher role|Watcher role; missing lane coverage is a dispatch defect|A watcher receives a duty message, not a dispatch or its budget; the duty owns no producing deliverable and cannot substitute for review or verification.|
 
-Both operation columns name roles, not products. At action time the orchestrator resolves the selected role through the current roster and copies the resulting values into the dispatch declaration (`sig:dispatch:dispatch-declaration`).
+Both operation columns name roles, not products. At action time the orchestrator resolves the selected role through the current roster; producing values enter the dispatch declaration (`sig:dispatch:dispatch-declaration`), while a watcher receives the duty message defined by (`term:dispatch:follower-task`).
 
 **Rule (Explicit model)** · `rule:dispatch:explicit-model`
 
@@ -404,7 +404,7 @@ A later promotion, correction, or provider change restates the depth and its rat
 
 Every lane worker is `gated`: it sends a read-back letter to its own loop before any task work and begins work only on that loop's reply letter explicitly authorizing it. Where signed-letter operation is active, key creation and enrollment precede the read-back (`inv:signing:lane-key-enrollment`). The worker arranges its own waking on its own inbox, by a wait it holds open or a watcher of its own that wakes it, and its round keeps running until the reply arrives, so the loop need not launch it again to deliver authorization (`proto:dispatch:read-back-gate`). The exchange lets the loop check understanding before work is spent and lets the worker know that check passed.
 
-Every dispatch declares its read-back policy. A dispatch that is not a lane worker, such as a Sonnet watcher under (`rule:dispatch:follower-exception`) or an in-harness subagent under (`rule:dispatch:producing-workers-run-in-boxes`), declares `gated` or `audit-first`. Under `gated` it stops until explicit authorization arrives through its declared reporting channel; under `audit-first`, a Sonnet watcher or an approved ungated normal role may continue after its restatement while the orchestrator audits that restatement at the first Sonnet watcher hand-back. Producing work dispatched under a recorded impairment and every role declared gated by its roster use `gated`. Silence is not `audit-first`, and silence, roster convention and harness choice grant no exception for a lane worker.
+Every dispatch declares its read-back policy. A dispatch that is not a lane worker, such as an in-harness producing subagent under (`rule:dispatch:producing-workers-run-in-boxes`), declares `gated` or `audit-first`. Under `gated` it stops until explicit authorization arrives through its declared reporting channel; under `audit-first`, an approved ungated normal role may continue after its restatement while the orchestrator audits that restatement at the first lane watcher hand-back. A watcher receives a duty message rather than a dispatch or read-back policy (`term:dispatch:follower-task`). Producing work dispatched under a recorded impairment and every role declared gated by its roster use `gated`. Silence is not `audit-first`, and silence, roster convention and harness choice grant no exception for a lane worker.
 
 **Rule (Authorization names the latest read-back)** · `rule:dispatch:authorization-names-latest-read-back`
 
@@ -418,9 +418,9 @@ The orchestrator must weight a manufactured bite by ambiguity, breadth of state,
 
 When the available role is too small, the orchestrator must split the bite, promote it, cross to an approved healthy normal tier, or defer it. It may not hide a capability mismatch by loosening verification or leaving design choices open for the worker.
 
-**Rule (Sonnet watcher exception)** · `rule:dispatch:follower-exception`
+**Rule (Watcher exception)** · `rule:dispatch:follower-exception`
 
-The recorded `follower` role, fulfilled by the Sonnet watcher, is permitted during normal operation only for Sonnet watcher tasks (`term:dispatch:follower-task`). This is the sole normal-mode exception that permits the approved small observation role outside the producing normal-tier roster. The brief must make the Sonnet watcher read-only with respect to the producer and must name its parent dispatch, input backlog, reporting channel, and replacement behavior.
+The recorded `follower` role is the watcher role (`term:dispatch:follower-task`). It is the sole normal-mode exception that permits approved lighter observation outside the producing normal-tier roster, including lane, inbox and forge watching. A watcher receives the duty message defined by (`term:dispatch:follower-task`), not a worker brief. Its read-only boundary applies to every watcher kind.
 
 If a task authors a deliverable, edits shared state, decides correctness, or owns a verification result, it is producing work and the exception does not apply. Relabelling such work as summarization is prohibited.
 
@@ -467,7 +467,7 @@ Exactly one correction is permitted. A transport duplicate neither spends nor re
 
 **Rule (Gated-tier audit)** · `rule:dispatch:gated-tier-audit`
 
-Before integrating or accepting gated work, the orchestrator must inspect the actual complete diff or artifact against the declared starting state and must independently recompute at least one substantive worker claim from its primary source. A report summary, Sonnet watcher summary, test tail, or worker assertion cannot substitute for either check. The recomputation must identify its input, method, result, and reviewer.
+Before integrating or accepting gated work, the orchestrator must inspect the actual complete diff or artifact against the declared starting state and must independently recompute at least one substantive worker claim from its primary source. A report summary, lane watcher summary, test tail, or worker assertion cannot substitute for either check. The recomputation must identify its input, method, result, and reviewer.
 
 The audit also reconciles allowed paths, verification scope, deviations, and terminal status with the declaration. A discrepancy returns for scoped correction or rejects the dispatch; it is never absorbed merely because an automated gate is green.
 
@@ -591,7 +591,7 @@ A repository's CONTRIBUTING document defines its own label and citation form and
 
 ## Supervision · `sec:dispatch:supervision`
 
-The Sonnet watcher is the only watcher. One Sonnet watcher belongs to each lane: it is spawned at the lane's first dispatch and resumed by message with every later duty. A lane's steps share its run directory, so one watcher per lane and one per run directory are the same rule. A boxed duty's message names its active round directory without changing the watcher's lane identity. The lane's watcher holds every watching duty: read-backs, investigations, work, fix rounds, review rounds, closes and gates. It owns the waiting, the relay of the step's report or gate's exit line, and the absolute UTC deadline; the session owns the decision when the hand-back arrives.
+A lane's only watcher is its lane watcher. One lane watcher belongs to each lane: it is spawned at the lane's first dispatch, resumed by message with every later duty, and never reused for another lane. Its context retains that lane's commands, deadlines and hand-backs, so reuse would carry one lane's observation state into another. A lane's steps share its run directory, so one watcher per lane and one per run directory are the same rule. A boxed duty's message names its active round directory without changing the watcher's lane identity. The lane's watcher holds every watching duty: read-backs, investigations, work, fix rounds, review rounds, closes and gates. It owns the waiting, the relay of the step's report or gate's exit line, and the absolute UTC deadline; the session owns the decision when the hand-back arrives.
 
 **Invariant (Callbacks before watchdog)** · `inv:dispatch:callbacks-before-watchdog`
 
@@ -605,14 +605,14 @@ Loops and workers correspond through the superloop mail system (`spec:mail:super
 
 **Protocol (Loop inbox watcher)** · `proto:dispatch:inbox-watcher`
 
-Every loop starts or resumes its Sonnet inbox watcher at session start, including while heartbeat is off. It watches the mail inbox and checks its own outbox around bounded waits under (`proto:mail:watch`), returning `You've got mail.` for arrival or `Mail refused.` for an aged submission. Only the watcher gives the refusal hint; the hook remains under (`rule:mail:notice`). Reading and moving letters use ordinary files. This label retains the supervision entry point, while the mail part owns waiting and notification. Neither notice authorizes a paused lane's resume.
+Every loop starts or resumes its in-harness inbox watcher at session start, including while heartbeat is off. It watches the mail inbox and checks its own outbox around bounded waits under (`proto:mail:watch`), returning `You've got mail.` for arrival or `Mail refused.` for an aged submission. Only the watcher gives the refusal hint; the hook remains under (`rule:mail:notice`). Reading and moving letters use ordinary files. This label retains the supervision entry point, while the mail part owns waiting and notification. Neither notice authorizes a paused lane's resume.
 
 **Protocol (Heartbeat supervision)** · `proto:dispatch:heartbeat-supervision`
 
 At each heartbeat wakeup, the orchestrator checks the watchers as follows:
 
 1. Load the live-lane inventory and each lane's assigned watcher, duties and absolute UTC deadlines.
-2. Check that each live lane has its Sonnet watcher and that the watcher is alive.
+2. Check that each live lane has its lane watcher and that the watcher is alive.
 3. Check that the watcher is within each assigned absolute UTC deadline and holds every step and gate duty; missing coverage is a dispatch defect, corrected by assigning the duty.
 4. Correct a live watcher by message against its instructions; replace only a dead watcher under (`scenario:dispatch:log-eater-loss`).
 5. Record the watcher check and any instruction-linked friction; do not poll lane output, gate output or the mail inbox.
@@ -623,13 +623,13 @@ Every live-worker policy must have a cadence and every dispatch must have an exp
 
 **Requirement (Progress measurement)** · `req:dispatch:progress-measurement`
 
-Every liveness judgment delivered by the Sonnet watcher must record the dispatch identity, harness, evidence source and source identity, current size or monotonic offset, observation time, prior size or offset, prior time, computed change, callback state, completion state, selected cadence and threshold basis, budget state, resulting classification, and action taken. A statement such as “still working” without that comparison is not a measurement.
+Every liveness judgment delivered by the lane watcher must record the dispatch identity, harness, evidence source and source identity, current size or monotonic offset, observation time, prior size or offset, prior time, computed change, callback state, completion state, selected cadence and threshold basis, budget state, resulting classification, and action taken. A statement such as “still working” without that comparison is not a measurement.
 
-A missing, replaced, truncated, or regressed source is a distinct evidence failure and must not be reported as ordinary no-growth. The Sonnet watcher reports the evidence for the orchestrator to resolve whether the worker moved, the worktree vanished, or the harness lost continuity. Measurements and their comparison bases remain attached to the dispatch record through terminal review.
+A missing, replaced, truncated, or regressed source is a distinct evidence failure and must not be reported as ordinary no-growth. The lane watcher reports the evidence for the orchestrator to resolve whether the worker moved, the worktree vanished, or the harness lost continuity. Measurements and their comparison bases remain attached to the dispatch record through terminal review.
 
 **Scenario (Stalled worker)** · `scenario:dispatch:stalled-worker`
 
-A worker is presumed stalled when a valid Sonnet watcher observation shows no growth against the immediately prior recorded basis, when the declared watcher returns its stalled outcome, or when a completion callback remains silent past its declared evidence-movement rule. The presumption is recorded with the two measurements; it is not inferred from elapsed wall time alone. Source loss or regression is classified separately under the progress requirement (`req:dispatch:progress-measurement`).
+A worker is presumed stalled when a valid lane watcher observation shows no growth against the immediately prior recorded basis, when the lane's watcher returns its stalled outcome, or when a completion callback remains silent past its declared evidence-movement rule. The presumption is recorded with the two measurements; it is not inferred from elapsed wall time alone. Source loss or regression is classified separately under the progress requirement (`req:dispatch:progress-measurement`).
 
 Recovery begins promptly by re-verifying the declared worktree, base identity, current diff, and durable checkpoints before any resume message. If an unchanged disposable worktree was reclaimed, the orchestrator recreates it from the declaration's integration base and never substitutes an unrelated checkout. It then resumes the same worker only if identity and instruction continuity remain intact; otherwise it creates a replacement dispatch.
 
@@ -639,15 +639,15 @@ The resume message opens with worktree re-verification and requests small, durab
 
 When a step ends because an external service is at capacity or the host slept, continuation uses the same thread while its identity and work evidence remain intact. The next message says that the interruption was external and that the work did not cause it, asks for what remains from the interrupted step together with what is new, and requests one report covering both; splitting the continuation would lose the shared evidence trail (`def:dispatch:dispatch`).
 
-**Scenario (Sonnet watcher loss)** · `scenario:dispatch:log-eater-loss`
+**Scenario (Lane watcher loss)** · `scenario:dispatch:log-eater-loss`
 
 Resume a live watcher by message. Correct strange behavior, missing evidence or an instruction it cannot follow by comparing the hand-back with its instructions; these are frictions, not proof that its Agent session must be discarded. Compare strange behavior and friction with the watcher's instructions. Its hand-back names the instruction, the obstacle and the evidence. Every loop reports watcher frictions to the orchestration loop as findings, so watcher prompts and documents are corrected from measured friction, never guesses.
 
-Replace only a dead watcher, with a fresh Sonnet watcher for the same lane, after stopping its surviving tool process; an abandoned background call must not wake the old Agent beside its replacement. Preserve the lane's duty and absolute UTC deadline assignments and the retained evidence needed to reconstruct its observation state. Reset only failed capture-consumption state when replay is needed, make any truncation explicit and recover the retained backlog before claiming continuity. A missing watcher is a dispatch defect, never permission for direct session-side watching; a healthy producer is not restarted because its watcher died.
+Replace only a dead watcher, with a fresh lane watcher for the same lane, after stopping its surviving tool process; an abandoned background call must not wake the old Agent beside its replacement. Preserve the lane's duty and absolute UTC deadline assignments and the retained evidence needed to reconstruct its observation state. Reset only failed capture-consumption state when replay is needed, make any truncation explicit and recover the retained backlog before claiming continuity. A missing watcher is a dispatch defect, never permission for direct session-side watching; a healthy producer is not restarted because its watcher died.
 
-**Protocol (Sonnet watcher callback)** · `proto:dispatch:log-eater-callback`
+**Protocol (Lane watcher callback)** · `proto:dispatch:log-eater-callback`
 
-The Sonnet watcher serves its lane through this protocol:
+The lane watcher serves its lane through this protocol:
 
 1. Spawn the lane's watcher at first dispatch with the lane identity and complete instructions; resume it by message with every later step or gate duty and its absolute UTC deadline.
 2. For a step, use the capture tool's bounded foreground calls; for a gate, use the runbook's pinned gate-output poll until its exit line appears. The watcher owns these waits, never the orchestrator session, and reports a missed absolute UTC deadline without inventing completion.
@@ -720,15 +720,15 @@ The orchestrator enters degraded mode in this order:
 3. Write the owned degraded-state record before fallback launch, including `degraded since`, `last normal attempt`, reason, affected scope, and the roster edition used for recovery.
 4. Choose the disposition. When the impairment is isolated, dispatch the producing work to a healthy other-provider normal tier; otherwise split it into bites that tier carries, defer it, or pause it until the probe protocol clears the impairment. No smaller producing role substitutes for the impaired tier.
 5. Create a new explicit dispatch for the chosen path, re-resolving model, reasoning, read-back, scope, callback, budget, verification, and report fields. Never reuse a failed context as an undeclared fallback.
-6. Assign the wait until the next normal-tier attempt and its absolute UTC deadline to the relevant lane's Sonnet watcher under the owned probe cadence; on its hand-back the session launches the recovery probe. The watcher never launches a probe. Record whether work continued, moved, or paused.
+6. Assign the wait until the next normal-tier attempt and its absolute UTC deadline to the relevant lane's watcher under the owned probe cadence; on its hand-back the session launches the recovery probe. The watcher never launches a probe. Record whether work continued, moved, or paused.
 
 Entry is incomplete until both the degradation stamp and a deliberate disposition exist. A fallback launched first and documented afterward is an unrecorded substitution.
 
 **Rule (Within-vendor degradation)** · `rule:dispatch:within-vendor-degradation`
 
-An impaired vendor's degraded roster names no producing tier; observation stays with the Sonnet watcher role (`term:dispatch:follower-task`). The predicate is roster position rather than model size: a producing role outside the approved normal roster costs more than it saves, because the review bar was never sized for it. Its work is reviewed by a normal-tier dispatch either way, so the reviewer outweighs the producer, and its characteristic failure is plausible work that misses a cross-file fact, which no automated gate tail detects. A normal-roster role carried for mechanical work is inside that bar and is not what this rule excludes.
+An impaired vendor's degraded roster names no producing tier; observation stays with the watcher role (`term:dispatch:follower-task`). The predicate is roster position rather than model size: a producing role outside the approved normal roster costs more than it saves, because the review bar was never sized for it. Its work is reviewed by a normal-tier dispatch either way, so the reviewer outweighs the producer, and its characteristic failure is plausible work that misses a cross-file fact, which no automated gate tail detects. A normal-roster role carried for mechanical work is inside that bar and is not what this rule excludes.
 
-The orchestrator therefore answers impairment by crossing producing work to a permitted healthy normal tier (`rule:dispatch:cross-vendor-normal`), splitting the work into bites that tier carries, or pausing it until recovery. The watcher role remains Sonnet, with its concrete model version resolved from the roster; impairment does not authorize another watcher model or direct session-side watching.
+The orchestrator therefore answers impairment by crossing producing work to a permitted healthy normal tier (`rule:dispatch:cross-vendor-normal`), splitting the work into bites that tier carries, or pausing it until recovery. The watcher role remains within the session harness, with its concrete model version resolved from the roster; impairment does not authorize another watcher model or direct session-side watching.
 
 **Rule (Cross-vendor normal tier)** · `rule:dispatch:cross-vendor-normal`
 
@@ -740,7 +740,7 @@ Using the healthy provider does not clear or conceal the impaired provider's deg
 
 Recovery probing proceeds as follows:
 
-1. The Sonnet watcher holds the wait until the next attempt and its absolute UTC deadline at the registry-owned cadence; on its hand-back the session selects each degraded provider path whose next attempt is due. The cadence must be bounded by the recovery objective while avoiding probe load that worsens the impairment.
+1. The relevant lane's watcher holds the wait until the next attempt and its absolute UTC deadline at the registry-owned cadence; on its hand-back the session selects each degraded provider path whose next attempt is due. The cadence must be bounded by the recovery objective while avoiding probe load that worsens the impairment.
 2. The session, never the watcher, launches a bounded, low-risk probe against the exact normal-tier harness path with explicit selection and completion evidence. A production dispatch is not silently repurposed as a probe.
 3. Record start and finish times, provider response, event movement, callback, report, expected outcome, and the roster observation used.
 4. Clear degraded state only when the probe demonstrates successful launch, execution, evidence flow, and completion on that normal path. Record the recovery time before routing later work back to the primary roster.
@@ -761,7 +761,7 @@ Verification reconstructs a dispatch from its evidence rather than trusting its 
 1. Recompute the task class and role from the manufactured bite and the roster observation, then confirm that model, reasoning depth, read-back policy, budget, cadence, and terminal controls were explicit before launch.
 2. Compare the declaration with harness launch evidence and prove that the selected identity, model, effort, working root, charter boundary, and callback agree.
 3. Order every restatement, audit, correction, and proceed event; prove that there was no more than one correction and no gated task action before proceed.
-4. Compare the starting state, complete diff or Sonnet watcher output, checkpoints, verification evidence, and report with the declared scope and constraints.
+4. Compare the starting state, complete diff, lane watcher hand-backs, checkpoints, verification evidence, and report with the declared scope and constraints.
 5. Recompute callback handling, progress deltas, wall times, budget findings, stall responses, degraded transitions, fallback selections, and probe outcomes from their underlying records.
 6. Reconcile the final callback, process status, terminal report, retained evidence, and claimed dispatch outcome. For gated work, also verify the full-diff review and independent claim recomputation (`rule:dispatch:gated-tier-audit`).
 
@@ -771,7 +771,7 @@ The record passes only when every required field exists, ordering is possible, a
 
 A producing dispatch is accepted only when its declaration was authorized, its read-back policy was satisfied, the complete scoped deliverable exists, the verification bar passes over that deliverable, every deviation and timing finding is adjudicated, the terminal callback and status agree, and the exact report contract is fulfilled. Gated work additionally requires the diff and claim audit (`rule:dispatch:gated-tier-audit`). Deliverable without report, report without deliverable, partial scope, unauthorized extra work, or a green status over different state blocks completion.
 
-A Sonnet watcher may close only its declared observation assignment and report; its closure never satisfies the producing dispatch's deliverable or gate. A successful degraded dispatch does not clear degraded mode without the probe protocol (`proto:dispatch:normal-tier-probe`). This is a dispatch-level gate, not the release verdict: accepted work remains subject to reviewed-host integration and the trusted final gate (`inv:architecture:trusted-final-gate`).
+Completion of a lane watcher's observation duty and report never satisfies a producing dispatch's deliverable or gate. A successful degraded dispatch does not clear degraded mode without the probe protocol (`proto:dispatch:normal-tier-probe`). This is a dispatch-level gate, not the release verdict: accepted work remains subject to reviewed-host integration and the trusted final gate (`inv:architecture:trusted-final-gate`).
 
 # Superloop mail system · `spec:mail:superloop-mail-system`
 
@@ -1056,7 +1056,7 @@ At the existing SessionStart, UserPromptSubmit and Stop hook positions, a loop i
 
 **Protocol (Inbox watcher)** · `proto:mail:watch`
 
-Each loop starts or resumes its Sonnet inbox watcher at session start, independently of heartbeat and lane watchers. It observes the inbox through the loop entry and never from the session's uid, which cannot stat or list that inbox through the mail directory. It arms inotify on that loop's `inbox` before listing it, then waits for arrival events, ignoring reserved working names; a re-list after wakeup, overflow or watch replacement reconciles the actual directory so events are hints, not delivery records. Where inotify is unavailable, an ordinary listing at the runbook's bounded waiting interval supplies the fallback. Before and after each bounded wait, the loop watcher also lists names and ages in its own `outbox` through the entry, without reading letters or reasons. An outgoing submission still present past an interval the runbook sets long against ordinary delivery warrants a refusal hint; the watcher keys on the submission, never a reason suffix. Worker watchers may use the same filesystem means on their own mailbox, mounted into a box or bound inside an activated host workspace. Listing, `cat` and moving into `read` remain the letter-reading interface; authority checks also read the worker's protected receipts, and no metadata-list or follow command is retained.
+Each loop starts or resumes its in-harness inbox watcher in the lighter, read-only watcher role (`term:dispatch:follower-task`) at session start, independently of heartbeat and lane watchers. It observes the inbox through the loop entry and never from the session's uid, which cannot stat or list that inbox through the mail directory. It arms inotify on that loop's `inbox` before listing it, then waits for arrival events, ignoring reserved working names; a re-list after wakeup, overflow or watch replacement reconciles the actual directory so events are hints, not delivery records. Where inotify is unavailable, an ordinary listing at the runbook's bounded waiting interval supplies the fallback. Before and after each bounded wait, the loop watcher also lists names and ages in its own `outbox` through the entry, without reading letters or reasons. An outgoing submission still present past an interval the runbook sets long against ordinary delivery warrants a refusal hint; the watcher keys on the submission, never a reason suffix. Worker watchers may use the same filesystem means on their own mailbox, mounted into a box or bound inside an activated host workspace. Listing, `cat` and moving into `read` remain the letter-reading interface; authority checks also read the worker's protected receipts, and no metadata-list or follow command is retained.
 
 The loop watcher hands back `You've got mail.` for inbox arrival or `Mail refused.` for an aged outbox submission, then returns to waiting when resumed by the session; only the watcher gives the latter line, while the hook remains under (`rule:mail:notice`). It may remember observed names in its own context to suppress repeated wakeups, but replacement reconstructs from the directories and may repeat a notice. Either notice is a hint without content or authority: the session lists the outbox, reads a reason through the entry if present, and withdraws the source into `draft` to correct and resend it or removes it. The service removes its stale reason under (`rule:mail:refusal`); the outbox notice ends when the source leaves. A dead watch is stopped before replacement. Watchers do not filter subjects or maintain HOLD/RELEASE queues, and no observation automatically resumes a paused lane (`proto:dispatch:inbox-watcher`).
 
@@ -1436,7 +1436,7 @@ Recovery preserves any already completed atomic file effects and starts the next
 
 ## Heartbeat guard · `sec:hooks:heartbeat-guard`
 
-This division specifies the stop-hook graph. It separates a pending scheduler fact, which can outlive a user turn, from violation, warning, and block-count facts, which are scoped to the latest real user turn. The wakeup itself exists only to check Sonnet watcher liveness, absolute UTC deadlines and complete duty coverage (`proto:dispatch:heartbeat-supervision`); the hook mechanics do not authorize lane, gate or inbox polling by the session.
+This division specifies the stop-hook graph. It separates a pending scheduler fact, which can outlive a user turn, from violation, warning, and block-count facts, which are scoped to the latest real user turn. The wakeup itself exists only to check lane watcher liveness, absolute UTC deadlines and complete duty coverage (`proto:dispatch:heartbeat-supervision`); the hook mechanics do not authorize lane, gate or inbox polling by the session.
 
 **Rule (Mail notice)** · `rule:hooks:letters-context`
 
@@ -1712,7 +1712,7 @@ The read-back resumes task work within the running round, not by ending and rela
 2. When a letter reaches the worker's inbox, the worker's own wait ends, whether it held that wait open or a watcher of its own woke it, and the worker reads the letter. Require the explicit authorization letter from its own loop naming its latest read-back under (`proto:dispatch:read-back-gate`) and (`rule:dispatch:authorization-names-latest-read-back`); if the audit failed, is absent, or names another dispatch, task work remains gated.
 3. Continue work in that round after authorization, retaining its delivery evidence and the worker's receipt before the first task action. A correction instead repeats the read-back exchange without starting work.
 
-If the round is interrupted, recovery uses the same thread and run directory and the ordinary authorized mail resume (`proto:mail:round-transport`), preserving the exchange rather than treating interruption as permission. A notice alone never resumes a paused lane. Once the driver establishes a recovered step, message the lane's existing Sonnet watcher with its step identity, evidence location and absolute UTC deadline; a boxed round's active directory is a capture target, not a new watcher identity.
+If the round is interrupted, recovery uses the same thread and run directory and the ordinary authorized mail resume (`proto:mail:round-transport`), preserving the exchange rather than treating interruption as permission. A notice alone never resumes a paused lane. Once the driver establishes a recovered step, message the lane's existing lane watcher with its step identity, evidence location and absolute UTC deadline; a boxed round's active directory is a capture target, not a new watcher identity.
 
 For that recovery, retain the preceding step's report before removing the shared live-step report, give the resumed step a unique name and durably record its exact input. Preserve the working root, sandbox where applicable (`def:lanes:sandbox-modes`) and declared harness values; append events and diagnostics without replacing the original brief or prior evidence. Monitor from the recovered step's own starting event offset and publish its report in the ordinary completion order.
 
@@ -1726,7 +1726,7 @@ Because resume reuses the live report pathname, the preceding report must be arc
 
 Each lane must have one run directory that no other producing lane or concurrent step uses. The fresh allocator must establish absence or exclusive ownership before writing, every resume must resolve that same directory, and at most one producer wrapper may be live there. Step names must be unique within the lane so saving a later input cannot overwrite an earlier one.
 
-Sonnet watchers and diagnostic probes are read-only. A capture tool may write only its declared offset state. Orchestrator retention may add immutable step-index evidence but may not edit the brief, event stream, message, diagnostic, or report bytes attributed to a producer. A collision, concurrent producer, or cross-lane artifact is an evidence-integrity failure and blocks resume until isolated.
+Watchers and diagnostic probes are read-only. A capture tool may write only its declared offset state. Orchestrator retention may add immutable step-index evidence but may not edit the brief, event stream, message, diagnostic, or report bytes attributed to a producer. A collision, concurrent producer, or cross-lane artifact is an evidence-integrity failure and blocks resume until isolated.
 
 **Rule (Append-only events)** · `rule:lanes:append-only-events`
 
@@ -1745,7 +1745,7 @@ A work step proceeds in this order:
 1. Reverify the lane identity, run directory, thread identity, working root, current worktree state, and the authorization for this message. The first work step additionally requires read-back evidence (`req:lanes:read-back-evidence`).
 2. Preserve the preceding step's marker and report, write a uniquely named step input, remove the shared live marker, and sample the event stream's starting size.
 3. Resume the same thread with only instructions permitted by the original brief. A correction may resolve how to meet the brief but may not silently change scope, verification, or report shape.
-4. Append events and diagnostics while the step owner monitors budget, progress, stall, and runaway conditions. The Sonnet watcher may observe but cannot direct or mutate the work.
+4. Append events and diagnostics while the step owner monitors budget, progress, stall, and runaway conditions. The lane watcher may observe but cannot direct or mutate the work.
 5. Wait for natural completion or a protocol-authorized kill, settle all evidence, write the step report last, and deliver the worker result and wrapper report to the orchestrator.
 
 A failed work step retains its partial edits and evidence for review. It is not automatically retried, accepted, or converted into a new brief.
@@ -1790,7 +1790,7 @@ The final report states the total and says what every non-green round found. Ret
 
 **Rule (Step-owned marker)** · `rule:lanes:step-owned-marker`
 
-Only the wrapper process that owns the current lifecycle step may remove the preceding shared marker at step start and publish the current step's `run-report.txt` at step end. The worker child supplies events and its last message but does not declare wrapper completion. A Sonnet watcher, capture tool, capture consumer, or recovery routine must never manufacture, truncate, delete, or repair the marker.
+Only the wrapper process that owns the current lifecycle step may remove the preceding shared marker at step start and publish the current step's `run-report.txt` at step end. The worker child supplies events and its last message but does not declare wrapper completion. A lane watcher, capture tool, capture consumer, or recovery routine must never manufacture, truncate, delete, or repair the marker.
 
 Marker existence denotes completion of the current step, not completion of the whole lane. On resume, prior reports remain immutable under their step identities while the shared marker is re-armed by absence. An old last-message file or an old report copied outside that live pathname cannot serve as the new marker.
 
@@ -1864,9 +1864,9 @@ A `lane-watch` diagnostic probe proceeds in this order:
 
 **Rule (Producer liveness contradicts stall)** · `rule:lanes:producer-liveness-contradicts-stall`
 
-For an existing event source at or beyond the watcher threshold, an established TCP connection owned by the locked driver's producer tree or movement in that tree's `rchar` plus `wchar` counters across the one-second sample is independent producer-liveness evidence and requires `running`; a missing lock, dead driver PID, unreadable process evidence, no established connection, and no I/O movement cannot contradict the stalled event evidence. The threshold this rule tests is reached on awake time wherever a live step's own monitor publishes it in the `.monitor` record and the reader's own boot clock is readable and not behind the record's, so a suspended host never brings a healthy step to this rule at all, and on the modification-time-derived age in every other case, where liveness evidence remains the only admitted contradiction.
+For an existing event source at or beyond the lane-watch threshold, an established TCP connection owned by the locked driver's producer tree or movement in that tree's `rchar` plus `wchar` counters across the one-second sample is independent producer-liveness evidence and requires `running`; a missing lock, dead driver PID, unreadable process evidence, no established connection, and no I/O movement cannot contradict the stalled event evidence. The threshold this rule tests is reached on awake time wherever a live step's own monitor publishes it in the `.monitor` record and the reader's own boot clock is readable and not behind the record's, so a suspended host never brings a healthy step to this rule at all, and on the modification-time-derived age in every other case, where liveness evidence remains the only admitted contradiction.
 
-**Specification (Watcher verdicts)** · `spec:lanes:watcher-verdicts`
+**Specification (Lane-watch verdicts)** · `spec:lanes:watcher-verdicts`
 
 The semantic `lane-watch` diagnostic verdicts are exhaustive and disjoint for one successful probe:
 
@@ -1885,7 +1885,7 @@ A capture tool offset is the durable nonnegative byte position in `events.jsonl`
 
 The offset belongs to one capture consumer consumption history, not to the producer or to all observers. Its accepted value advances to a sampled event size only after the complete corresponding delta frame has been written and flushed. When a cap intentionally selects only the newest suffix, advancing to that size records that older unread bytes were skipped for this capture consumer; the frame's truncation evidence must not be suppressed.
 
-The compatibility pathname supports one active `worker-monitor` consumption history per run directory. Concurrent capture consumers must not share it; independent program consumers need independently owned offset state without changing producer bytes or tool semantics. This program boundary does not permit a second Sonnet watcher: one watcher per lane and one per shared run directory are the same rule.
+The compatibility pathname supports one active `worker-monitor` consumption history per run directory. Concurrent capture consumers must not share it; independent program consumers need independently owned offset state without changing producer bytes or tool semantics. This program boundary does not permit a second lane watcher: one watcher per lane and one per shared run directory are the same rule.
 
 **Protocol (Capture delta)** · `proto:lanes:feeder-delta`
 
@@ -1907,13 +1907,13 @@ Completion emission proceeds in this order:
 2. When no delta is due, test the current step's settled report marker. If it is absent, wait without output or offset mutation.
 3. If the marker exists, read the complete current-step report and determine whether a last-message file exists. Do not infer completion from the last-message file alone.
 4. Emit and flush exactly one finished frame containing the report and the optional last-message payload under (`[TOOLS-spec:output:feeder-streams]`), then exit successfully.
-5. Complete the named step's observation duty after that record. A later lifecycle step gets a newly armed marker and a message to the same live Sonnet watcher after the driver establishes that step; it does not get a fresh Agent merely because the previous duty finished.
+5. Complete the named step's observation duty after that record. A later lifecycle step gets a newly armed marker and a message to the same live lane watcher after the driver establishes that step; it does not get a fresh Agent merely because the previous duty finished.
 
 Completion frames describe the current lifecycle step. Whole-lane acceptance requires the separate lane-completion gate.
 
-**Rule (Sonnet watcher replacement)** · `rule:lanes:log-eater-replacement`
+**Rule (Lane watcher replacement)** · `rule:lanes:log-eater-replacement`
 
-The Sonnet watcher is the only watcher. One Sonnet watcher belongs to each lane: it is spawned at the lane's first dispatch and resumed by message with every later duty. A lane's steps share its run directory, so one watcher per lane and one per run directory are the same rule. A boxed duty's message names its active round directory without changing the watcher's lane identity. The lane's watcher holds every watching duty: read-backs, investigations, work, fix rounds, review rounds, closes and gates. It owns the waiting, the relay of the step's report or gate's exit line, and the absolute UTC deadline; the session owns the decision when the hand-back arrives. The step capture is supplied by `worker-monitor`; gate duties use the runbook's gate-output recipe. Neither the capture tool nor the `lane-watch` diagnostic is another agent.
+A lane's only watcher is its lane watcher. One lane watcher belongs to each lane: it is spawned at the lane's first dispatch, resumed by message with every later duty, and never reused for another lane (`sec:dispatch:supervision`). A lane's steps share its run directory, so one watcher per lane and one per run directory are the same rule. A boxed duty's message names its active round directory without changing the watcher's lane identity. The lane's watcher holds every watching duty: read-backs, investigations, work, fix rounds, review rounds, closes and gates. It owns the waiting, the relay of the step's report or gate's exit line, and the absolute UTC deadline; the session owns the decision when the hand-back arrives. The step capture is supplied by `worker-monitor`; gate duties use the runbook's gate-output recipe. Neither the capture tool nor the `lane-watch` diagnostic is another agent.
 
 Resume and correct a live watcher by message against its instructions. Replace only a dead watcher after stopping any surviving tool process, preserving the lane's duties and absolute UTC deadlines and reconstructing observation from retained evidence under (`scenario:dispatch:log-eater-loss`). The replacement must recover any truncated backlog before claiming continuity. Missing coverage is a dispatch defect corrected by assigning the duty, never by direct session-side watching. Compare strange behavior and friction with the watcher's instructions. Its hand-back names the instruction, the obstacle and the evidence. Every loop reports watcher frictions to the orchestration loop as findings, so watcher prompts and documents are corrected from measured friction, never guesses.
 
@@ -1921,7 +1921,7 @@ Resume and correct a live watcher by message against its instructions. Replace o
 
 The execution-and-recovery loop ends only on one of three recorded conditions: the requested outcome has passed its declared verification and completion gate; the user has explicitly blocked the authority or input required to continue; or the dispatch's predeclared unrecoverable-failure condition has been demonstrated with retained evidence. Each condition names the deciding authority, source state, time, and disposition of partial work.
 
-Budget overrun, one stalled or failed step, Sonnet watcher loss, missing auxiliary summary, and a non-green verification round are not terminal by themselves. Neither repeated blind retries nor indefinite persistence is allowed: recovery continues only through authorized resumes or replacement dispatches and stops at the declared terminal policy.
+Budget overrun, one stalled or failed step, lane watcher loss, missing auxiliary summary, and a non-green verification round are not terminal by themselves. Neither repeated blind retries nor indefinite persistence is allowed: recovery continues only through authorized resumes or replacement dispatches and stops at the declared terminal policy.
 
 ## Completion · `sec:lanes:completion`
 
@@ -1940,7 +1940,7 @@ Every terminal lane, whether successful, blocked, or unrecoverably failed, must 
 |Timings|Wall time for launch/read-back, every work and correction step, every verification request, final reporting, and each separately timed substantive action required by the brief.|
 |Evidence|Run identity, thread identity, run directory, terminal step report, and references to retained diff, event, verifier, and gate evidence.|
 
-The worker authors the report when continuity permits; otherwise the orchestrator assembles it from retained evidence and marks the missing worker report as a deviation. `READY FOR VERIFY`, a Sonnet watcher recap, and the wrapper's `RUN-REPORT` line are not substitutes. Transport of the wrapper line remains governed by (`[TOOLS-spec:output:codex-lane-report]`).
+The worker authors the report when continuity permits; otherwise the orchestrator assembles it from retained evidence and marks the missing worker report as a deviation. `READY FOR VERIFY`, a lane watcher recap, and the wrapper's `RUN-REPORT` line are not substitutes. Transport of the wrapper line remains governed by (`[TOOLS-spec:output:codex-lane-report]`).
 
 **Verification (Lifecycle replay)** · `verif:lanes:lifecycle-replay`
 
@@ -1963,11 +1963,11 @@ The orchestrator may accept a lane only when all applicable conditions below are
 1. The exact requested outcome exists in the allowed scope, no unauthorized mutation remains, and the original completion condition is met.
 2. Read-back and proceed evidence is complete, every lifecycle step has one settled report and status, and lifecycle replay passes without unexplained loss or overlap.
 3. Every required verification ran over the exact accepted source state, its terminal status is green, and round accounting agrees with the final lane report.
-4. Wrapper, Sonnet watcher, diagnostic, capture tool, and verifier evidence has internally consistent statuses and obeys its owning output contract, including the agent-text status agreement (`[TOOLS-req:output:agent-text-status-agreement]`).
+4. Wrapper, lane watcher, diagnostic, capture tool, and verifier evidence has internally consistent statuses and obeys its owning output contract, including the agent-text status agreement (`[TOOLS-req:output:agent-text-status-agreement]`).
 5. Every over-budget, failed, stalled, runaway, skipped, unavailable, or divergent condition is disclosed and either recovered or resolved by the declared terminal authority.
 6. The final lane report is complete, its per-step timings agree with wrapper evidence, and the dispatch completion gate also passes (`gate:dispatch:dispatch-completion`).
 
-A worker assertion, growing event stream, successful Sonnet watcher observation, server-green result, or `ok` wrapper line cannot waive any condition. A successful over-budget step may pass once its finding is disclosed; missing terminal evidence cannot.
+A worker assertion, growing event stream, successful lane watcher observation, server-green result, or `ok` wrapper line cannot waive any condition. A successful over-budget step may pass once its finding is disclosed; missing terminal evidence cannot.
 
 # Server execution and trust · `spec:server:server-execution-and-trust`
 
@@ -2225,15 +2225,15 @@ Detached server work returns control through this sequence:
 
 1. Allocate a run identity, private append-only log, and completion marker in the loop workspace, and record the expected duration, tolerance, movement interval, and silence threshold.
 2. Launch the job through the declared execution/report chain (`spec:server:run-wrapper`) so that it atomically publishes the completion marker only after child evidence and the terminal report are durable.
-3. Before yielding, assign the duty to the lane's Sonnet watcher, bound to the registered alias, run identity, evidence location and absolute UTC deadline. A step or gate without that watcher is a dispatch defect, corrected by handing it the duty; no session-side waiter substitutes for it.
+3. Before yielding, assign the duty to the lane's watcher, bound to the registered alias, run identity, evidence location and absolute UTC deadline. A step or gate without that watcher is a dispatch defect, corrected by handing it the duty; no session-side waiter substitutes for it.
 4. The watcher observes completion and log movement through the runbook's bounded calls. For a gate it polls the declared output for progress, total and exit lines until the gate exit line appears; on completion it relays the final evidence once by hand-back, on silence or the absolute UTC deadline it reports the missing evidence, and on budget excess with movement it reports an over-budget observation without inventing completion.
 5. The session reconciles the hand-back with the run identity and decides. Resume a live watcher by message; only a dead watcher is replaced, after stopping its surviving tool process and recovering retained observation state, without relaunching the server job or duplicating a terminal delivery (`scenario:dispatch:log-eater-loss`).
 
 **Scenario (Silent remote job)** · `scenario:server:silent-remote-job`
 
-Detection occurs when the completion marker is absent and the watched log has not advanced for the entire declared silence threshold. The Sonnet watcher classifies the observation as stalled, captures the run identity, threshold, last log position and movement time, marker state, and bounded final log evidence, and returns that evidence to the orchestrator. Silence is not reported as success and is not proof that the remote process exited.
+Detection occurs when the completion marker is absent and the watched log has not advanced for the entire declared silence threshold. The lane watcher classifies the observation as stalled, captures the run identity, threshold, last log position and movement time, marker state, and bounded final log evidence, and returns that evidence to the orchestrator. Silence is not reported as success and is not proof that the remote process exited.
 
-Recovery first reconnects through the registered alias and reconciles the marker, log, wrapper process, and available run evidence. A completed job is reported once; a live but blocked job remains stalled for an explicit continue-or-terminate decision; a lost job is relaunched only after the prior identity is proved incapable of later completion. A live Sonnet watcher is corrected by message; a dead one is replaced from retained observation state after its surviving tool process is stopped, never by starting a second copy of the job.
+Recovery first reconnects through the registered alias and reconciles the marker, log, wrapper process, and available run evidence. A completed job is reported once; a live but blocked job remains stalled for an explicit continue-or-terminate decision; a lost job is relaunched only after the prior identity is proved incapable of later completion. A live lane watcher is corrected by message; a dead one is replaced from retained observation state after its surviving tool process is stopped, never by starting a second copy of the job.
 
 ## Hub and trust · `sec:server:hub-and-trust`
 
