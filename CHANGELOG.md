@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-21
+
+### Changed
+
+- Define the watcher as a read-only in-harness role on a model lighter than the workers, with lane, inbox and forge kinds; it is not a dispatch, its model is selected explicitly at spawn, and it receives a duty message (`term:dispatch:follower-task`), (`rule:dispatch:follower-exception`), (`proto:mail:watch`). Assign one lane watcher to each lane for its whole life and never reuse it for another lane (`sec:dispatch:supervision`), (`rule:lanes:log-eater-replacement`). The name "Sonnet watcher" in existing statements denotes this role on every harness (`term:dispatch:follower-task`). Compatibility: no instance action is required; an instance whose own rules name the Sonnet watcher reads it as this role, and the watcher's model is the instance roster's choice. The 0.9.0 minor bump reflects new requirements on watcher spawn.
+
 ## [0.8.1] - 2026-12-20
 
 ### Added
@@ -300,7 +306,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/coraxloop/orchestration/compare/v0.8.1...v0.9.0
 [0.8.1]: https://github.com/coraxloop/orchestration/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/coraxloop/orchestration/compare/v0.7.4...v0.8.0
 [0.7.4]: https://github.com/coraxloop/orchestration/compare/v0.7.3...v0.7.4
