@@ -281,9 +281,9 @@ A lane's only watcher is its lane watcher. One lane watcher belongs to each lane
 
 **Invariant (Callbacks before watchdog)** · `inv:dispatch:callbacks-before-watchdog`
 
-Every result the orchestrator awaits is a duty of its lane's Sonnet watcher before launch, bound to the lane identity, evidence source and absolute UTC deadline. A watching script on the session's side is a bug in any form, including a background loop over gate output, a foreground poll of step output, or a session-side poll of the mail inbox; the loop's own inbox watcher supplies its callback independently of the lane watchers. A session that waits on what a watcher does is not at its desk. A step or gate without a watcher is a dispatch defect, corrected by handing the duty to that lane's Sonnet watcher.
+Every result the orchestrator awaits is a duty of its lane's watcher before launch, bound to the lane identity, evidence source and absolute UTC deadline. A watching script on the session's side is a bug in any form, including a background loop over gate output, a foreground poll of step output, or a session-side poll of the mail inbox; the loop's own inbox watcher supplies its callback independently of the lane watchers. A session that waits on what a watcher does is not at its desk. A step or gate without a watcher is a dispatch defect, corrected by handing the duty to that lane's watcher.
 
-The heartbeat wakeup exists only to check that each live lane's Sonnet watcher is alive, within its absolute UTC deadline and holding every watching duty. Hand-backs carry the results; neither a scheduled wakeup nor a separate listener replaces the watcher.
+The heartbeat wakeup exists only to check that each live lane's watcher is alive, within its absolute UTC deadline and holding every watching duty. Hand-backs carry the results; neither a scheduled wakeup nor a separate listener replaces the watcher.
 
 **Definition (Superloop mail)** · `def:dispatch:letters`
 

@@ -109,7 +109,7 @@ rule | rule:dispatch:gated-tier-audit | Rule (Gated-tier audit) | Require diff r
 rule | rule:dispatch:no-background-task-chips | Rule (No background-task chips) | Route follow-up work into the project backlog instead of spawning untracked task chips.
 listing | listing:dispatch:brief-opener | Listing (Brief opener) | Fix the brief opener, including enrollment before read-back where signed letters are active.
 conv | conv:dispatch:two-commit-tracks | Convention (Two commit tracks) | Separate ungated squash commits from a budget of gated named commits.
-inv | inv:dispatch:callbacks-before-watchdog | Invariant (Callbacks before watchdog) | Bind lane results to their Sonnet watcher and loop letters to the independent inbox watcher; heartbeat wakeups check watchers only.
+inv | inv:dispatch:callbacks-before-watchdog | Invariant (Callbacks before watchdog) | Bind lane results to their lane's watcher and loop letters to the independent inbox watcher; heartbeat wakeups check watchers only.
 proto | proto:dispatch:inbox-watcher | Protocol (Loop inbox watcher) | Keep an inbox watcher active independently of heartbeat, with bounded blocking calls, held metadata and once-only hand-backs.
 proto | proto:dispatch:heartbeat-supervision | Protocol (Heartbeat supervision) | Check only each live lane’s watcher for liveness, absolute UTC deadlines and complete duty coverage.
 req | req:dispatch:progress-measurement | Requirement (Progress measurement) | Record source, size, time, and comparison basis for every liveness judgment.
