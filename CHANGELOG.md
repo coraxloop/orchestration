@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - State the host-session namespace crossing to every loop, preserve the reason for private custody, and bound the first loop's move-only Claude rollback until a private rollback is installed (`rule:environment:private-credential-custody`); restored sign-ins serve only that loop's workers through their prior launch route, as the sole exception to (`def:lanes:host-worker`). Track retirement in (`prob:docs:retire-first-loop-credential-rollback-exception`).
 - Create the registered keyring directory before configuring its gpg wrapper (`alg:signing:establish-a-loop-signing-key`).
 - Allow a face to track documents about its loop for its session or owner (`rule:oper:face-history`).
+- Assign a gate beside any review round to the same lane watcher, which holds both waits (`sec:dispatch:supervision`), (`rule:lanes:log-eater-replacement`).
 
 ## [0.10.1] - 2026-12-21
 
