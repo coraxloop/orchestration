@@ -124,7 +124,7 @@ The carried key keeps its original expiry. Each receiving loop rotates to a key 
 
 The sequence is run by the loop that will own the key, inside its own keyring directory, and reported step by step with wall time. The key carries no passphrase: an unattended agent would have to supply the passphrase itself, so it would protect nothing, and the directory mode, the single capability, and the one-year life are the controls instead.
 
-1. Create the keyring directory at mode `0700` and, inside it, a `bin/gpg` wrapper that exports the directory as the OpenPGP home and executes the system `gpg` with its arguments. Everything below runs through that wrapper.
+1. Create the keyring directory at its registered path (`rule:signing:no-shared-keyring`) and mode `0700` before anything else, and only then create inside it a `bin/gpg` wrapper that exports that directory as the OpenPGP home and executes the system `gpg` with its arguments: a program that finds no wrapper at the registered path falls back to gpg's default home, so a key generated before both exist there lands in the wrong keyring. Everything below runs through that wrapper.
 2. Generate the certify-only root: `gpg --quick-generate-key '<committer identity>' ed25519 cert 1y`. Record the root fingerprint.
 3. Add the signing subkey: `gpg --quick-add-key <root fingerprint> ed25519 sign 1y`. Record the subkey fingerprint.
 4. Verify the shape: the secret listing shows one `sec` with capability `[C]`, one `ssb` with capability `[S]`, and both expiries one year out. Sign a test message with the subkey and verify it.

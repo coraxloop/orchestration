@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Assert imported owner identities with explicit renames in the root and fictional instance linter registrations. Compatibility: superloop-lint accepts `renames` from 0.31.0 on; 0.33.0 refuses import rows that name their owner directly, so instances move each import in their own `.linter/owners.toml` to an identity rename before checking with 0.33.0.
 - State the host-session namespace crossing to every loop, preserve the reason for private custody, and bound the first loop's move-only Claude rollback until a private rollback is installed (`rule:environment:private-credential-custody`); restored sign-ins serve only that loop's workers through their prior launch route, as the sole exception to (`def:lanes:host-worker`). Track retirement in (`prob:docs:retire-first-loop-credential-rollback-exception`).
+- Create the registered keyring directory before configuring its gpg wrapper (`alg:signing:establish-a-loop-signing-key`).
 
 ## [0.10.1] - 2026-12-21
 
