@@ -5,8 +5,9 @@ root_owner = "ORCHESTRATION"
 unpublished = "docs/public/unpublished-labels.toml"
 
 [[imports]]
-owner = "TOOLS"
+# The identity rename asserts TOOLS; the registry alone accepts any registered owner.
 registry = ".linter/imports/tools.toml"
+renames = { TOOLS = "TOOLS" }
 
 [[may_cite]]
 owner = "ORCHESTRATION"

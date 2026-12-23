@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Assert imported owner identities with explicit renames in the root and fictional instance linter registrations. Compatibility: superloop-lint accepts `renames` from 0.31.0 on; 0.33.0 refuses import rows that name their owner directly, so instances move each import in their own `.linter/owners.toml` to an identity rename before checking with 0.33.0.
+
 ## [0.10.1] - 2026-12-21
 
 ### Changed
