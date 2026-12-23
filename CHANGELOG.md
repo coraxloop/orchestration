@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.10.2] - 2026-12-23
+
+### Changed
+
+- Assert imported owner identities with explicit renames in the root and fictional instance linter registrations. Compatibility: superloop-lint accepts `renames` from 0.31.0 on; 0.33.0 refuses import rows that name their owner directly, so instances move each import in their own `.linter/owners.toml` to an identity rename before checking with 0.33.0.
+- State the host-session namespace crossing to every loop, preserve the reason for private custody, and bound the first loop's move-only Claude rollback until a private rollback is installed (`rule:environment:private-credential-custody`); restored sign-ins serve only that loop's workers through their prior launch route, as the sole exception to (`def:lanes:host-worker`). Track retirement in (`prob:docs:retire-first-loop-credential-rollback-exception`).
+- Create the registered keyring directory before configuring its gpg wrapper (`alg:signing:establish-a-loop-signing-key`).
+- Allow a face to track documents about its loop for its session or owner (`rule:oper:face-history`).
+- Assign a gate beside any review round to the same lane watcher, which holds both waits (`sec:dispatch:supervision`), (`rule:lanes:log-eater-replacement`).
+
 ## [0.10.1] - 2026-12-21
 
 ### Changed
@@ -329,7 +339,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.10.1...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.10.2...HEAD
+[0.10.2]: https://github.com/coraxloop/orchestration/compare/v0.10.1...v0.10.2
 [0.10.1]: https://github.com/coraxloop/orchestration/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/coraxloop/orchestration/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/coraxloop/orchestration/compare/v0.9.0...v0.9.1
