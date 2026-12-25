@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Keep the proposed storage checks and failure matrix together and use the migration guide for both destination orders (`proposal:persistentstorage:persistent-node-storage`).
 - Start first-node setup with rescue and storage planning. Keep service acceptance separate from the evidence that each probe supplies (`guide:rootserver:root-full-server-setup`).
 
 ### Added
