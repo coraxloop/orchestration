@@ -51,6 +51,8 @@ In the fictional first update window, the kernel changes to the next selected re
 
 **Procedure (Prepare each update window)** · `alg:coreos:prepare-update`
 
+Check for an already staged deployment before scheduling a restart. Stopping Zincati leaves that deployment ready for the next boot. Walk the [friction list](frictions.md) against the selected release.
+
 Before staging, inspect free space on the boot filesystems, the retained deployment set and the update's staging needs. Pins prevent automatic pruning and can fill a small boot filesystem; choose retention and future sizing from the required rollback set, not just first-install use. Do not remove the last usable recovery candidate to make an update fit without another verified route. Declare the local maintenance and notice policy; this guide prescribes no universal notice interval.
 
 Run the `testing` and `next` replicas against local workarounds and required host functions (`rule:coreos:deployment-rules`), and use `sesearch` to check whether upstream policy now covers the SSH-session FIFO rule in (`tab:coreos:fcos-frictions`). Schedule consistent data copies and base backups ahead of the window (`setup:coreos:pre-window-maintenance`) and verify automatic service recovery.

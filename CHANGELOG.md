@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Move the CoreOS design into the example introduction, service increments and backup steps (`guide:coreos:design`). Keep the [friction list](docs/coreos/frictions.md) on the update path. Compatibility: replace links to the retired ``docs/coreos/design.md`` with [the CoreOS introduction](docs/coreos/README.md). The labels are unchanged.
 - Keep the proposed storage checks and failure matrix together and use the migration guide for both destination orders (`proposal:persistentstorage:persistent-node-storage`).
 - Start first-node setup with rescue and storage planning. Keep service acceptance separate from the evidence that each probe supplies (`guide:rootserver:root-full-server-setup`).
 

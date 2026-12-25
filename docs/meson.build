@@ -92,7 +92,6 @@ coreos_names = [
   'coreos/boot.md',
   'coreos/butane.md',
   'coreos/data-services.md',
-  'coreos/design.md',
   'coreos/frictions.md',
   'coreos/increments.md',
   'coreos/operations.md',

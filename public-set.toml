@@ -156,9 +156,6 @@ pattern = "docs/coreos/butane.md"
 pattern = "docs/coreos/data-services.md"
 
 [[include.rows]]
-pattern = "docs/coreos/design.md"
-
-[[include.rows]]
 pattern = "docs/coreos/frictions.md"
 
 [[include.rows]]
