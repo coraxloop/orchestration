@@ -273,6 +273,9 @@ pattern = "docs/harness-user-channels.md"
 pattern = "docs/meson.build"
 
 [[include.rows]]
+pattern = "docs/moving-an-occupied-node.md"
+
+[[include.rows]]
 pattern = "docs/proposals/door-self-heal.md"
 
 [[include.rows]]

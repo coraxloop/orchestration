@@ -5,6 +5,7 @@ docs_top_names = [
   'confined-admin.md',
   'decisions.md',
   'harness-user-channels.md',
+  'moving-an-occupied-node.md',
   'root-full-server-setup.md',
   'security-posture.md',
 ]
