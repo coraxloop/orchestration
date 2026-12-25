@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Start first-node setup with rescue and storage planning. Keep service acceptance separate from the evidence that each probe supplies (`guide:rootserver:root-full-server-setup`).
+
 ### Added
 
 - Add a [remote node recovery card](docs/README.md) (`sec:docnav:remote-node`) and a guide to moving work with a spare destination or by splitting a mirror (`guide:nodemove:moving-an-occupied-node`).
