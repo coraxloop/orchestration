@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Require operators to check the effects of an interrupted step before repeating it (`rule:server:read-back-before-repeat`) and to prove the next recovery route or record acceptance of the exposure before giving up the previous one (`rule:server:next-recovery-route`). Compatibility: operators must add these decisions to existing procedures where absent. A bootstrap that checks its own postconditions before changing state already supplies the read-back.
+
 ## [0.10.2] - 2026-12-23
 
 ### Changed

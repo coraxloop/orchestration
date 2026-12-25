@@ -122,6 +122,10 @@ Bootstrap shall reconcile declared state rather than append presumed-missing sta
 
 Each step records completion only after its postcondition is true. Failure leaves enough step evidence for a later invocation to re-evaluate the same postcondition safely. Destructive replacement of loop evidence or reviewed source is never an implicit consequence of retry; it requires separately recorded cleanup authority.
 
+**Rule (Prove the next recovery route)** · `rule:server:next-recovery-route`
+
+Give up a way back only after showing that the next route works or recording acceptance of the uncovered loss by those who bear it. Verify the recovered state because a successful restoration command can still leave the wrong system running. Acceptance does not replace a test that a procedure requires. Acceptance of risk grants no authority to delete data (`rule:server:persistent-node-storage-classes`), (`rule:dispatch:host-removal-authority`).
+
 **Rule (Cross-loop probes only read)** · `rule:server:cross-loop-probes-only-read`
 
 A probe of another loop uses commands that only read its state. The superloop runs a command that prepares a home only for that command's own loop name, because preparation mutates the subject and cannot be treated as observation of a peer. It records a cross-loop finding for authorized repair through the affected loop's operation.
@@ -263,6 +267,10 @@ Detached server work returns control through this sequence:
 Detection occurs when the completion marker is absent and the watched log has not advanced for the entire declared silence threshold. The lane watcher classifies the observation as stalled, captures the run identity, threshold, last log position and movement time, marker state, and bounded final log evidence, and returns that evidence to the orchestrator. Silence is not reported as success and is not proof that the remote process exited.
 
 Recovery first reconnects through the registered alias and reconciles the marker, log, wrapper process, and available run evidence. A completed job is reported once; a live but blocked job remains stalled for an explicit continue-or-terminate decision; a lost job is relaunched only after the prior identity is proved incapable of later completion. A live lane watcher is corrected by message; a dead one is replaced from retained observation state after its surviving tool process is stopped, never by starting a second copy of the job.
+
+**Rule (Read back before repeating)** · `rule:server:read-back-before-repeat`
+
+Repeat a step only after reading back what it left and establishing that another attempt is safe. The step itself may perform this check before making changes, as an idempotent bootstrap does (`req:server:idempotent-bootstrap`). A lost reply can hide a completed change or a partial write. If the earlier attempt could still complete, recover its result before deciding what remains to do (`scenario:server:silent-remote-job`).
 
 ## Hub and trust · `sec:server:hub-and-trust`
 
