@@ -20,7 +20,7 @@ This division separates actors from the processes and machines that happen to re
 
 **Definition (Orchestrator)** · `def:architecture:orchestrator`
 
-The orchestrator is the top-level coordinator acting under corpus-owner policy. It partitions work, selects a permitted harness and capability, constructs briefs, authorizes gated continuations, receives callbacks and reports, checks lane watcher liveness, absolute UTC deadlines and duty coverage, and decides from their hand-backs, reviews diffs and evidence, integrates accepted material, and runs or commissions the final gates. It does not perform the lane's application work and does not treat a worker or compute result as its own verdict. Delegation changes who computes, not who reviews.
+The orchestrator is the top-level coordinator acting under corpus-owner policy. It partitions work, selects a permitted harness and capability, constructs briefs, authorizes gated continuations, checks coverage and deadlines, decides on callbacks and reports, reviews diffs and evidence, integrates accepted material, and runs or commissions the final gates. It does not perform the lane's application work and does not treat a worker or compute result as its own verdict. Delegation changes who computes, not who reviews.
 
 **Definition (Worker)** · `def:architecture:worker`
 
@@ -127,7 +127,7 @@ Claude worker contexts and Codex lanes retain distinct launch, instruction, resu
 
 **Specification (Claude harness boundary)** · `spec:architecture:claude-harness-boundary`
 
-The Claude harness launches a provider worker context from the top-level orchestrator and binds it to a brief and matching worker instruction chain. Machine-wide rules applicable to the context remain in force; the orchestrator-only rulebook is not delivered. The harness owns the provider worker identity, tool boundary, work context, event transcript, and completion callback. A transcript is retained as review and liveness evidence, while the harness callback is terminal transport evidence relayed by the lane's watcher; the orchestrator session does not poll for it (`proto:dispatch:log-eater-callback`).
+The Claude harness launches a provider worker context from the top-level orchestrator and binds it to a brief and matching worker instruction chain. Machine-wide rules applicable to the context remain in force; the orchestrator-only rulebook is not delivered. The harness owns the provider worker identity, tool boundary, work context, event transcript, and completion callback. A transcript is retained as review and liveness evidence, while the harness callback is terminal transport evidence relayed by the observer; the orchestrator session does not poll for it (`proto:dispatch:log-eater-callback`).
 
 The callback must identify the dispatch and expose its terminal report and result location to the orchestrator. A provider-side completion, transcript message, or tool success is evidence only. Restarting or resuming a Claude context must preserve the brief and charter boundary or create a new dispatch; it cannot inherit orchestration instructions from the parent context.
 

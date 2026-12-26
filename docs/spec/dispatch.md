@@ -40,7 +40,7 @@ Degradation is a state with an owner, scope, cause, start time, and most recent 
 
 A watcher is a read-only background subagent within the orchestrator session's own harness, running on the lighter model named for that harness by the current roster, such as Sonnet on Claude; no other model may stand in for it. Its spawn selects the resolved model explicitly, its instructions state that model and the read-only boundary, and the spawn evidence shows the model. It holds waits, relays results and tracks absolute UTC deadlines. The name Sonnet watcher denotes this role on every harness. Its kinds are a lane watcher, the loop's inbox watcher and, where a loop has one, its forge watcher. The inbox watcher observes the loop's mail inbox (`proto:mail:watch`); the forge watcher observes arrivals at the loop's public forge and hands back a notice only. A worker's own inbox waiter, which wakes it within its round, is not a watcher in this sense. A watcher is not a dispatch or lane worker and has no worker charter, brief, budget or run directory of its own. It does not own a producer's deliverable, mutate its work, accept verification, authorize a resume, or issue a gate verdict. Its concrete model version remains a roster value. A watcher's duty message names its lane and step or gate where applicable, evidence source, reporting channel, replacement behavior and deadline: an absolute UTC deadline for a lane watcher, and the end of the current bounded wait or the session's stated duty deadline where one is set for an inbox or forge watcher. These fields let a replacement reconstruct the observation state.
 
-A lane watcher's output is supervision evidence only. Losing that output can reduce visibility, but cannot change the producing worker's authority or turn the lane watcher into a producer.
+A lane observer is the command or agent chosen under (`rule:dispatch:lane-callback-coverage`). Either is read-only and supplies evidence only. Losing observation changes no worker’s authority.
 
 **Signature (Dispatch declaration)** · `sig:dispatch:dispatch-declaration`
 
@@ -90,7 +90,7 @@ A later promotion, correction, or provider change restates the depth and its rat
 
 Every lane worker is `gated`: it sends a read-back letter to its own loop before any task work and begins work only on that loop's reply letter explicitly authorizing it. Where signed-letter operation is active, key creation and enrollment precede the read-back (`inv:signing:lane-key-enrollment`). The worker arranges its own waking on its own inbox, by a wait it holds open or a watcher of its own that wakes it, and its round keeps running until the reply arrives, so the loop need not launch it again to deliver authorization (`proto:dispatch:read-back-gate`). The exchange lets the loop check understanding before work is spent and lets the worker know that check passed.
 
-Every dispatch declares its read-back policy. A dispatch that is not a lane worker, such as an in-harness producing subagent under (`rule:dispatch:producing-workers-run-in-boxes`), declares `gated` or `audit-first`. Under `gated` it stops until explicit authorization arrives through its declared reporting channel; under `audit-first`, an approved ungated normal role may continue after its restatement while the orchestrator audits that restatement at the first lane watcher hand-back. A watcher receives a duty message rather than a dispatch or read-back policy (`term:dispatch:follower-task`). Producing work dispatched under a recorded impairment and every role declared gated by its roster use `gated`. Silence is not `audit-first`, and silence, roster convention and harness choice grant no exception for a lane worker.
+Every dispatch declares its read-back policy. A dispatch that is not a lane worker, such as an in-harness producing subagent under (`rule:dispatch:producing-workers-run-in-boxes`), declares `gated` or `audit-first`. Under `gated` it stops until explicit authorization arrives through its declared reporting channel; under `audit-first`, an approved ungated normal role may continue after its restatement while the orchestrator audits that restatement at the first lane hand-back. A watcher receives a duty message rather than a dispatch or read-back policy (`term:dispatch:follower-task`). Producing work dispatched under a recorded impairment and every role declared gated by its roster use `gated`. Silence is not `audit-first`, and silence, roster convention and harness choice grant no exception for a lane worker.
 
 **Rule (Authorization names the latest read-back)** · `rule:dispatch:authorization-names-latest-read-back`
 
@@ -260,7 +260,7 @@ Whenever a preparation or correction power is granted and used, the report lists
 
 **Rule (Reviewer continuity for a lane)** · `rule:dispatch:reviewer-continuity-per-lane`
 
-A producing lane aims to keep one reviewer throughout its correction cycle. The session resumes that reviewer as it resumes the worker by its harness thread (`term:lanes:gated-resume`), and records the reviewer's session identity with the producing lane in its process records (`rule:environment:process-names-stay-in-process-records`). The reviewer who made the findings can check each correction against them without deriving them again. A new producing lane receives its own reviewer assignment so its work is read without another lane's conclusions. An earlier reviewer may serve a new lane when the session judges its context relevant; the review letter names that context and why it helps. A reviewer's rounds for a producing lane are that lane's review-round duties under its lane watcher, whichever lane the reviewer served before (`sec:dispatch:supervision`), (`rule:lanes:log-eater-replacement`). Continuity is a goal, not a refusal: if the assigned reviewer is unavailable, the session appoints a replacement and tells it what the earlier reviewer found.
+A producing lane aims to keep one reviewer throughout its correction cycle. The session resumes that reviewer as it resumes the worker by its harness thread (`term:lanes:gated-resume`), and records the reviewer's session identity with the producing lane in its process records (`rule:environment:process-names-stay-in-process-records`). The reviewer who made the findings can check each correction against them without deriving them again. A new producing lane receives its own reviewer assignment so its work is read without another lane's conclusions. An earlier reviewer may serve a new lane when the session judges its context relevant; the review letter names that context and why it helps. A reviewer's rounds for a producing lane are that lane's review-round duties under its chosen observer, whichever lane the reviewer served before (`sec:dispatch:supervision`), (`rule:lanes:log-eater-replacement`). Continuity is a goal, not a refusal: if the assigned reviewer is unavailable, the session appoints a replacement and tells it what the earlier reviewer found.
 
 **Protocol (Review-branch staging and landing)** · `proto:dispatch:review-branch-landing`
 
@@ -281,13 +281,31 @@ A repository's CONTRIBUTING document defines its own label and citation form and
 
 ## Supervision · `sec:dispatch:supervision`
 
-A lane's only watcher is its lane watcher. One lane watcher belongs to each lane: it is spawned at the lane's first dispatch, resumed by message with every later duty, and never reused for another lane. Its context retains that lane's commands, deadlines and hand-backs, so reuse would carry one lane's observation state into another. A lane's steps share its run directory, so one watcher per lane and one per run directory are the same rule. A boxed duty's message names its active round directory without changing the watcher's lane identity. The lane's watcher holds every watching duty: read-backs, investigations, work, fix rounds, review rounds, closes and gates, including a gate and a review round that run at once, whose waits it holds together. It owns the waiting, the relay of the step's report or gate's exit line, and the absolute UTC deadline; the session owns the decision when the hand-back arrives.
+**Invariant (Silence settles nothing)** · `inv:dispatch:silence-settles-nothing`
 
-**Invariant (Callbacks before watchdog)** · `inv:dispatch:callbacks-before-watchdog`
+Work whose end nobody has seen may be finished and may still be running, so nobody starts it again before looking at what it has changed and whether it still runs.
 
-Every result the orchestrator awaits is a duty of its lane's watcher before launch, bound to the lane identity, evidence source and absolute UTC deadline. A watching script on the session's side is a bug in any form, including a background loop over gate output, a foreground poll of step output, or a session-side poll of the mail inbox; the loop's own inbox watcher supplies its callback independently of the lane watchers. A session that waits on what a watcher does is not at its desk. A step or gate without a watcher is a dispatch defect, corrected by handing the duty to that lane's watcher.
+**Rule (Inspect before repeating)** · `rule:dispatch:inspect-before-repeating`
 
-The heartbeat wakeup exists only to check that each live lane's watcher is alive, within its absolute UTC deadline and holding every watching duty. Hand-backs carry the results; neither a scheduled wakeup nor a separate listener replaces the watcher.
+A check that only reads has changed nothing: ask whether it still runs, then repeat it. For any other work look for its end marker, log and process, and at every place it writes to, shared ones included. Use a finished result. Wait for live work, or stop it and confirm the stop. A worker that has seen the end or confirmed the stop goes on within its brief; otherwise it reports, and the loop decides.
+
+Where neither the end nor the stop can be established, because the place does not answer or nobody wrote the process down, silence is still not an end. Check shared places that still answer, including the hub. Ask again until the deadline written down at launch has passed, unless the place is known to be gone. Then the loop, never a worker alone, may start another attempt in a place of its own, with its own names, references, files and machines, so that a late finish of the first harms nothing. If that cannot be arranged, the loop first writes down what remains unknown and why it starts nevertheless.
+
+A quiet job may have written its result just before the connection broke. Losing the observer costs evidence, and repeating a write can do the damage twice.
+
+**Invariant (Written down before launch)** · `inv:dispatch:callbacks-before-watchdog`
+
+Before a loop launches work it must come back to, it writes down, in a place that outlives the session, what it awaits, where the end will show and by when it will look.
+
+The label survives from the earlier statement so existing citations still resolve. A session can end while the work continues. A note in the loop’s ``notes/`` is enough (`rule:environment:loop-notes-home`). It lets the next session find every duty and restore coverage before launching more work.
+
+**Rule (Lane callback coverage)** · `rule:dispatch:lane-callback-coverage`
+
+While the session is open, cover every outstanding duty, including concurrent gates and reviews. Give each lane one lighter roster watcher (`term:dispatch:follower-task`) from first dispatch and resume it by message for later duties. Never share it across lanes because it remembers commands, deadlines and results. Where the instance’s runbook records that a background command’s exit reliably wakes the session across turns and compaction, one read-only command may instead wait for the whole loop. Keep the inbox watcher independent of both routes and heartbeat (`proto:dispatch:inbox-watcher`). Keep the forge watcher separate.
+
+The loop’s brief asks the worker to record any work that may outlive the step and to name it in its report. Before detaching it, the worker writes down in its workspace what it awaits, where the end will show and by when to look. The session adds each such duty to the loop’s record under the parent step.
+
+The session itself waits for nothing. On its side only that one command may. A foreground poll of step output, a background script following a gate, a session poll of mail or an extra listener is a dispatch defect. Stop it and restore the chosen route. On session entry read the surviving record before new launches. Restore coverage promptly on loss and after each return. Hand-backs alone carry results. The observer reports and the session decides.
 
 **Definition (Superloop mail)** · `def:dispatch:letters`
 
@@ -299,54 +317,54 @@ Every loop starts or resumes its in-harness inbox watcher at session start, incl
 
 **Protocol (Heartbeat supervision)** · `proto:dispatch:heartbeat-supervision`
 
-At each heartbeat wakeup, the orchestrator checks the watchers as follows:
+At each heartbeat wakeup the orchestrator checks only liveness, deadlines and coverage:
 
-1. Load the live-lane inventory and each lane's assigned watcher, duties and absolute UTC deadlines.
-2. Check that each live lane has its lane watcher and that the watcher is alive.
-3. Check that the watcher is within each assigned absolute UTC deadline and holds every step and gate duty; missing coverage is a dispatch defect, corrected by assigning the duty.
-4. Correct a live watcher by message against its instructions; replace only a dead watcher under (`scenario:dispatch:log-eater-loss`).
-5. Record the watcher check and any instruction-linked friction; do not poll lane output, gate output or the mail inbox.
+1. Read the recorded duties and absolute UTC deadlines alongside the live lanes.
+2. Check that the designated command or each assigned agent is alive.
+3. Check that every duty has an observer and is within its deadline. A step or gate without coverage is a dispatch defect. Restore its callback immediately.
+4. Restore lost observation under (`scenario:dispatch:log-eater-loss`).
+5. Record the check and instruction-linked friction. Never poll lane output, gate output or mail.
 6. Leave result review and continuation decisions to the hand-back path; the wakeup is not another completion transport.
-7. Re-arm according to the owned cadence while watcher checking remains required; the wakeup has no other duty.
+7. Re-arm at the owned cadence while supervision is needed.
 
 Every live-worker policy must have a cadence and every dispatch must have an expected-duration budget plus tolerance. The values come from owned registry data, but must be positive, measured from declared boundaries, frequent enough to detect silence before the selected terminal backstop, and less frequent in idle supervision than while workers are live. A budget overrun is a recorded finding, not a kill switch: a worker whose evidence continues to grow runs to its declared terminal condition unless a separate safety or runaway backstop fires.
 
 **Requirement (Progress measurement)** · `req:dispatch:progress-measurement`
 
-Every liveness judgment delivered by the lane watcher must record the dispatch identity, harness, evidence source and source identity, current size or monotonic offset, observation time, prior size or offset, prior time, computed change, callback state, completion state, selected cadence and threshold basis, budget state, resulting classification, and action taken. A statement such as “still working” without that comparison is not a measurement.
+Every liveness judgment delivered by the observer must record the dispatch identity, harness, evidence source and source identity, current size or monotonic offset, observation time, prior size or offset, prior time, computed change, callback state, completion state, selected cadence and threshold basis, budget state, resulting classification, and action taken. A statement such as “still working” without that comparison is not a measurement.
 
-A missing, replaced, truncated, or regressed source is a distinct evidence failure and must not be reported as ordinary no-growth. The lane watcher reports the evidence for the orchestrator to resolve whether the worker moved, the worktree vanished, or the harness lost continuity. Measurements and their comparison bases remain attached to the dispatch record through terminal review.
+A missing, replaced, truncated, or regressed source is a distinct evidence failure and must not be reported as ordinary no-growth. The observer reports the evidence for the orchestrator to resolve whether the worker moved, the worktree vanished, or the harness lost continuity. Measurements and their comparison bases remain attached to the dispatch record through terminal review.
 
 **Scenario (Stalled worker)** · `scenario:dispatch:stalled-worker`
 
-A worker is presumed stalled when a valid lane watcher observation shows no growth against the immediately prior recorded basis, when the lane's watcher returns its stalled outcome, or when a completion callback remains silent past its declared evidence-movement rule. The presumption is recorded with the two measurements; it is not inferred from elapsed wall time alone. Source loss or regression is classified separately under the progress requirement (`req:dispatch:progress-measurement`).
+A worker is presumed stalled when a valid observation shows no growth against the immediately prior recorded basis, when the observer returns its stalled outcome, or when a completion callback remains silent past its declared evidence-movement rule. The presumption is recorded with the two measurements; it is not inferred from elapsed wall time alone. Source loss or regression is classified separately under the progress requirement (`req:dispatch:progress-measurement`).
 
-Recovery begins promptly by re-verifying the declared worktree, base identity, current diff, and durable checkpoints before any resume message. If an unchanged disposable worktree was reclaimed, the orchestrator recreates it from the declaration's integration base and never substitutes an unrelated checkout. It then resumes the same worker only if identity and instruction continuity remain intact; otherwise it creates a replacement dispatch.
+Before resuming or replacing the worker, inspect local and detached work (`rule:dispatch:inspect-before-repeating`). Promptly re-verify the declared worktree, base identity, current diff, and durable checkpoints. If an unchanged disposable worktree was reclaimed, the orchestrator recreates it from the declaration's integration base and never substitutes an unrelated checkout. It then resumes the same worker only if identity and instruction continuity remain intact; otherwise it creates a replacement dispatch.
 
 The resume message opens with worktree re-verification and requests small, durable increments. **Commit-before-explore** applies to every cleanup-prone Git worktree: the brief grants commit authority and the worker records an early scoped commit before further exploration so a later cleanup cannot erase all progress. A context whose higher charter forbids commits must not be put on that lifecycle unless the declaration names another durable persistence path before launch. Repeated stalls follow the predeclared terminal policy, and every recovered diff remains subject to normal review.
 
 **Protocol (External interruption resumes one thread)** · `proto:dispatch:external-interruption-resume`
 
-When a step ends because an external service is at capacity or the host slept, continuation uses the same thread while its identity and work evidence remain intact. The next message says that the interruption was external and that the work did not cause it, asks for what remains from the interrupted step together with what is new, and requests one report covering both; splitting the continuation would lose the shared evidence trail (`def:dispatch:dispatch`).
+Resume an interrupted step in the same thread while its identity and evidence survive. Name a confirmed external cause such as provider capacity, sleep or shutdown and explain that the work did not cause it. Otherwise state the last confirmed fact and ask for inspection first (`rule:dispatch:inspect-before-repeating`). Request the unfinished work together with the new instructions in one report to keep the evidence together (`def:dispatch:dispatch`).
 
 **Scenario (Lane watcher loss)** · `scenario:dispatch:log-eater-loss`
 
-Resume a live watcher by message. Correct strange behavior, missing evidence or an instruction it cannot follow by comparing the hand-back with its instructions; these are frictions, not proof that its Agent session must be discarded. Compare strange behavior and friction with the watcher's instructions. Its hand-back names the instruction, the obstacle and the evidence. Every loop reports watcher frictions to the orchestration loop as findings, so watcher prompts and documents are corrected from measured friction, never guesses.
+Recover the recorded duties, deadlines and offsets. Before starting a lost command again, make sure that the old one has ended. Correct a live agent by message. Replace only a dead agent. Stop its surviving tool process first because an abandoned call can wake the old agent beside its replacement. Report the instruction, obstacle and evidence to the orchestration loop so it can correct the instructions.
 
-Replace only a dead watcher, with a fresh lane watcher for the same lane, after stopping its surviving tool process; an abandoned background call must not wake the old Agent beside its replacement. Preserve the lane's duty and absolute UTC deadline assignments and the retained evidence needed to reconstruct its observation state. Reset only failed capture-consumption state when replay is needed, make any truncation explicit and recover the retained backlog before claiming continuity. A missing watcher is a dispatch defect, never permission for direct session-side watching; a healthy producer is not restarted because its watcher died.
+Reset the capture only where it failed and must be read again. Disclose truncation and replay the retained backlog before claiming continuity. Restore observation without restarting the producer or taking a result twice.
 
 **Protocol (Lane watcher callback)** · `proto:dispatch:log-eater-callback`
 
-The lane watcher serves its lane through this protocol:
+For each duty under (`rule:dispatch:lane-callback-coverage`):
 
-1. Spawn the lane's watcher at first dispatch with the lane identity and complete instructions; resume it by message with every later step or gate duty and its absolute UTC deadline.
-2. For a step, use the capture tool's bounded foreground calls; for a gate, use the runbook's pinned gate-output poll until its exit line appears. The watcher owns these waits, never the orchestrator session, and reports a missed absolute UTC deadline without inventing completion.
-3. Relay the verified step report or gate exit line once by hand-back on the current turn, including resumed turns, never also by message. Completion of a duty does not retire the lane's watcher; the session decides the next action and messages the watcher with any further duty.
-4. Compare strange behavior and friction with the instructions under (`scenario:dispatch:log-eater-loss`); each loop reports the instruction-linked evidence to the orchestration loop. The heartbeat checks only watcher liveness, absolute UTC deadlines and complete duty coverage under (`proto:dispatch:heartbeat-supervision`).
+1. Before launch write down what is due, where the end will show and the absolute UTC deadline for looking (`inv:dispatch:callbacks-before-watchdog`). Keep the record across sessions with the lane, worker, step or gate and reporting route, and add the run or round directory as soon as the launch names it. For a step, hand the duty to the observer only once the driver has established it, so that the previous step's report is not taken for this one's end.
+2. Use bounded capture calls for steps and the declared gate reader for gates. An agent waits in its own foreground. The command returns ready duties together. Report a missed deadline even if work continues.
+3. Return the verified report or exit line by callback only, and never infer an end. The duty stays in the record until the session has taken its result, which it does once. An agent hands a result back once; if the session is lost before taking it, the record leads back to it. If the loop uses a shared command, it shows the result again until then. Taking a result accepts nothing and resumes nothing. To defer a live duty, record a future absolute UTC deadline and keep it covered. Rearm the command for remaining duties or message the continuing agent.
+4. Recover gaps under (`scenario:dispatch:log-eater-loss`). Leave decisions to the session.
 
 **Rule (Timing-led decisions)** · `rule:dispatch:timing-led-decisions`
 
-Workers measure and report; the orchestrator decides with the numbers. It cites the last measured duration before starting expensive work, defines a budget for every recurring action, and treats an overrun or a missing timing as a finding. Verification is scoped to the content that changed, and full surfaces run at batch or merge boundaries. An instant identifies one point on the UTC timeline; elapsed durations and boot-clock readings do not. Every civil instant is reported as a calendar-valid `YYYY-MM-DDTHH:MM:SS[.fraction]Z`, as a machine epoch field with its unit and origin documented, or, in a sentence, as a time of day ending in `Z` whose date stands beside it or in its heading. Every duration states its unit. Current civil time is read with `date -u +%Y-%m-%dT%H:%M:%SZ`; only explicit UTC instants or declared epochs are parsed. Naive, local, zero-offset (`+00:00`) and nonzero-offset civil timestamps are refused by name rather than assigned a zone. Every watcher deadline is an absolute UTC instant.
+Workers measure and report; the orchestrator decides with the numbers. It cites the last measured duration before starting expensive work, defines a budget for every recurring action, and treats an overrun or a missing timing as a finding. Verification is scoped to the content that changed, and full surfaces run at batch or merge boundaries. An instant identifies one point on the UTC timeline; elapsed durations and boot-clock readings do not. Every civil instant is reported as a calendar-valid `YYYY-MM-DDTHH:MM:SS[.fraction]Z`, as a machine epoch field with its unit and origin documented, or, in a sentence, as a time of day ending in `Z` whose date stands beside it or in its heading. Every duration states its unit. Current civil time is read with `date -u +%Y-%m-%dT%H:%M:%SZ`; only explicit UTC instants or declared epochs are parsed. Naive, local, zero-offset (`+00:00`) and nonzero-offset civil timestamps are refused by name rather than assigned a zone. Every lane duty deadline is an absolute UTC instant.
 
 **Rule (Turn end)** · `rule:dispatch:turn-end`
 
@@ -410,7 +428,7 @@ The orchestrator enters degraded mode in this order:
 3. Write the owned degraded-state record before fallback launch, including `degraded since`, `last normal attempt`, reason, affected scope, and the roster edition used for recovery.
 4. Choose the disposition. When the impairment is isolated, dispatch the producing work to a healthy other-provider normal tier; otherwise split it into bites that tier carries, defer it, or pause it until the probe protocol clears the impairment. No smaller producing role substitutes for the impaired tier.
 5. Create a new explicit dispatch for the chosen path, re-resolving model, reasoning, read-back, scope, callback, budget, verification, and report fields. Never reuse a failed context as an undeclared fallback.
-6. Assign the wait until the next normal-tier attempt and its absolute UTC deadline to the relevant lane's watcher under the owned probe cadence; on its hand-back the session launches the recovery probe. The watcher never launches a probe. Record whether work continued, moved, or paused.
+6. Assign the wait until the next probe and its absolute UTC deadline under (`proto:dispatch:log-eater-callback`). Only the session launches the probe on return. Record whether work continued, moved or paused.
 
 Entry is incomplete until both the degradation stamp and a deliberate disposition exist. A fallback launched first and documented afterward is an unrecorded substitution.
 
@@ -418,7 +436,7 @@ Entry is incomplete until both the degradation stamp and a deliberate dispositio
 
 An impaired vendor's degraded roster names no producing tier; observation stays with the watcher role (`term:dispatch:follower-task`). The predicate is roster position rather than model size: a producing role outside the approved normal roster costs more than it saves, because the review bar was never sized for it. Its work is reviewed by a normal-tier dispatch either way, so the reviewer outweighs the producer, and its characteristic failure is plausible work that misses a cross-file fact, which no automated gate tail detects. A normal-roster role carried for mechanical work is inside that bar and is not what this rule excludes.
 
-The orchestrator therefore answers impairment by crossing producing work to a permitted healthy normal tier (`rule:dispatch:cross-vendor-normal`), splitting the work into bites that tier carries, or pausing it until recovery. The watcher role remains within the session harness, with its concrete model version resolved from the roster; impairment does not authorize another watcher model or direct session-side watching.
+The orchestrator therefore answers impairment by crossing producing work to a permitted healthy normal tier (`rule:dispatch:cross-vendor-normal`), splitting the work into bites that tier carries, or pausing it until recovery. The watcher role remains within the session harness, with its concrete model version resolved from the roster; impairment does not authorize another watcher model or a watching script of the session’s own.
 
 **Rule (Cross-vendor normal tier)** · `rule:dispatch:cross-vendor-normal`
 
@@ -430,8 +448,8 @@ Using the healthy provider does not clear or conceal the impaired provider's deg
 
 Recovery probing proceeds as follows:
 
-1. The relevant lane's watcher holds the wait until the next attempt and its absolute UTC deadline at the registry-owned cadence; on its hand-back the session selects each degraded provider path whose next attempt is due. The cadence must be bounded by the recovery objective while avoiding probe load that worsens the impairment.
-2. The session, never the watcher, launches a bounded, low-risk probe against the exact normal-tier harness path with explicit selection and completion evidence. A production dispatch is not silently repurposed as a probe.
+1. The observer holds the wait until the next attempt and its absolute UTC deadline at the registry-owned cadence; on its hand-back the session selects each degraded provider path whose next attempt is due. The cadence must be bounded by the recovery objective while avoiding probe load that worsens the impairment.
+2. The session, never the observer, launches a bounded, low-risk probe against the exact normal-tier harness path with explicit selection and completion evidence. A production dispatch is not silently repurposed as a probe.
 3. Record start and finish times, provider response, event movement, callback, report, expected outcome, and the roster observation used.
 4. Clear degraded state only when the probe demonstrates successful launch, execution, evidence flow, and completion on that normal path. Record the recovery time before routing later work back to the primary roster.
 5. On failure or indeterminate evidence, retain degraded state, update the `last normal attempt` field and its evidence, and schedule the next attempt without disturbing healthy fallback work.
@@ -451,7 +469,7 @@ Verification reconstructs a dispatch from its evidence rather than trusting its 
 1. Recompute the task class and role from the manufactured bite and the roster observation, then confirm that model, reasoning depth, read-back policy, budget, cadence, and terminal controls were explicit before launch.
 2. Compare the declaration with harness launch evidence and prove that the selected identity, model, effort, working root, charter boundary, and callback agree.
 3. Order every restatement, audit, correction, and proceed event; prove that there was no more than one correction and no gated task action before proceed.
-4. Compare the starting state, complete diff, lane watcher hand-backs, checkpoints, verification evidence, and report with the declared scope and constraints.
+4. Compare the starting state, complete diff, lane hand-backs, checkpoints, verification evidence, and report with the declared scope and constraints.
 5. Recompute callback handling, progress deltas, wall times, budget findings, stall responses, degraded transitions, fallback selections, and probe outcomes from their underlying records.
 6. Reconcile the final callback, process status, terminal report, retained evidence, and claimed dispatch outcome. For gated work, also verify the full-diff review and independent claim recomputation (`rule:dispatch:gated-tier-audit`).
 
@@ -461,4 +479,4 @@ The record passes only when every required field exists, ordering is possible, a
 
 A producing dispatch is accepted only when its declaration was authorized, its read-back policy was satisfied, the complete scoped deliverable exists, the verification bar passes over that deliverable, every deviation and timing finding is adjudicated, the terminal callback and status agree, and the exact report contract is fulfilled. Gated work additionally requires the diff and claim audit (`rule:dispatch:gated-tier-audit`). Deliverable without report, report without deliverable, partial scope, unauthorized extra work, or a green status over different state blocks completion.
 
-Completion of a lane watcher's observation duty and report never satisfies a producing dispatch's deliverable or gate. A successful degraded dispatch does not clear degraded mode without the probe protocol (`proto:dispatch:normal-tier-probe`). This is a dispatch-level gate, not the release verdict: accepted work remains subject to reviewed-host integration and the trusted final gate (`inv:architecture:trusted-final-gate`).
+An observer’s report never satisfies a producing dispatch's deliverable or gate. A successful degraded dispatch does not clear degraded mode without the probe protocol (`proto:dispatch:normal-tier-probe`). This is a dispatch-level gate, not the release verdict: accepted work remains subject to reviewed-host integration and the trusted final gate (`inv:architecture:trusted-final-gate`).

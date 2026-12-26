@@ -256,21 +256,21 @@ Budget expiry and stalled progress are distinct observations. Continued log move
 
 Detached server work returns control through this sequence:
 
-1. Allocate a run identity, private append-only log, and completion marker in the loop workspace, and record the expected duration, tolerance, movement interval, and silence threshold.
+1. Allocate a run identity, private append-only log, and completion marker in the loop workspace, and record the expected duration, tolerance, movement interval, and silence threshold. Before submission write down the registered alias, run identity, evidence paths, marker, owner and absolute UTC deadline (`proto:dispatch:log-eater-callback`). Before detaching a round that may outlive the step, the worker records these details in its workspace under the parent duty (`rule:dispatch:lane-callback-coverage`).
 2. Launch the job through the declared execution/report chain (`spec:server:run-wrapper`) so that it atomically publishes the completion marker only after child evidence and the terminal report are durable.
-3. Before yielding, assign the duty to the lane's watcher, bound to the registered alias, run identity, evidence location and absolute UTC deadline. A step or gate without that watcher is a dispatch defect, corrected by handing it the duty; no session-side waiter substitutes for it.
-4. The watcher observes completion and log movement through the runbook's bounded calls. For a gate it polls the declared output for progress, total and exit lines until the gate exit line appears; on completion it relays the final evidence once by hand-back, on silence or the absolute UTC deadline it reports the missing evidence, and on budget excess with movement it reports an over-budget observation without inventing completion.
-5. The session reconciles the hand-back with the run identity and decides. Resume a live watcher by message; only a dead watcher is replaced, after stopping its surviving tool process and recovering retained observation state, without relaunching the server job or duplicating a terminal delivery (`scenario:dispatch:log-eater-loss`).
+3. Before yielding, the loop confirms that the duty has an observer (`rule:dispatch:lane-callback-coverage`). Keep any foreground wait required by the worker’s brief.
+4. The observer checks completion and log movement through the runbook's bounded calls. For a gate it polls the declared output for progress, total and exit lines until the gate exit line appears; on completion it relays the final evidence for the session to take once, on silence or the absolute UTC deadline it reports the missing evidence, and on budget excess with movement it reports an over-budget observation without inventing completion.
+5. Match the result to the run identity before deciding. Restore lost observation from retained evidence without relaunching the job or taking a terminal result twice (`scenario:dispatch:log-eater-loss`).
 
 **Scenario (Silent remote job)** · `scenario:server:silent-remote-job`
 
-Detection occurs when the completion marker is absent and the watched log has not advanced for the entire declared silence threshold. The lane watcher classifies the observation as stalled, captures the run identity, threshold, last log position and movement time, marker state, and bounded final log evidence, and returns that evidence to the orchestrator. Silence is not reported as success and is not proof that the remote process exited.
+Detection occurs when the completion marker is absent and the watched log has not advanced for the entire declared silence threshold. The observer classifies the observation as stalled, captures the run identity, threshold, last log position and movement time, marker state, and bounded final log evidence, and returns that evidence to the orchestrator. Silence is not reported as success and is not proof that the remote process exited.
 
-Recovery first reconnects through the registered alias and reconciles the marker, log, wrapper process, and available run evidence. A completed job is reported once; a live but blocked job remains stalled for an explicit continue-or-terminate decision; a lost job is relaunched only after the prior identity is proved incapable of later completion. A live lane watcher is corrected by message; a dead one is replaced from retained observation state after its surviving tool process is stopped, never by starting a second copy of the job.
+Reconnect through the registered alias and compare the marker, log, wrapper and effects. Take a completed result once. For a live blocked job wait, or stop it and confirm the stop. If the server stays unreachable, apply (`rule:dispatch:inspect-before-repeating`). Restore a lost observer independently (`scenario:dispatch:log-eater-loss`).
 
 **Rule (Read back before repeating)** · `rule:server:read-back-before-repeat`
 
-Repeat a step only after reading back what it left and establishing that another attempt is safe. The step itself may perform this check before making changes, as an idempotent bootstrap does (`req:server:idempotent-bootstrap`). A lost reply can hide a completed change or a partial write. If the earlier attempt could still complete, recover its result before deciding what remains to do (`scenario:server:silent-remote-job`).
+Before repeating a step, read back its effects and check whether it still runs (`inv:dispatch:silence-settles-nothing`). An idempotent bootstrap may do this itself before writing (`req:server:idempotent-bootstrap`). A server that does not answer has settled nothing; when and how to go on without it is stated in (`rule:dispatch:inspect-before-repeating`).
 
 ## Hub and trust · `sec:server:hub-and-trust`
 
@@ -332,7 +332,7 @@ A server execution path conforms only when an evidence replay checks all of the 
 4. Shared toolchains are management-owned and immutable to loops; caches and targets are private; large work uses the assigned disk-backed surface; and cleanup touches only declared disposable classes.
 5. A success child, a failing child, and a wrapper-side failure each preserve child evidence and satisfy the stream, field-order, status, measurement, and terminal-line contract in (`[TOOLS-spec:output:server-wrapper-report]`). Both space values identify the required surfaces, are current at completion, and agree with an independent measurement.
 6. Batch descendants run at the domain's minimum priority, and the evidence records the expected duration, tolerance, actual wall duration, movement, and any budget decision.
-7. Callback trials return completion after movement and return stalled after induced silence without duplicating the job or callback. Replacing a dead watcher resumes from retained observation state.
+7. Trials of movement, silence and a lost observer return to the original run and verify one launch and one taken result.
 8. Hub replay proves the pushed input object, forced detached checkout, clean disposable clone, returned object, frozen quarantined reference, complete textual review, selected integration, and final reviewed-host state form one provenance chain.
 
 Missing evidence, an unchecked condition, an unexpected side effect, or an identity mismatch fails this verification. A green server command cannot be used to fill the gap.
