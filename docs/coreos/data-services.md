@@ -8,6 +8,10 @@ These fictional increments 3–6 in (`reg:coreos:increment-order`) follow (`req:
 
 ## Restic backups · `sec:coreos:backups`
 
+**Principle (Backups and a known update window)** · `prin:coreos:backups-and-window`
+
+Schedule encrypted offsite backups every 20 minutes after consistent database backups. Coordinate with the weekly Zincati window (`scenario:coreos:window-reboot`). The practice target shares the host, so it provides no offsite copy (`obs:coreos:backup-deployment-gap`).
+
 **Setup (Containerised restic and custody)** · `setup:coreos:restic-setup`
 
 The reference wrapper ran pinned restic 0.18.1 in a container over SFTP. The machine generated its SSH key and repository passphrase and stored them under `/etc/example/backups/` with mode 0600. The box’s host key was pinned on first contact and thereafter enforced with `StrictHostKeyChecking yes`; compare the pinned key against the provider-published fingerprint. Each machine used its own repository path: a second machine pointed at a path already holding another machine’s repository, encrypted with a different passphrase, failed.

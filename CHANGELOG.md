@@ -8,6 +8,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-26
+
+### Changed
+
+- Compatibility: before launch, record each awaited step and gate in the loop’s notes (`inv:dispatch:callbacks-before-watchdog`). Include what you await, where the end will show and the absolute UTC deadline for looking. Ask workers to record any work that may outlive the step before they detach it and to name it in their reports. Add those waits to the same notes.
+
+- Inspect changes and check whether work still runs before repeating it (`inv:dispatch:silence-settles-nothing`). Update server procedures to include that check (`rule:server:read-back-before-repeat`). A bootstrap that checks its own postconditions before writing already supplies the read-back. Before giving up a recovery route, prove the next one works or record that those who bear the risk accept it (`rule:server:next-recovery-route`).
+
+- Refresh the label export for the revised invariant title and new labels. Observer coverage and the ban on session watch scripts move from (`inv:dispatch:callbacks-before-watchdog`) to (`rule:dispatch:lane-callback-coverage`). Every awaited result still needs an observer. A loop with one watcher per lane can keep that arrangement.
+
+- At a usage limit either the affected loop or its instance’s operations loop may select a provisioned fallback without asking the person. Only one loop acts at a time. Notify the other loop first and keep probe copies in the affected loop’s private tier (`rule:oper:loop-owner-inputs`).
+
+- Move the CoreOS design into the example introduction, service increments and backup steps (`guide:coreos:design`). Keep the [friction list](docs/coreos/frictions.md) on the update path. Compatibility: replace links to the retired ``docs/coreos/design.md`` with [the CoreOS introduction](docs/coreos/README.md). The labels are unchanged.
+
+- Keep the proposed storage checks and failure matrix together and use the migration guide for both destination orders (`proposal:persistentstorage:persistent-node-storage`).
+
+- Start first-node setup with rescue and storage planning. Keep service acceptance separate from the evidence that each probe supplies (`guide:rootserver:root-full-server-setup`).
+
+### Added
+
+- Add a [remote node recovery card](docs/README.md) (`sec:docnav:remote-node`) and a guide to moving work with a spare destination or by splitting a mirror (`guide:nodemove:moving-an-occupied-node`).
+
 ## [0.10.2] - 2026-12-23
 
 ### Changed
@@ -339,7 +361,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.10.2...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/coraxloop/orchestration/compare/v0.10.2...v0.11.0
 [0.10.2]: https://github.com/coraxloop/orchestration/compare/v0.10.1...v0.10.2
 [0.10.1]: https://github.com/coraxloop/orchestration/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/coraxloop/orchestration/compare/v0.9.1...v0.10.0

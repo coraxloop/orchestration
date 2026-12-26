@@ -29,6 +29,12 @@ Global ``Enforcing`` does not show whether an exercised domain is permissive. In
 
 ## Other illustrated traps · `sec:coreos:other-gotchas`
 
+**Service domains.** Check the first executable’s label and the running SELinux domain. Starting a shell through another executable can change the transition. Verify each child unit separately because the manager starts it afresh.
+
+**Busy arrays.** An unmount can leave a private mount in a service namespace. Identify the holding unit before stopping anything. A nested mount under `/boot` can keep the array busy.
+
+**Partition checks.** Read all of `sgdisk -v` before accepting a table. A zero exit and `No problems found.` can accompany `Backup header: ERROR`. Stop on any reported fault.
+
 **Hint (Missing policy utilities)** · `hint:coreos:policy-utilities`
 
 FCOS had neither `semanage` nor `setools`. Edit the local login and file-context stores and rebuild with `semodule -B` for the illustrated FCOS path; query policy with containerised setools against a copy of `/etc/selinux/targeted/policy/policy.*`. Loop workspace placement follows the home-local recipe; the optional shared application-data case has its own label requirements (`warn:coreos:workspace-labels`).

@@ -85,7 +85,7 @@ Part: `docs/spec/dispatch.md`. It owns worker selection, explicit dispatch decla
 sec | sec:dispatch:scope | Scope | Delimit dispatch and supervision from worker execution and hook implementation.
 sec | sec:dispatch:selection | Worker selection | Organize task weight, rosters, and lane watcher exceptions.
 sec | sec:dispatch:gated-dispatch | Gated dispatch | Organize declarations, read-back, correction, and proceed authorization.
-sec | sec:dispatch:supervision | Supervision | Assign one lighter in-harness watcher to a lane for life and organize callbacks, heartbeat measurements, and stall response.
+sec | sec:dispatch:supervision | Supervision | Cover outstanding duties, recover observation and respond to stalls.
 sec | sec:dispatch:owner-interface | Owner interface | Organize questions, commands, presentations, and transcript extraction addressed to the owner.
 sec | sec:dispatch:degraded-operation | Degraded operation | Organize deliberate degradation, probing, recovery, and terminal failure.
 def | def:dispatch:dispatch | Definition (Dispatch) | Define one bounded assignment of work to one selected worker context.
@@ -109,13 +109,16 @@ rule | rule:dispatch:gated-tier-audit | Rule (Gated-tier audit) | Require diff r
 rule | rule:dispatch:no-background-task-chips | Rule (No background-task chips) | Route follow-up work into the project backlog instead of spawning untracked task chips.
 listing | listing:dispatch:brief-opener | Listing (Brief opener) | Fix the brief opener, including enrollment before read-back where signed letters are active.
 conv | conv:dispatch:two-commit-tracks | Convention (Two commit tracks) | Separate ungated squash commits from a budget of gated named commits.
-inv | inv:dispatch:callbacks-before-watchdog | Invariant (Callbacks before watchdog) | Bind lane results to their lane's watcher and loop letters to the independent inbox watcher; heartbeat wakeups check watchers only.
+inv | inv:dispatch:silence-settles-nothing | Invariant (Silence settles nothing) | Inspect effects and liveness before repeating unseen work.
+rule | rule:dispatch:inspect-before-repeating | Rule (Inspect before repeating) | Reconcile uncertain work and protect against a late finish.
+inv | inv:dispatch:callbacks-before-watchdog | Invariant (Written down before launch) | Preserve the duty, evidence location and deadline across sessions.
+rule | rule:dispatch:lane-callback-coverage | Rule (Lane callback coverage) | Keep the session free through one loop wait or a watcher per lane.
 proto | proto:dispatch:inbox-watcher | Protocol (Loop inbox watcher) | Keep an inbox watcher active independently of heartbeat, with bounded blocking calls, held metadata and once-only hand-backs.
-proto | proto:dispatch:heartbeat-supervision | Protocol (Heartbeat supervision) | Check only each live lane’s watcher for liveness, absolute UTC deadlines and complete duty coverage.
+proto | proto:dispatch:heartbeat-supervision | Protocol (Heartbeat supervision) | Check observer life, deadlines and duty coverage only.
 req | req:dispatch:progress-measurement | Requirement (Progress measurement) | Record source, size, time, and comparison basis for every liveness judgment.
 scenario | scenario:dispatch:stalled-worker | Scenario (Stalled worker) | Reverify the worktree, resume promptly, and request small durable increments after no growth.
-scenario | scenario:dispatch:log-eater-loss | Scenario (Lane watcher loss) | Resume and correct a live watcher by message; replace only a dead watcher after stopping its tool process, and report instruction-linked friction.
-proto | proto:dispatch:log-eater-callback | Protocol (Lane watcher callback) | Assign every step and gate duty to the lane’s continuing watcher, which owns waiting, relay and absolute UTC deadlines and hands each result back once.
+scenario | scenario:dispatch:log-eater-loss | Scenario (Lane watcher loss) | Restore observation from retained evidence without restarting work.
+proto | proto:dispatch:log-eater-callback | Protocol (Lane watcher callback) | Record duties before launch and keep duties recorded until the session takes each result once.
 rule | rule:dispatch:timing-led-decisions | Rule (Timing-led decisions) | Decide with measured durations, report civil instants as explicit UTC, and treat overruns or missing timings as findings.
 rule | rule:dispatch:turn-end | Rule (Turn end) | End an orchestrator turn only at task completion or when blocked on the user.
 proto | proto:dispatch:owner-questions | Protocol (Questions to the owner) | Shape an owner question in four parts so it is answered at a glance or safely left.
@@ -301,7 +304,7 @@ spec | spec:lanes:watcher-verdicts | Specification (Lane-watch verdicts) | Defin
 def | def:lanes:feeder-offset | Definition (Capture offset) | Define the durable byte position from which the next capture delta begins.
 proto | proto:lanes:feeder-delta | Protocol (Capture delta) | Emit bounded new event bytes and advance the offset only for accepted output.
 proto | proto:lanes:feeder-completion | Protocol (Capture completion) | Emit terminal report bytes and optional last-message bytes after the lane settles.
-rule | rule:lanes:log-eater-replacement | Rule (Lane watcher replacement) | Resume live watchers by message and replace only dead watchers after tool cleanup, preserving duties and evidence.
+rule | rule:lanes:log-eater-replacement | Rule (Lane watcher replacement) | Recover duties and evidence under the selected observation route.
 rule | rule:lanes:terminal-condition | Rule (Terminal condition) | End persistence only on verified completion, explicit user block, or defined unrecoverable failure.
 spec | spec:lanes:final-lane-report | Specification (Final lane report) | Require scope result, deviations, verification rounds, findings, and per-step timings.
 verif | verif:lanes:lifecycle-replay | Verification (Lifecycle replay) | Reconstruct state from one run directory and prove launch, resumes, offsets, and markers agree.
@@ -341,8 +344,9 @@ spec | spec:server:run-wrapper | Specification (Run wrapper) | Require every ser
 req | req:server:wall-and-space-reporting | Requirement (Wall and space reporting) | Record exit, elapsed wall time, temporary-space remainder, and workspace remainder.
 rule | rule:server:gateway-served-iteration | Rule (Gateway-served iteration) | Run a Rust-iterating lane's server rounds through the registered lane gateway.
 rule | rule:server:budgeted-server-run | Rule (Budgeted server run) | Give every recurring server action an expected duration and tolerance.
-proto | proto:server:remote-callback | Protocol (Remote callback) | Launch detached work assigned to the lane's watcher, which hands back completion, silence or the absolute UTC deadline.
+proto | proto:server:remote-callback | Protocol (Remote callback) | Record detached work before submission and report its outcome or missing evidence.
 scenario | scenario:server:silent-remote-job | Scenario (Silent remote job) | Classify a job as stalled after the declared interval without log movement and return evidence.
+rule | rule:server:read-back-before-repeat | Rule (Read back before repeating) | Inspect effects and liveness and resolve uncertainty before another write.
 proto | proto:server:host-to-hub-flow | Protocol (Host-to-hub flow) | Push reviewed host source to the loop hub and update the isolated server clone.
 proto | proto:server:hub-to-quarantine-flow | Protocol (Hub-to-quarantine flow) | Fetch server-authored commits into isolated host refs without executing them.
 rule | rule:server:returned-material-is-data | Rule (Returned material is data) | Forbid execution, sourcing, or building of returned material before textual review.

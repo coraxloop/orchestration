@@ -2,6 +2,28 @@
 
 Reading order and parent: (`guide:coreos:bare-metal-server-guides`).
 
+## One service manager · `sec:coreos:one-service-manager`
+
+**Principle (Systemd alone orchestrates)** · `prin:coreos:systemd-only`
+
+Use system Quadlets for production and rootless user Quadlets for development. Systemd alone orchestrates both. Supply confinement through SELinux, network isolation through Podman and nftables, and offsite storage independently.
+
+**Table (Mechanisms)** · `tab:coreos:mechanisms`
+
+|Need|systemd mechanism|
+|----|-----------------|
+|Production services|System Quadlets in `/etc/containers/systemd/*.container` under a dedicated `production.slice`, with `Restart=`, healthchecks and `[Install]`|
+|Development and agent workloads|each account's own `systemd --user` manager, user Quadlets, `loginctl enable-linger`|
+|Resource ceilings|`user.slice` and per-user slices with `MemoryHigh`/`MemoryMax`/`CPUQuota`; `production.slice` with `MemoryLow` and `CPUWeight`|
+|Periodic jobs (backups, watchdogs, cleanup)|`*.timer` + `*.service`, with `OnFailure=` pointing to a notifier|
+|Secrets|Podman secrets for Quadlets; `LoadCredential=`/systemd-creds for plain units|
+|Logs|journald; `journalctl -u` is the only log source|
+|Host updates|Zincati with a fixed weekly window|
+
+**Principle (Confinement and resource boundaries)** · `prin:coreos:confinement-and-ceilings`
+
+Map every login to `staff_u`. Only `example-admin` elevates through sudo to `sysadm_r:sysadm_t` (`sec:rootserver:administering-under-confinement`). Bound account and aggregate slices to leave capacity for production and the kernel (`tab:coreos:slice-ceilings`).
+
 **Requirement (Increment contract)** · `req:coreos:increment-contract`
 
 Each increment is a small idempotent shell script kept in git, with a header naming its running account, prerequisites and undo path. Apply it to the replica first, including a reboot, and then to the host. Copy it to a file and execute the file; the illustrated stdin failure is (`warn:coreos:ssh-stdin`). Preserve inputs across reboot on disk (`rule:server:disk-backed-workspace`), (`warn:coreos:temporary-inputs`). The evidence standard is (`req:server:idempotent-bootstrap`).

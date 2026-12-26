@@ -2,7 +2,7 @@
 
 Reading order and parent: (`reg:records:philosophy-records`).
 
-The agent-side watching and waiting recipes retained below, including fresh-agent, never-resume, listener and session-side polling instructions, are superseded by (`proto:dispatch:log-eater-callback`) and (`proto:dispatch:heartbeat-supervision`); program interfaces, historical observations and quoted former instructions remain as recorded.
+The agent-side watching and waiting recipes retained below, including fresh-agent, never-resume, listener and session-side polling instructions, are superseded by (`proto:dispatch:log-eater-callback`), (`proto:dispatch:heartbeat-supervision`) and (`rule:dispatch:lane-callback-coverage`); program interfaces, historical observations and quoted former instructions remain as recorded.
 
 **Status:** Decided
 
@@ -128,14 +128,14 @@ Every sentence of the present orchestrator render, overlays included, one row pe
 |20|The estate overlay maps tooling roles to paths.|1|dropped|A pointer to an overlay section that leaves the render.|
 |21|The thirteen tooling-path rows.|13|moved|Runbook: operating values (`rule:architecture:dynamic-facts-stay-in-registries`); one row is a burned literal outside `local/`.|
 |22|Workers measure, the orchestrator decides; cite durations, budget, findings; content-scoped verification.|3|moved|(`rule:dispatch:timing-led-decisions`)|
-|23|The heartbeat catches stalls and never awaits results.|1|present|(`inv:dispatch:callbacks-before-watchdog`)|
+|23|The heartbeat catches stalls and never awaits results.|1|present|(`proto:dispatch:heartbeat-supervision`)|
 |24|Arm through the guard and toggle; off only when blocked on the user.|1|present|(`rule:hooks:per-project-heartbeat-toggle`), (`rule:hooks:prompt-three-exits`)|
 |25|Never arm a wakeup unprompted.|1|present|(`rule:hooks:unprompted-arm-violation`)|
 |26|Cadence values in flight and idle.|1|moved|Runbook: cadence is supervision registry data (`rule:hooks:per-project-heartbeat-toggle`).|
 |27|In-flight ticks check the eaters, not the workers.|1|moved|(`proto:dispatch:log-eater-callback`); the clause "not the workers" is not carried, because the part's tick also measures every worker (`proto:dispatch:heartbeat-supervision`).|
-|28|Every awaited result needs a callback; the remote waiter exits stalled after a silence.|1|present|(`inv:dispatch:callbacks-before-watchdog`), (`proto:server:remote-callback`); the silence value goes to the runbook.|
-|29|A silent callback is a bug.|1|present|(`inv:dispatch:callbacks-before-watchdog`)|
-|30|Backstop healthy callbacks with long wakeups.|1|present|(`inv:dispatch:callbacks-before-watchdog`); the wakeup floor goes to the runbook.|
+|28|Every awaited result needs a callback; the remote waiter exits stalled after a silence.|1|present|(`rule:dispatch:lane-callback-coverage`), (`proto:server:remote-callback`); the silence value goes to the runbook.|
+|29|A silent callback is a bug.|1|present|(`rule:dispatch:lane-callback-coverage`)|
+|30|Backstop healthy callbacks with long wakeups.|1|present|(`proto:dispatch:heartbeat-supervision`); the wakeup floor goes to the runbook.|
 |31|Only task completion or blocked-on-user ends a turn.|1|moved|(`rule:dispatch:turn-end`)|
 |32|Compute only on the server, never on the host.|1|kept|(`rule:oper:compute-on-the-server`); (`rule:server:server-first-computation`)|
 |33|Read both node loads before a launch and place it on the lighter.|1|moved|(`rule:server:lighter-node-placement`)|
