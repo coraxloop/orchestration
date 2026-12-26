@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- At a usage limit either the affected loop or its instance’s operations loop may select a provisioned fallback without asking the person. Notify the other first and probe one at a time inside the affected loop’s private tier (`rule:oper:loop-owner-inputs`).
+
 - Record waits before launch (`inv:dispatch:callbacks-before-watchdog`) and inspect work before repeating it (`inv:dispatch:silence-settles-nothing`). Two duties move from the invariant to (`rule:dispatch:lane-callback-coverage`): an observer covers every awaited result and the session keeps no watching script of its own. Compatibility: each loop now writes every awaited step and gate into its notes before launch. Its briefs ask workers to record work that may outlive a step before detaching it and name it in their reports so the session can add it to the same notes. A loop with one watcher per lane can keep that arrangement. Refresh the label export for the revised title and new labels.
 
 - Move the CoreOS design into the example introduction, service increments and backup steps (`guide:coreos:design`). Keep the [friction list](docs/coreos/frictions.md) on the update path. Compatibility: replace links to the retired ``docs/coreos/design.md`` with [the CoreOS introduction](docs/coreos/README.md). The labels are unchanged.
