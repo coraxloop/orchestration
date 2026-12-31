@@ -1,6 +1,6 @@
 # Specification assembly manifest · `reg:assembly:specification-assembly`
 
-Reading order and parent: (`guide:docnav:documentation`).
+Reading order and parent: (`guide:docnav:documentation`). Installed: (`preview:orch:which-part-to-read`).
 
 This manifest declares the generic specification assembly. The original specification programme is recorded in (`proposal:spec:assembly-and-benchmarks`); command and output contracts belong to the tools specification (`[TOOLS-spec:outputspec:command-and-output-contracts]`). The displayed-head vocabulary follows (`conv:spec:area-vocabulary`) and (`conv:spec:mint-families`), while conformance measures the authored corpus. Every internal participating label minted by this manifest has area `assembly`; the title mint names the register as a document.
 

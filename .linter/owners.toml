@@ -24,6 +24,11 @@ owner = "ORCHESTRATION"
 pattern = '%s".linter" [ "/" *VCHAR ]'
 
 [[partitions]]
+name = "installation"
+owner = "ORCHESTRATION"
+pattern = '%s"install" [ "/" *VCHAR ]'
+
+[[partitions]]
 name = "root-files"
 owner = "ORCHESTRATION"
 pattern = '( %s".gitignore" / %s"CHANGELOG.md" / %s"LICENSE-CODE" / %s"LICENSE-DOCS" / %s"ORCHESTRATION.md" / %s"operations.md" / %s"README.md" / %s"CONTRIBUTING.md" / %s"SECURITY.md" / %s"meson.build" / %s"meson.options" / %s"public-set.toml" )'

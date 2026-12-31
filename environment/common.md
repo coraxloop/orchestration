@@ -1,6 +1,6 @@
 # Environment (applies to every project on this machine) · `spec:environment:global-project-environment`
 
-Reading order and parent: (`guide:publicorchestration:orchestration`).
+Reading order and parent: (`preview:orch:which-part-to-read`).
 
 **Preamble (Audience)** · `pref:environment:audience`
 

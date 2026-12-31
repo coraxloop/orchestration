@@ -1,4 +1,6 @@
-project('orchestration', version: '0.12.0', meson_version: '>=1.12.0')
+# Keep the licence identifiers in sync with the terms in README.md.
+project('orchestration', version: '0.12.0', meson_version: '>=1.12.0',
+  license: ['GPL-3.0-or-later', 'CC0-1.0'])
 
 source_root = meson.project_source_root()
 build_root = meson.project_build_root()
@@ -23,6 +25,7 @@ else
 endif
 domain = get_option('domain')
 release_tag = get_option('release_tag')
+release_name = release_tag == '' ? 'unreleased' : release_tag
 source_commit = run_command(git, '-C', source_root, 'rev-parse', 'HEAD', check: true).stdout().strip()
 # A new commit or checkout changes the recorded source commit, so Git's HEAD and its branch ref reconfigure the build.
 source_head = run_command(git, '-C', source_root, 'rev-parse', '--path-format=absolute', '--git-path', 'HEAD', check: true).stdout().strip()
@@ -34,14 +37,30 @@ if source_ref.returncode() == 0
     configure_file(input: source_ref_path, output: 'source-ref', copy: true)
   endif
 endif
-release_commit = ''
+unreleased = get_option('install_unreleased')
+resource_dir = get_option('prefix') / get_option('datadir') / 'orchestration'
+payload = release_tag != '' or unreleased
 if release_tag != ''
-  release_commit = source_commit
-  tagged_commit = run_command(git, '-C', source_root, 'rev-list', '-n', '1', release_tag, check: true).stdout().strip()
-  dirty = run_command(git, '-C', source_root, 'status', '--porcelain', check: true).stdout().strip()
-  if tagged_commit != release_commit or dirty != ''
-    error('release_tag must name HEAD over a clean tree')
+  if unreleased
+    error('Choose either release_tag or install_unreleased, not both')
   endif
+  if domain != 'server'
+    error('release_tag requires domain=server')
+  endif
+  if release_tag != 'v' + meson.project_version()
+    error('release_tag must be v@0@'.format(meson.project_version()))
+  endif
+  tag_ref = 'refs/tags/' + release_tag + '^{commit}'
+  tagged = run_command(git, '-C', source_root, 'rev-parse', '--verify', '--quiet', tag_ref, check: false)
+  if tagged.returncode() != 0 or tagged.stdout().strip() != source_commit
+    error('release_tag must resolve to the checked-out commit')
+  endif
+endif
+if not payload
+  if get_option('licensedir') != ''
+    error('licensedir would install depmf.json with the payload disabled. Omit -Dlicensedir for checks only.')
+  endif
+  message('No files will be installed. Set release_tag for a release or install_unreleased=true for isolated staging.')
 endif
 
 # Generated output uses build-sync's non-Cargo version authority.
@@ -83,7 +102,7 @@ linter_paths = [
   '.linter/shape.toml',
   'docs/public/unpublished-labels.toml',
 ]
-root_paths = ['.gitignore', 'CHANGELOG.md', 'environment/common.md', 'environment/claude.md', 'environment/antigravity.md', 'LICENSE-CODE', 'LICENSE-DOCS', 'ORCHESTRATION.md', 'operations.md', 'README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'maps/generic-map.toml', 'public-set.toml', 'tests/test_labels_record.py', 'tests/test_rulebook_render.py']
+root_paths = ['install/probe.py', 'tests/test_install.py', 'install/guide.py', 'install/sources.py', '.gitignore', 'CHANGELOG.md', 'environment/common.md', 'environment/claude.md', 'environment/antigravity.md', 'LICENSE-CODE', 'LICENSE-DOCS', 'ORCHESTRATION.md', 'operations.md', 'README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'public-set.toml', 'tests/test_labels_record.py', 'tests/test_rulebook_render.py']
 example_subject_paths = []
 example_relative_subjects = []
 foreach path : example_names_paths
@@ -143,7 +162,8 @@ fmt_stamp = custom_target('linter-fmt', input: fmt_inputs, output: ['linter-fmt.
 project_stamp = custom_target('linter-project', input: project_inputs, output: ['linter-project.stamp', 'linter-project.json'], command: [linter, 'project'] + lint_mode_args + ['--root', source_root, '--write-report', '@OUTPUT1@', '--write-stamp', '@OUTPUT0@'], build_by_default: true)
 assembly_stamp = custom_target('spec-assembly', input: assembly_inputs, output: ['spec-assembly.stamp', 'spec-assembly.json'], command: [linter, 'assemble'] + lint_mode_args + ['--root', source_root, '--write-report', '@OUTPUT1@', '--write-stamp', '@OUTPUT0@'], build_by_default: true)
 census_stamp = custom_target('census', input: [declared_list, excluded_list], output: ['census.stamp', 'census.json'], command: [linter, 'census'] + lint_mode_args + ['--root', source_root, '--declared', declared_list, '--excluded', excluded_list, '--pattern', excluded_pattern, '--write-report', '@OUTPUT1@', '--write-stamp', '@OUTPUT0@'], build_always_stale: true, build_by_default: true)
-labels_export = custom_target('labels-export', input: export_inputs, output: 'labels.toml', command: [linter, 'export'] + lint_mode_args + ['--root', source_root, '--owner', 'ORCHESTRATION', '--out', '@OUTPUT0@'], build_by_default: true)
+labels_export = custom_target('labels-export', input: export_inputs, output: 'labels.toml', command: [linter, 'export'] + lint_mode_args + ['--root', source_root, '--owner', 'ORCHESTRATION', '--out', '@OUTPUT0@'], build_by_default: true,
+  install: payload, install_dir: resource_dir, install_mode: 'rw-r--r--')
 
 labels_record = custom_target('labels-record', input: labels_export, output: 'labels.toml.build.json', command: [sync] + record_args + ['--record', '@INPUT@'], depend_files: files('meson.build'), build_by_default: true)
 
@@ -156,7 +176,9 @@ test('linter-fmt', sync, args: ['--probe', fmt_stamp[0]], depends: fmt_stamp, su
 test('linter-project', sync, args: ['--probe', project_stamp[0]], depends: project_stamp, suite: 'lint', timeout: 120)
 test('spec-assembly', sync, args: ['--probe', assembly_stamp[0]], depends: assembly_stamp, suite: 'lint', timeout: 120)
 
-test('labels-record-contract', python3, args: [files('tests/test_labels_record.py'), sync.full_path(), linter.full_path(), source_root, build_root, source_commit, meson.project_version(), domain], depends: labels_record, suite: 'lint', timeout: 120)
+test('labels-record-contract', python3, args: [files('tests/test_labels_record.py'), sync.full_path(), linter.full_path(), source_root, build_root, source_commit, meson.project_version(), domain, payload.to_string(), release_name], depends: labels_record, suite: 'lint', timeout: 120)
+test('install-contract', python3, args: ['-B', files('tests/test_install.py'), source_root, build_root, git.full_path(), payload.to_string()],
+  suite: 'lint', timeout: 120)
 
 example_root = source_root / 'docs/examples'
 test('example-census', linter, args: ['census', '--root', example_root, '--declared', example_list, '--excluded', example_excluded, '--pattern', '^meson[.](build|options)$', '--required', example_root / 'instance-contract.toml'], suite: 'template', timeout: 120)
@@ -174,8 +196,34 @@ test('rulebook-render-bound', python3,
   args: [files('tests/test_rulebook_render.py'), installer.full_path(), source_root, get_option('rulebook_instance_root')],
   suite: 'template', timeout: 120, is_parallel: false)
 
-install_args = ['--map', source_root / 'maps/generic-map.toml', '--build-root', build_root]
-if release_tag != ''
-  install_args += ['--release-tag', release_tag, '--release-commit', release_commit]
+if not payload
+  configure_file(input: 'maps/empty.in', output: 'expected-files.txt', copy: true)
+  configure_file(input: 'maps/empty.in', output: 'install-sources.tsv', copy: true)
 endif
-meson.add_install_script(installer, install_args)
+if payload
+  selector = files('install/sources.py')
+  selection_args = [selector, source_root, git.full_path(), source_commit]
+  selection = run_command(python3, selection_args, check: false)
+  if selection.returncode() != 0
+    error(selection.stderr().strip())
+  endif
+  message(selection.stderr().strip())
+  inventory = configure_file(input: 'maps/list.in', output: 'install-sources.tsv',
+    configuration: {'PATHS': selection.stdout().strip()})
+  if unreleased
+    warning('A development install without a stage writes directly to the configured prefix. Always supply --destdir with a fresh private absolute stage directory.')
+  endif
+  selection_args += [inventory, release_name]
+  test('install-selection', python3, args: selection_args, suite: 'lint', timeout: 120)
+  meson.add_install_script(python3, selection_args, '--after-copy')
+  message('Before meson install --no-rebuild, run the following command and discard any failed stage:')
+  message('"@0@" "@1@" "@2@" "@3@" @4@ "@5@" "@6@"'.format(
+    python3.full_path(), source_root / 'install/sources.py', source_root, git.full_path(),
+    source_commit, build_root / 'install-sources.tsv', release_name))
+  custom_target('check-install-inputs', output: 'checked-inputs.stamp',
+    command: [python3, selection_args], capture: true,
+    build_always_stale: true, build_by_default: true)
+  subdir('install')
+  configure_file(input: 'maps/list.in', output: 'expected-files.txt',
+    configuration: {'PATHS': ordered.strip()})
+endif

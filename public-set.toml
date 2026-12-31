@@ -369,9 +369,6 @@ pattern = "docs/spec/server.md"
 pattern = "maps/empty.in"
 
 [[include.rows]]
-pattern = "maps/generic-map.toml"
-
-[[include.rows]]
 pattern = "maps/list.in"
 
 [[include.rows]]
@@ -431,3 +428,21 @@ pattern = "docs/examples/rulebooks/antigravity.md"
 
 [[include.rows]]
 pattern = "docs/examples/rulebooks/antigravity-map.toml"
+
+[[include.rows]]
+pattern = "install/sources.py"
+
+[[include.rows]]
+pattern = "install/meson.build"
+
+[[include.rows]]
+pattern = "install/guide.py"
+
+[[include.rows]]
+pattern = "install/reading/meson.build"
+
+[[include.rows]]
+pattern = "install/probe.py"
+
+[[include.rows]]
+pattern = "tests/test_install.py"

@@ -24,15 +24,15 @@ Tag-first release identity makes every admitted artifact traceable to stable rev
 
 **Decision (No shell)** · `dec:decisions:no-shell`
 
-Maintained helper behavior is implemented in Rust, while maintained build and installation orchestration is expressed in Meson. A shell program may remain as migration evidence or a behavioral reference, but no released build, verification, installation, hook, lane, or wrapper path delegates maintained behavior to it.
+Maintained helper behavior is implemented in Rust, while maintained build and installation orchestration is expressed in Meson. Three Python helpers are exceptions here. ``install/sources.py`` selects tracked inputs and rechecks them. Before Meson declares the document copies, this helper resolves the three destinations in order and reports the first one at or below either live home root. If it reports a match, Meson refuses a development install at setup. ``install/guide.py`` verifies the export and writes the guide. ``install/probe.py`` checks the page writer. These three helpers are small, tested and run only at build and install time. A shell program may remain as migration evidence or a behavioral reference, but no released build, verification, installation, hook, lane, or wrapper path delegates maintained behavior to it.
 
 Rust and Meson make argument handling, failure semantics, evidence, and installation structure explicit and testable. This supersedes maintained shell helpers, including shell trampolines around otherwise conforming commands.
 
 **Decision (Meson installs)** · `dec:decisions:meson-installs`
 
-Installation runs through Meson from a reviewed milestone tag. The install path preserves content-sensitive copies, verified backups of outgoing bytes, declared permissions, and unchanged modification times for unchanged content; when stock Meson operations cannot prove those properties, Meson invokes a typed Rust installation primitive using the declared target map.
+Meson installs the generic package from a verified release tag using its own declarations of destinations and modes. A distribution manages replacement, verification and removal for files it owns. For a direct install the operator compares the outgoing files with the accepted inventory, saves and verifies recovery copies, checks the replacement against the stage and retires obsolete files individually. This division follows ownership even under a home prefix. Meson may replace identical bytes and change their modification time.
 
-Those guarantees preserve reproducible deployment and the modification-time signal consumed by change detection. This supersedes ad hoc shell copy loops while retaining their required content, backup, permission, and timestamp semantics.
+The instance still uses the typed Rust installer and its target maps for managed copies and renders. It preserves outgoing bytes, refuses a mode mismatch on equal content and preserves the modification time of unchanged files it manages under a home. Readers can use that signal for rendered instructions. Package readers compare content because package replacement follows the distribution’s rules. This supersedes installing the generic package through a target map and the Rust installer, and still supersedes ad hoc shell copy loops.
 
 **Decision (Multi-superloop integration is achieved)** · `dec:decisions:multi-superloop-integration`
 

@@ -1,6 +1,6 @@
 # Estate operations · `spec:oper:estate-operations`
 
-Reading order and parent: (`guide:publicorchestration:orchestration`).
+Reading order and parent: (`guide:publicorchestration:orchestration`). Installed reading order: (`preview:orch:which-part-to-read`).
 
 This document states the operations profile's work, the matters of estate operations that come to a person and each loop's own custody. It also lists the purposes by which files are placed (`reg:oper:placement-purposes`). Its policy belongs to the orchestration corpus (`rule:architecture:orchestration-policy-owner`); dispatch reaches it through (`rule:dispatch:owner-desk-boundary`). An instance places its paths and the profile holder's instructions in that loop's face (the directory where its top-level session starts), so the general contract carries no machine-specific locations.
 
@@ -60,7 +60,7 @@ A shipped template is a resource. Local choices are settings. Rendered instructi
 
 Some storage is assigned as a whole. Provisioning assigns an account home, a face (`def:oper:face`), a loop home (`def:oper:loop-home`), a worker tree (`def:oper:worker-tree`), a node work area (`def:oper:node-work-area`) or a declared durable directory (`req:server:durable-data-in-declared-directory`). The assignment says who uses the storage and when it goes. The package creates none of these. Each file within them still has a purpose.
 
-This repository's generic install supplies text resources for direct use without an application bundle. They include the specification and its installed parts, the kind registry, operating instructions, examples and label index. A package also supplies `LICENSE-CODE` and `LICENSE-DOCS` and may add optional documentation. The generic map installs no command, helper, library or source.
+This repository's generic install supplies text resources for direct use without an application bundle. They include the specification and its installed parts, the kind registry, operating instructions, examples and label index. A package also supplies `LICENSE-CODE` and `LICENSE-DOCS` and may add optional documentation. Meson places the operating copies under ``datadir/orchestration`` relative to the configured prefix with the default relative data directory. Start with the guide and file index there. Optional reading defaults to ``datadir/doc/orchestration``. Both licences follow the documentation directory unless the package selects a separate licence directory. A staged path loses its staging root before registration. The generic package installs no executable, helper, library or source checkout.
 
 **Table (Locations on systems that follow XDG)** · `tab:oper:unix-locations`
 

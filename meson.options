@@ -1,5 +1,8 @@
 option('burn_input', type: 'string', value: '', description: 'Optional instance burn-value document; enables public-pack checks when supplied')
 option('domain', type: 'combo', choices: ['server', 'trusted-host'], value: 'server', description: 'Build record domain')
 option('release_tag', type: 'string', value: '', description: 'Clean release tag for live installation')
+option('install_unreleased', type: 'boolean', value: false, description: 'Install a clean development checkout. Always pass a fresh private absolute --destdir or installation writes directly to the configured prefix')
+option('install_docs', type: 'boolean', value: true, description: 'Include optional reading')
+option('docdir', type: 'string', value: '', description: 'Complete documentation directory and default licence location, default datadir/doc/orchestration')
 option('tools_private_dir', type: 'string', value: '', description: 'Directory containing build-sync; empty selects prefix/libexecdir/superloop')
 option('rulebook_instance_root', type: 'string', value: '', description: 'External instance checkout to render before import; empty tests the fictional instance only')
