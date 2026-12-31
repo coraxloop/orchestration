@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- The rulebook render test stopped with `production-render-refused (exit 6)` when the path of the temporary directory included a symbolic link. The installer refuses a stage behind a link, so the test ended before it measured any rulebook, your own instance's included. Run it again from this release's checkout. On v0.12.0 or earlier, first set `TMPDIR` to the directory's physical path. No reinstall is needed. Thanks to MonkV2222 for reporting the fault and proposing the fix.
+
 ### Changed
 
 - Meson now installs the generic documents directly. Compatibility: install superloop-tools v0.36.0 or later first. v0.12.0 used a map that ignored the prefix. A default setup now installs nothing and can still report success. Verify the new release and follow the [installation instructions](README.md) with `--prefix="$HOME/.local"` to keep the rulebooks’ resource paths. Review all three directories before building. Stage twice, check both indexes and the label export, save the outgoing tree and rehearse restoration before replacing it. The package adds optional reading and both licences. The default home layout puts the licences and optional reading under `~/.local/share/doc/orchestration`. The map never wrote there. Before installing, identify the owners of files already there and save a verified copy. Meson replaces files with the same name without a backup. Files can acquire a new modification time even when their bytes match. Keep the instance maps. Before activation render each rulebook against its bound and check its readers. If you moved the files, hide the old copies for that check. Restore the previous files and instructions together if verification fails.
