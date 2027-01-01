@@ -128,7 +128,7 @@ Part: `docs/spec/dispatch.md`. It owns worker selection, explicit dispatch decla
 |``rule:dispatch:confinement-governs-mutations``|``docs/spec/dispatch.md``|Rule (Confinement governs mutations, not placement)|Distinguish permission to edit files from authority to introduce a mechanism.|
 |``rule:dispatch:no-background-task-chips``|``docs/spec/dispatch.md``|Rule (No background-task chips)|Route follow-up work into the project backlog instead of spawning untracked task chips.|
 |``listing:dispatch:brief-opener``|``docs/spec/dispatch.md``|Listing (Brief opener)|Fix the brief opener, including enrollment before read-back where signed letters are active.|
-|``conv:dispatch:two-commit-tracks``|``docs/spec/dispatch.md``|Convention (Two commit tracks)|Separate ungated squash commits from a budget of gated named commits.|
+|``conv:dispatch:two-commit-tracks``|``docs/spec/dispatch.md``|Convention (Two commit tracks)|Separate ungated squash commits from a budget of named commits that pass the cheap checks.|
 |``sec:dispatch:slice-work``|``docs/spec/dispatch.md``|Slice work|Organize backlog selection, branch ownership, review and landing.|
 |``def:dispatch:slice-worker``|``docs/spec/dispatch.md``|Definition (Slice worker)|Define the producer who selects and delivers a slice of the backlog.|
 |``rule:dispatch:producing-workers-run-in-boxes``|``docs/spec/dispatch.md``|Rule (Producing workers run in boxes)|Describe the box boundary and the host form available after worker arrival activation.|
