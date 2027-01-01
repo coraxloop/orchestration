@@ -2382,7 +2382,7 @@ The verdict is recorded on reviewed host state in accordance with (`inv:architec
 
 Reading order and parent: (`reg:assembly:specification-assembly`).
 
-This part specifies the agent execution environment and the orchestrator's selection of execution domains, containers, scheduling priority and routine toolchains (`sec:assembly:deployment-outline`). Tool construction, installation, managed-copy semantics and deployment evidence belong to (`[TOOLS-spec:deployment:tool-build-and-install-contracts]`). Replacement and recovery for the generic package follow (`dec:decisions:meson-installs`). Every label minted here has area `deployment`.
+This part specifies the agent execution environment and the orchestrator's selection of execution domains, containers, scheduling priority and routine toolchains (`sec:assembly:deployment-outline`). Tool construction, installation, managed-copy semantics and deployment evidence belong to (`[TOOLS-spec:deployment:tool-build-and-install-contracts]`). Replacement and recovery for the generic package follow (`dec:decisions:meson-installs`). For the inputs to a build and the Meson files that describe it, see (`spec:buildpolicy:published-repositories`). Every label minted here has area `deployment`.
 
 ## Scope · `sec:deployment:scope`
 

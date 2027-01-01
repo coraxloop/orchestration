@@ -8,9 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Add a [build policy](docs/build-policy.md) for the repositories published under this publisher's forge account. It separates the versions a build accepts from the exact versions and commits one build selects, and asks that dependency locks and lists of the selected versions or checksums stay off every branch (`rule:dependencies:untracked-resolution`). It also asks for Meson files in which a newcomer can find their way (`prin:meson:readability`). This is a first part: it does not yet say how to choose or approve dependencies and gives no detailed Meson rules. Compatibility: a repository published by anyone else needs no change, and a distribution that packages a release under its own dependency policy keeps that policy. If you offer a change to one of the publisher's repositories, leave such locks and lists out. You can still record a single decision, such as the commit of another repository you build against. Installing this release adds the page to the resources and to the optional reading. Existing labels still resolve.
+
 ### Fixed
 
 - The rulebook render test stopped with `production-render-refused (exit 6)` when the path of the temporary directory included a symbolic link. The installer refuses a stage behind a link, so the test ended before it measured any rulebook, your own instance's included. Run it again from this release's checkout. On v0.12.0 or earlier, first set `TMPDIR` to the directory's physical path. No reinstall is needed. Thanks to MonkV2222 for reporting the fault and proposing the fix.
+
+- The rule for building host tools asked for `--release --locked` without saying what to do when a commit carries no lock, and Cargo refuses to build such a checkout that way (`alg:environment:host-tools-build-in-the-build-toolbox`). Resolve the dependencies for that build first. Where the commit has its own lock, keep using it. Compatibility: after installing, render and install each harness's environment file again, check any size bound you set and start new sessions, because every session loads this rule. If you copied the example build recipe, add the same step.
 
 ### Changed
 

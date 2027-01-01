@@ -141,6 +141,9 @@ pattern = "adr/meson.build"
 pattern = "docs/backlog.md"
 
 [[include.rows]]
+pattern = "docs/build-policy.md"
+
+[[include.rows]]
 pattern = "docs/commit-signing.md"
 
 [[include.rows]]

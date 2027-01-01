@@ -12,6 +12,7 @@ import time
 RESOURCES = {
     "ORCHESTRATION.md": "ORCHESTRATION.md",
     "adr/011-environment-kinds.md": "adr/011-environment-kinds.md",
+    "docs/build-policy.md": "docs/build-policy.md",
     "docs/commit-signing.md": "docs/commit-signing.md",
     "docs/examples/.gitignore": "examples/.gitignore",
     "docs/examples/.linter/environments.toml": "examples/.linter/environments.toml",

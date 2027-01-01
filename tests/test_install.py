@@ -54,6 +54,7 @@ class InstallSources(unittest.TestCase):
 
     def test_consumers(self):
         self.assertEqual(RESOURCES["docs/spec.md"], "spec/spec.md")
+        self.assertEqual(RESOURCES["docs/build-policy.md"], "docs/build-policy.md")
         self.assertEqual(RESOURCES["docs/commit-signing.md"], "docs/commit-signing.md")
         self.assertEqual(RESOURCES["ORCHESTRATION.md"], "ORCHESTRATION.md")
         self.assertIn("Roadmap (Which part to read)", (SOURCE / "ORCHESTRATION.md").read_text())

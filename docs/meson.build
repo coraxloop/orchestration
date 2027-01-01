@@ -1,6 +1,7 @@
 docs_top_names = [
   'README.md',
   'backlog.md',
+  'build-policy.md',
   'commit-signing.md',
   'confined-admin.md',
   'decisions.md',
