@@ -28,7 +28,8 @@ class InstallSources(unittest.TestCase):
             safe = home / ".local/share/orchestration-test"
             alias = home / "alias"
             alias.symlink_to(home, target_is_directory=True)
-            self.assertEqual(check_destinations(alias, resources, safe, safe), (True, resources))
+            with self.subTest(case="linked home"):
+                self.assertEqual(check_destinations(alias, resources, safe, safe), (True, resources))
             for name, targets, default, refused in [
                 ("equal", (resources, reading, safe), True, resources),
                 ("crossed resources", (reading, safe, safe), False, reading),
@@ -81,7 +82,7 @@ class InstallSources(unittest.TestCase):
 
     def test_selection_and_drift(self):
         with tempfile.TemporaryDirectory(dir=BUILD) as folder:
-            root = Path(folder)
+            root = Path(folder).resolve()
 
             def git(*args):
                 return subprocess.check_output([GIT, "-C", root, *args], timeout=15).decode().strip()
