@@ -17,7 +17,8 @@ def render_case(root, map_path, description):
     target = targets[0]
     assert target.get('max_bytes') == 9500, 'rulebook-bound: instance must retain the hook limit'
     with tempfile.TemporaryDirectory(prefix='rulebook-render-') as directory:
-        temporary = Path(directory)
+        # A system temporary path can include a symlink, which the installer refuses.
+        temporary = Path(directory).resolve(strict=True)
         mapping = temporary / 'render.toml'
         # Isolate the declared render from unrelated installation copy targets.
         def write_map(bound, destination):

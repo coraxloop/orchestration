@@ -1,6 +1,6 @@
 # Specification assembly manifest · `reg:assembly:specification-assembly`
 
-Reading order and parent: (`guide:docnav:documentation`).
+Reading order and parent: (`guide:docnav:documentation`). Installed: (`preview:orch:which-part-to-read`).
 
 This manifest declares the generic specification assembly. The original specification programme is recorded in (`proposal:spec:assembly-and-benchmarks`); command and output contracts belong to the tools specification (`[TOOLS-spec:outputspec:command-and-output-contracts]`). The displayed-head vocabulary follows (`conv:spec:area-vocabulary`) and (`conv:spec:mint-families`), while conformance measures the authored corpus. Every internal participating label minted by this manifest has area `assembly`; the title mint names the register as a document.
 
@@ -61,6 +61,7 @@ Part: `docs/spec/architecture.md`. It fixes the system boundary, actors, authori
 |``spec:architecture:claude-harness-boundary``|``docs/spec/architecture.md``|Specification (Claude harness boundary)|Specify the Claude worker's launch, instruction, callback, and transcript boundary at system level.|
 |``spec:architecture:codex-harness-boundary``|``docs/spec/architecture.md``|Specification (Codex harness boundary)|Specify the Codex lane's launch, resume, charter, run-directory, and report boundary at system level.|
 |``req:architecture:harness-equivalent-outcomes``|``docs/spec/architecture.md``|Requirement (Harness-equivalent outcomes)|Require equivalent review evidence despite provider-specific execution mechanics.|
+|``prin:architecture:separation-inside-an-installation``|``docs/spec/architecture.md``|Principle (Separation inside an installation)|State what separation between accounts guards against, what it does not promise, and when parties need separate installations.|
 |``rule:architecture:mutable-state-ownership``|``docs/spec/architecture.md``|Rule (Mutable-state ownership)|Assign every mutable state file or registry to exactly one maintaining authority.|
 |``req:architecture:no-change-claim-scope``|``docs/spec/architecture.md``|Requirement (No-change claims name the state preserved)|Name the entries and metadata a command preserves and report unavoidable access-time changes.|
 |``rule:architecture:opened-object-identity``|``docs/spec/architecture.md``|Rule (Act on the opened object)|Use the opened directory descriptor for subsequent checks and operations.|
@@ -128,7 +129,7 @@ Part: `docs/spec/dispatch.md`. It owns worker selection, explicit dispatch decla
 |``rule:dispatch:confinement-governs-mutations``|``docs/spec/dispatch.md``|Rule (Confinement governs mutations, not placement)|Distinguish permission to edit files from authority to introduce a mechanism.|
 |``rule:dispatch:no-background-task-chips``|``docs/spec/dispatch.md``|Rule (No background-task chips)|Route follow-up work into the project backlog instead of spawning untracked task chips.|
 |``listing:dispatch:brief-opener``|``docs/spec/dispatch.md``|Listing (Brief opener)|Fix the brief opener, including enrollment before read-back where signed letters are active.|
-|``conv:dispatch:two-commit-tracks``|``docs/spec/dispatch.md``|Convention (Two commit tracks)|Separate ungated squash commits from a budget of gated named commits.|
+|``conv:dispatch:two-commit-tracks``|``docs/spec/dispatch.md``|Convention (Two commit tracks)|Separate ungated squash commits from a budget of named commits that pass the cheap checks.|
 |``sec:dispatch:slice-work``|``docs/spec/dispatch.md``|Slice work|Organize backlog selection, branch ownership, review and landing.|
 |``def:dispatch:slice-worker``|``docs/spec/dispatch.md``|Definition (Slice worker)|Define the producer who selects and delivers a slice of the backlog.|
 |``rule:dispatch:producing-workers-run-in-boxes``|``docs/spec/dispatch.md``|Rule (Producing workers run in boxes)|Describe the box boundary and the host form available after worker arrival activation.|

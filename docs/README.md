@@ -47,6 +47,7 @@ For a first installation with nothing to lose, write one recovery entry. [Activa
 |[Bare-metal Fedora CoreOS server guides](coreos/README.md)|(`guide:coreos:bare-metal-server-guides`)|
 |[Operator-visible message channels in the Claude Code harness](harness-user-channels.md)|(`spec:harness:user-channels`)|
 |[GPG keys and commit signing](commit-signing.md)|(`spec:signing:gpg-keys-and-commit-signing`)|
+|[Build policy for published repositories](build-policy.md)|(`spec:buildpolicy:published-repositories`)|
 |[Public decisions](decisions.md)|(`reg:decisions:governing-rulings`)|
 |[Backlog of the generic repository](backlog.md)|(`plan:genericbacklog:orchestration-backlog`)|
 |[Proposal reading order](proposals/README.md)|(`guide:docnav:proposals`)|

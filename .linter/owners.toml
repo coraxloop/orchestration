@@ -24,6 +24,11 @@ owner = "ORCHESTRATION"
 pattern = '%s".linter" [ "/" *VCHAR ]'
 
 [[partitions]]
+name = "installation"
+owner = "ORCHESTRATION"
+pattern = '%s"install" [ "/" *VCHAR ]'
+
+[[partitions]]
 name = "root-files"
 owner = "ORCHESTRATION"
 pattern = '( %s".gitignore" / %s"CHANGELOG.md" / %s"LICENSE-CODE" / %s"LICENSE-DOCS" / %s"ORCHESTRATION.md" / %s"operations.md" / %s"README.md" / %s"CONTRIBUTING.md" / %s"SECURITY.md" / %s"meson.build" / %s"meson.options" / %s"public-set.toml" )'
@@ -46,7 +51,7 @@ pattern = '%s"maps" [ "/" *VCHAR ]'
 [[partitions]]
 name = "root-documentation"
 owner = "ORCHESTRATION"
-pattern = '( %s"docs/proposals" [ "/" *VCHAR ] / %s"docs/reference" [ "/" *VCHAR ] / %s"docs/spec" [ "/" *VCHAR ] / %s"docs/coreos" [ "/" *VCHAR ] / %s"docs/public-pack-provenance.toml" / %s"docs/README.md" / %s"docs/backlog.md" / %s"docs/commit-signing.md" / %s"docs/confined-admin.md" / %s"docs/decisions.md" / %s"docs/harness-user-channels.md" / %s"docs/moving-an-occupied-node.md" / %s"docs/root-full-server-setup.md" / %s"docs/security-posture.md" / %s"docs/spec.md" / %s"docs/meson.build" )'
+pattern = '( %s"docs/proposals" [ "/" *VCHAR ] / %s"docs/reference" [ "/" *VCHAR ] / %s"docs/spec" [ "/" *VCHAR ] / %s"docs/coreos" [ "/" *VCHAR ] / %s"docs/public-pack-provenance.toml" / %s"docs/README.md" / %s"docs/backlog.md" / %s"docs/build-policy.md" / %s"docs/commit-signing.md" / %s"docs/confined-admin.md" / %s"docs/decisions.md" / %s"docs/harness-user-channels.md" / %s"docs/moving-an-occupied-node.md" / %s"docs/root-full-server-setup.md" / %s"docs/security-posture.md" / %s"docs/spec.md" / %s"docs/meson.build" )'
 
 [[partitions]]
 name = "instance-templates"

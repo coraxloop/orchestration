@@ -178,6 +178,10 @@ TRUSTED HOST / AUTHORITY DOMAIN
 
 Information returns across the boundary, but authority does not. Only the trusted-host review path can promote selected returned data into reviewed source and then into a verdict.
 
+**Principle (Separation inside an installation)** · `prin:architecture:separation-inside-an-installation`
+
+Separation between accounts that share an installation guards against mistakes and unintended reach, without promising protection against someone already working there, including a contributor from outside who has an account. Whatever the motive, every boundary, check and hold still binds as written, including stricter limits on workers and programs. This principle concerns accounts sharing an installation and leaves the trust boundary with the compute server intact (`rule:architecture:server-results-are-data`). If two parties must be beyond each other’s reach, give each its own installation on its own account or machine.
+
 **Rule (Mutable-state ownership)** · `rule:architecture:mutable-state-ownership`
 
 Every mutable state file, registry, run directory, transcript, hook store, working reference, cache record, and deployed copy has exactly one maintaining authority. That authority defines the canonical location or derivation source, allowed writers, readers, schema, retention, update trigger, and recovery procedure. It may delegate writes to a process without transferring ownership. Readers and replicas do not become co-owners.

@@ -15,6 +15,8 @@ Server names are locally meaningful bird names represented in ASCII. Repository 
 |`sagofink`|fictional island laboratory|fictional four-core host, ample memory, solid-state storage, immutable operating system|Persistent build host. Aliases include `sagofink-root`, `sagofink-orchestration`, and `sagofink-public`; all access is key-only and account-scoped.|
 |`mondreiher`|fictional mountain observatory|fictional twelve-core host, accelerator, redundant storage, enforcing mandatory access control|Persistent accelerator host. Aliases include `mondreiher-root`, `mondreiher-analysis`, and `mondreiher-public`; the showcase account has no administrative authority.|
 
+In a fictional check on 2099-02-01 on `sagofink`, ordinary loop accounts could read no process names, command lines, environments or other per-process contents of other ordinary loop accounts through the process filesystem or the service manager. The laboratory's job display, a platform service that reads the process filesystem with its own authority, showed them the process names of those peers' running jobs because it listed all loops' jobs together. It withheld command lines, environments and all other per-process contents.
+
 ## Storage selections · `sec:exampleservers:storage-selections`
 
 The following fictional selections illustrate the fields to complete privately; they do not assert that a target layout has been installed. Record design status and observed mount identities separately. Transport coordinates remain in client configuration, never in this table.

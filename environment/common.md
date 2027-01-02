@@ -1,6 +1,6 @@
 # Environment (applies to every project on this machine) · `spec:environment:global-project-environment`
 
-Reading order and parent: (`guide:publicorchestration:orchestration`).
+Reading order and parent: (`preview:orch:which-part-to-read`).
 
 **Preamble (Audience)** · `pref:environment:audience`
 
@@ -78,7 +78,7 @@ The token spelled angle bracket, the word c-h-a-r, angle bracket is kept out of 
 
 **Procedure (Host tools build in the build toolbox)** · `alg:environment:host-tools-build-in-the-build-toolbox`
 
-A tool is first looked for on the `PATH` of an existing toolbox and used directly when present. The host has no build route of its own: the SDK extensions its code editor's runtime carries serve the editor and are never used to build. A tool that executes on the host is built in the registered build toolbox on the distribution's packaged toolchain, package-scoped and `--release --locked`, at minimum priority, from the imported commit, with a provenance record naming the commit and the wall, because a binary cannot be reviewed as a text diff; every other tool the host lacks runs in a registered dedicated toolbox. Workers call a repository's registered prebuilt linter for its subcommands and never build it; rebuilding it after an import that touches it is the orchestrator's step.
+A tool is first looked for on the `PATH` of an existing toolbox and used directly when present. The host has no build route of its own: the SDK extensions its code editor's runtime carries serve the editor and are never used to build. A tool that executes on the host is built in the registered build toolbox on the distribution's packaged toolchain, package-scoped and `--release --locked`, at minimum priority, from the imported commit and on its lock, or on one resolved for this build where the commit carries none, with a provenance record naming the commit and the wall, because a binary cannot be reviewed as a text diff; every other tool the host lacks runs in a registered dedicated toolbox. Workers call a repository's registered prebuilt linter for its subcommands and never build it; rebuilding it after an import that touches it is the orchestrator's step.
 
 **Rule (Face instructions)** · `rule:environment:face-instructions-agents-md`
 

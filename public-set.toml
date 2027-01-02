@@ -141,6 +141,9 @@ pattern = "adr/meson.build"
 pattern = "docs/backlog.md"
 
 [[include.rows]]
+pattern = "docs/build-policy.md"
+
+[[include.rows]]
 pattern = "docs/commit-signing.md"
 
 [[include.rows]]
@@ -369,9 +372,6 @@ pattern = "docs/spec/server.md"
 pattern = "maps/empty.in"
 
 [[include.rows]]
-pattern = "maps/generic-map.toml"
-
-[[include.rows]]
 pattern = "maps/list.in"
 
 [[include.rows]]
@@ -421,7 +421,7 @@ licence_code = "LICENSE-CODE"
 licence_docs = "LICENSE-DOCS"
 name = "orchestration"
 readme = "README.md"
-version = "0.12.0"
+version = "0.13.0"
 
 [[include.rows]]
 pattern = "docs/examples/rulebooks/claude.md"
@@ -431,3 +431,21 @@ pattern = "docs/examples/rulebooks/antigravity.md"
 
 [[include.rows]]
 pattern = "docs/examples/rulebooks/antigravity-map.toml"
+
+[[include.rows]]
+pattern = "install/sources.py"
+
+[[include.rows]]
+pattern = "install/meson.build"
+
+[[include.rows]]
+pattern = "install/guide.py"
+
+[[include.rows]]
+pattern = "install/reading/meson.build"
+
+[[include.rows]]
+pattern = "install/probe.py"
+
+[[include.rows]]
+pattern = "tests/test_install.py"
