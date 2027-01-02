@@ -1,5 +1,5 @@
 # Keep the licence identifiers in sync with the terms in README.md.
-project('orchestration', version: '0.12.0', meson_version: '>=1.12.0',
+project('orchestration', version: '0.13.0', meson_version: '>=1.12.0',
   license: ['GPL-3.0-or-later', 'CC0-1.0'])
 
 source_root = meson.project_source_root()
@@ -65,7 +65,7 @@ endif
 
 # Generated output uses build-sync's non-Cargo version authority.
 script_version_roster = {
-  'share/orchestration/labels.toml': ['', '0.12.0', 'orchestration'],
+  'share/orchestration/labels.toml': ['', '0.13.0', 'orchestration'],
 }
 assert(script_version_roster['share/orchestration/labels.toml'][1] == meson.project_version(), 'labels export version must equal the project version')
 labels_program = '{"kind":"program","identity":"share/orchestration/labels.toml","output":"labels.toml","package":"orchestration","form":"shell","version_authority":"meson.build:script_version_roster","version":"@0@","release_group":"orchestration"}'.format(meson.project_version())

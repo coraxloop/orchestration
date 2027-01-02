@@ -421,7 +421,7 @@ licence_code = "LICENSE-CODE"
 licence_docs = "LICENSE-DOCS"
 name = "orchestration"
 readme = "README.md"
-version = "0.12.0"
+version = "0.13.0"
 
 [[include.rows]]
 pattern = "docs/examples/rulebooks/claude.md"
