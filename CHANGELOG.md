@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.13.0] - 2027-01-02
+
 ### Added
 
 - The architecture specification adds a principle on what separation between accounts inside one installation is for (`prin:architecture:separation-inside-an-installation`). The separation guards against mistakes and unintended reach. It promises no protection against someone already working there, including a contributor from outside who has an account. This relaxes nothing: whatever the motive, every boundary, check and hold still binds as written, and the trust boundary with the compute server stays intact. Compatibility: if two parties who must be beyond each other’s reach share an installation, give each its own installation on its own account or machine, as the [security guide](SECURITY.md) already asks. Otherwise installing the release is enough for this change. Existing labels still resolve.
@@ -449,7 +451,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/coraxloop/orchestration/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/coraxloop/orchestration/compare/v0.11.2...v0.12.0
 [0.11.2]: https://github.com/coraxloop/orchestration/compare/v0.11.1...v0.11.2
 [0.11.1]: https://github.com/coraxloop/orchestration/compare/v0.11.0...v0.11.1
